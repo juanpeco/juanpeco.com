@@ -743,7 +743,8 @@ body.x180-lock{ overflow:hidden; }
 .vj-incs{ display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; } .vj-inc{ min-height:46px; border-radius:10px; border:1px solid #3A4468; background:#141B33; color:#FFF8F2; font:700 .95rem 'DM Sans',system-ui,sans-serif; cursor:pointer; } .vj-inc.on{ border-color:#FF8A6E; background:#FF8A6E; color:#0B1022; }
 .vj-pista{ color:#B9BED3; } .vj-ficha{ border:1px solid #3A4468; border-radius:12px; padding:.9rem 1rem; margin:.8rem 0; color:#FFF8F2; } .vj-ficha b{ color:#B3A7FF; } .vj-ficha dl{ margin:.5rem 0 0; } .vj-ficha dt{ font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:#FF8A6E; margin-top:.55rem; } .vj-ficha dd{ margin:.15rem 0 0; line-height:1.45; }
 .vj-hud{ display:flex; gap:.8rem; align-items:center; font:700 .8rem "DM Sans",system-ui,sans-serif; color:#B9BED3; } #vjPts{ color:#FF8A6E; font-size:1rem; display:inline-block; } #vjPts.sube{ animation:vjsube .7s ease; } @keyframes vjsube{ 40%{ transform:scale(1.5); } } .vj-card h3.vj-gancho{ font-size:2rem; line-height:1.18; } .vj-reglas{ list-style:none; padding:0; margin:1rem 0; } .vj-reglas li{ border-left:2px solid #B3A7FF; padding:.2rem 0 .2rem .8rem; margin:.6rem 0; color:#FFF8F2; } .vj-mas{ color:#FF8A6E !important; font-size:1.05rem; } .vj-total{ color:#FFF8F2; } .vj-total b{ font-size:2.4rem; color:#FF8A6E; } .vj-chuleta{ padding-left:1.2rem; color:#FFF8F2; line-height:1.45; } .vj-chuleta li{ margin:.55rem 0; } .vj-chuleta b{ color:#B3A7FF; display:block; } .vj-det{ margin:1rem 0; color:#FFF8F2; } .vj-fuentes a{ color:#FFF8F2; } .vj-fuentes li{ margin:.45rem 0; } .vj-det summary{ cursor:pointer; color:#B3A7FF; font-weight:700; } @media (prefers-reduced-motion:reduce){ #vjPts.sube{ animation:none; } } .vj-carta{ border:1px solid #3A4468; background:#141B33; color:#FFF8F2; border-radius:14px; font:400 .95rem/1.4 "DM Sans",system-ui,sans-serif; } .vj-cab{ display:flex; width:100%; justify-content:space-between; align-items:center; gap:1rem; min-height:54px; padding:.6rem 1rem; background:none; border:0; color:#B3A7FF; text-align:left; font:inherit; cursor:pointer; } .vj-cab strong{ font-size:1.05rem; } .vj-cab span{ font-size:1.6rem; line-height:1; color:#FF8A6E; } .vj-cab:disabled{ cursor:default; } .vj-cab:disabled span{ visibility:hidden; } .vj-dentro{ padding:0 1rem 1rem; } .vj-carta dl{ margin:0 0 .8rem; } .vj-carta dt{ font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:#B9BED3; margin-top:.45rem; } .vj-carta dd{ margin:.1rem 0 0; } .vj-carta.abierta{ border-color:#B3A7FF; } .vj-carta.usada{ opacity:.5; } .vj-carta.sel,.vj-carta.ko{ border-width:2px; } .vj-carta.sel{ border-color:#B3A7FF; } .vj-carta.ko{ border-color:#FF8A6E; } .vj-inc.usada{ opacity:.4; text-decoration:line-through; } .vj-lista{ display:grid; gap:.45rem; margin:.6rem 0; } .vj-lista .vj-inc{ text-align:left; padding:.7rem 1rem; } .vj-res em{ color:#B3A7FF; font-style:normal; font-weight:800; }
-.vj-ficha dl{ margin:0; } .vj-quien{ border:1px solid #3A4468; border-radius:12px; padding:.8rem 1rem; margin:0 0 .7rem; color:#FFF8F2; } .vj-quien b{ color:#B3A7FF; } .vj-quien ul{ margin:.4rem 0 0; padding-left:1.1rem; line-height:1.5; }
+.vj-ficha dl{ margin:0; } .vj-rank-c{ display:flex; flex-wrap:wrap; gap:.6rem; margin:.6rem 0; } .vj-rank-c button{ white-space:nowrap; flex:1 0 auto; } .vj-rank-c button[aria-pressed=true]{ background:#FF8A6E; color:#0B1022; border-color:#FF8A6E; } .vj-rank label{ display:block; margin-top:.7rem; } .vj-rank .vj-ok{ display:flex; gap:.6rem; align-items:flex-start; font-size:.85rem; color:#B9BED3; } .vj-rank .vj-ok input{ width:22px; height:22px; min-height:0; min-width:0; padding:0; margin:0; flex:none; } .vj-rank a{ color:#B3A7FF; } .vj-rank .vj-go{ margin-top:.8rem; }
+.vj-quien{ border:1px solid #3A4468; border-radius:12px; padding:.8rem 1rem; margin:0 0 .7rem; color:#FFF8F2; } .vj-quien b{ color:#B3A7FF; } .vj-quien ul{ margin:.4rem 0 0; padding-left:1.1rem; line-height:1.5; }
 .vj-sello{ position:fixed; left:50%; top:14%; z-index:5; pointer-events:none; opacity:0; border:4px solid #FF8A6E; color:#FF8A6E; background:rgba(11,16,34,.94); border-radius:12px; padding:.7rem 1.4rem; font:800 clamp(1.3rem,6vw,2.4rem)/1.1 'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:.06em; text-align:center; width:max-content; max-width:82vw; }
 .vj-sello.ok{ border-color:#B3A7FF; color:#B3A7FF; } .vj-sello.on{ animation:vjsello 1.3s ease-out forwards; }
 @keyframes vjsello{ 0%{ opacity:0; transform:translate(-50%,-50%) rotate(-8deg) scale(2.6); } 18%{ opacity:1; transform:translate(-50%,-50%) rotate(-8deg) scale(.94); } 26%,75%{ opacity:1; transform:translate(-50%,-50%) rotate(-8deg) scale(1); } 100%{ opacity:0; transform:translate(-50%,-70%) rotate(-8deg) scale(1); } }
@@ -2282,6 +2283,7 @@ var CERT = (function(){
     return c.toDataURL('image/png');
   }
   return {
+    sucio:sucio,
     bloque:function(){ return '<div class="vj-cert"><p class="vj-k">Partida perfecta</p><h3>Tu certificado de crack</h3><label for="vjNombre">¿A nombre de quién? Nombre o apodo</label><div class="vj-cert-f"><input id="vjNombre" type="text" maxlength="40" autocomplete="name" placeholder="Tu nombre"><button type="button" class="vj-go" onclick="CERT.crea()">Crear</button></div><p class="vj-cert-av" role="status"></p><div id="vjCertVer"></div></div>'; },
     crea:function(){
       var i = document.getElementById('vjNombre'), av = document.querySelector('.vj-cert-av'), n = i.value.replace(/\s+/g,' ').trim();
@@ -2298,6 +2300,79 @@ var CERT = (function(){
       });
     },
     comparte:function(){ fetch(url).then(function(r){ return r.blob(); }).then(function(b){ return navigator.share({files:[new File([b],'certificado-crack-exportacion.png',{type:'image/png'})]}); }).catch(function(){}); }
+  };
+})();
+window.RANK_API = 'https://ranking-viaje.juan-peco.workers.dev';
+/* Ranking: solo aparece si hay dirección de Worker. Cuenta la primera partida de cada dispositivo. */
+var RANK = (function(){
+  var t0 = 0, clase = '', avisado = false;
+  function lee(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function pon(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function q(id){ return document.getElementById(id); }
+  function disp(){
+    var d = lee('viaje-disp');
+    if(!d){ var a = crypto.getRandomValues(new Uint8Array(16)); d = Array.from(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); pon('viaje-disp',d); }
+    return d;
+  }
+  function primera(){ try{ return JSON.parse(lee('viaje-primera')); }catch(e){ return null; } }
+  function quien(){ try{ return JSON.parse(lee('viaje-quien'))||{}; }catch(e){ return {}; } }
+  function campos(){
+    var v = quien(), lista = [['CI1','1.º CI'],['CI2','2.º CI'],['VIS','Otro centro']];
+    clase = v.clase || '';
+    return '<div class="vj-rank-c">'+lista.map(function(l){ return '<button type="button" class="vj-sec" aria-pressed="'+(clase===l[0])+'" onclick="RANK.clase(this,\''+l[0]+'\')">'+l[1]+'</button>'; }).join('')+'</div>'
+      +'<div id="vjCentroC"'+(clase==='VIS'?'':' hidden')+'><label for="vjCentro">Tu colegio o instituto</label><div class="vj-cert-f"><input id="vjCentro" type="text" autocomplete="off" maxlength="30"></div></div>'
+      +'<label for="vjApodo">Pon tu apodo (no tu nombre real)</label><div class="vj-cert-f"><input id="vjApodo" type="text" autocomplete="off" maxlength="15"></div>'
+      +'<label class="vj-ok"><input id="vjSi" type="checkbox"><span>Tengo 14 años o más y acepto que mi apodo, centro, puntos y tiempo se vean en público. <a href="/ranking.html#privacidad" target="_blank" rel="noopener">Privacidad</a></span></label>';
+  }
+  function rellena(){ var v = quien(); if(q('vjApodo')){ q('vjApodo').value = v.apodo||''; q('vjCentro').value = v.centro||''; q('vjSi').checked = !!v.ok; } }
+  function leeCampos(){ return { clase:clase, apodo:q('vjApodo').value.replace(/\s+/g,' ').trim(), centro:clase==='VIS'?q('vjCentro').value.replace(/\s+/g,' ').trim():'', ok:q('vjSi').checked }; }
+  function falta(v){ return !v.clase ? 'Elige tu clase u otro centro.' : (v.clase==='VIS' && v.centro.length<2) ? 'Escribe tu colegio o instituto.' : v.apodo.length<2 ? 'Pon un apodo de al menos 2 letras.' : (CERT.sucio(v.apodo)||CERT.sucio(v.centro)) ? 'Sin palabrotas, crack.' : !v.ok ? 'Marca la casilla para salir en el ranking.' : ''; }
+  return {
+    empieza:function(){ t0 = Date.now(); },
+    portada:function(){
+      if(!window.RANK_API || lee('viaje-dentro')) return '';
+      avisado = false; setTimeout(rellena,0);
+      return '<div class="vj-cert vj-rank"><p class="vj-k">Ranking público · opcional</p>'+campos()+'<p class="vj-cert-av" id="vjRankAv" role="status"></p></div>';
+    },
+    /* en la portada: sin apodo se juega sin ranking; con apodo, los datos deben estar completos */
+    apunta:function(){
+      if(!q('vjApodo')) return true;
+      var v = leeCampos();
+      if(!v.apodo){
+        if(!avisado){ avisado = true;
+          var a = q('vjRankAv'); a.innerHTML = '<b>⚠ Sin apodo no saldrás en el ranking.</b> Escríbelo ahora o pulsa «Jugar sin ranking».';
+          var b = document.querySelector('#vjCard > .vj-go'); b.textContent = 'Jugar sin ranking';
+          q('vjApodo').oninput = function(){ avisado = false; a.textContent = ''; b.textContent = 'Empezar el viaje'; q('vjApodo').oninput = null; };
+          b.scrollIntoView({block:'nearest'}); return false; }
+        pon('viaje-quien','{}'); return true; }
+      var f = falta(v); if(f){ q('vjRankAv').textContent = f; return false; }
+      pon('viaje-quien', JSON.stringify(v)); return true;
+    },
+    bloque:function(puntos){
+      if(!window.RANK_API) return '';
+      var p = primera();
+      if(!p){ p = { puntos:puntos, segundos:Math.max(20, Math.round((Date.now()-t0)/1000)) }; pon('viaje-primera', JSON.stringify(p)); }
+      var reloj = Math.floor(p.segundos/60)+':'+('0'+p.segundos%60).slice(-2);
+      if(lee('viaje-dentro')) return '<div class="vj-cert vj-rank"><p class="vj-k">Ranking público</p><p>Ya estás dentro: cuenta tu primera partida. <a href="/ranking.html?clase='+lee('viaje-dentro')+'">Ver el podio →</a></p></div>';
+      var h = '<div class="vj-cert vj-rank"><p class="vj-k">Ranking público</p><h3>¿Entras en el podio?</h3><p>Cuenta tu primera partida: <b>'+p.puntos+' puntos en '+reloj+'</b>. Participar es voluntario.</p>'
+        +campos()+'<button type="button" class="vj-go" id="vjEntra" onclick="RANK.entra()">Entrar en el ranking</button><p class="vj-cert-av" id="vjRankAv" role="status"></p></div>';
+      setTimeout(function(){ rellena(); if(quien().ok) RANK.entra(); },0);
+      return h;
+    },
+    clase:function(b,c){ clase = c; b.parentNode.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); q('vjCentroC').hidden = c!=='VIS'; },
+    entra:function(){
+      var av = q('vjRankAv'), p = primera(), v = leeCampos(), f = falta(v);
+      if(f){ av.textContent = f; return; }
+      pon('viaje-quien', JSON.stringify(v));
+      var boton = q('vjEntra'); boton.disabled = true; av.textContent = 'Enviando…';
+      var c = v.clase;
+      fetch(window.RANK_API+'/entrada',{ method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({ clase:c, apodo:v.apodo, centro:v.centro, puntos:p.puntos, segundos:p.segundos, dispositivo:disp() }) })
+        .then(function(r){ return r.json().then(function(j){ if(!r.ok){ var e = new Error(j.error); e.estado = r.status; throw e; } return j; }); })
+        .then(function(){ pon('viaje-dentro',c); av.innerHTML = '¡Dentro! <a href="/ranking.html?clase='+c+'">Ver el podio →</a>'; })
+        .catch(function(e){ boton.disabled = false; if(e.estado) av.textContent = e.message; else av.textContent = 'Sin conexión con el ranking. Inténtalo otra vez.';
+          if(e.message && e.message.indexOf('Ya estás')===0){ pon('viaje-dentro',c); av.innerHTML = e.message+' <a href="/ranking.html?clase='+c+'">Ver el podio →</a>'; } });
+    }
   };
 })();
 var Viaje = (function(){
@@ -2494,7 +2569,7 @@ var Viaje = (function(){
   function ver(sel_){ var e=q('vjCard').querySelector(sel_); if(e) e.scrollIntoView({block:'nearest'}); }
   function pinta(){
     ruta(); var c = q('vjCard');
-    if(i === -2){ c.innerHTML = '<p class="vj-k">Juego de comercio internacional</p><h3 class="vj-gancho vj-titular"><span>Un pedido de pimentón.</span><span>Siete decisiones.</span><span>¿Llegará, y lo cobrarás?</span></h3><ul class="vj-reglas"><li><b>Decides tú.</b> Eres quien exporta desde Murcia.</li><li><b>Fallar enseña.</b> Ves la consecuencia y corriges.</li><li><b>Te llevas tu chuleta</b> de exportador.</li><li><b>¿Las 7 a la primera?</b> Certificado de crack.</li></ul><p><small>100 puntos si aciertas a la primera, 50 si corriges. Las rachas suman extra.</small></p><button type="button" class="vj-go" onclick="Viaje.sigue()">Empezar el viaje</button>'; return; }
+    if(i === -2){ c.innerHTML = '<p class="vj-k">Juego de comercio internacional</p><h3 class="vj-gancho vj-titular"><span>Un pedido de pimentón.</span><span>Siete decisiones.</span><span>¿Llegará, y lo cobrarás?</span></h3><ul class="vj-reglas"><li><b>Decides tú.</b> Eres quien exporta desde Murcia.</li><li><b>Fallar enseña.</b> Ves la consecuencia y corriges.</li><li><b>Te llevas tu chuleta</b> de exportador.</li><li><b>¿Las 7 a la primera?</b> Certificado de crack.</li></ul><p><small>100 puntos si aciertas a la primera, 50 si corriges. Las rachas suman extra.</small></p>'+RANK.portada()+'<button type="button" class="vj-go" onclick="Viaje.sigue()">Empezar el viaje</button>'; return; }
     if(i < 0){ c.innerHTML = '<p class="vj-k">Tu producto</p><h3>Pimentón de Murcia DOP</h3><p>Denominación de Origen Protegida de la Unión Europea: solo puede llevar ese nombre el que cumple su pliego de condiciones.</p><h3>¿A quién se lo vas a vender fuera de la UE?</h3><p><strong>Tú vendes</strong>, como pyme o autónomo. Abre cada uno con + y elige.</p>'+tarjetas({o:PUBLICO}); return; }
     if(i >= P.length){ informe(); return; }
     var p = P[i];
@@ -2507,6 +2582,7 @@ var Viaje = (function(){
     var h = '<p class="vj-k">Tu resultado</p><h3 class="vj-gancho">'+rango+'</h3><p class="vj-total"><b id="vjCuenta" data-pts="'+pts+'">'+pts+'</b> puntos · '+bien+' de 7 a la primera'+(corr?' · '+corr+(corr===1?' error corregido':' errores corregidos'):'')+'</p>';
     h += '<div class="vj-pas">'+P.map(function(p,n){ var r=p.o[fin[n]]; return '<span class="'+(r.ok?'ok':'ko')+'" style="--d:'+(n*.25)+'s;--r:'+[-7,5,-3,8,-6,4,-5][n]+'deg">'+r.s+'</span>'; }).join('')+'</div>';
     h += bien===7 ? CERT.bloque() : '<p class="vj-reto">Acierta las 7 a la primera y llévate el <b>certificado de crack</b>.</p>';
+    h += RANK.bloque(pts);
     h += '<p class="vj-k">Tu chuleta de exportador</p><ol class="vj-chuleta">'+P.map(function(p){ return '<li><b>'+p.k.split(' · ')[1]+'</b> '+p.a+'</li>'; }).join('')+'</ol>';
     h += quienHace()+'<details class="vj-det"><summary>Ver mis decisiones</summary><ul class="vj-inf">';
     P.forEach(function(p,n){ var a=p.o[sel[n]], b=p.o[fin[n]]; h += '<li><b>'+(a.ok?'✓ ':(b.ok?'↻ ':'✗ '))+p.k.split(' · ')[1]+'</b><small>Primer intento: '+a.n+(sel[n]!==fin[n]?'<br>Al final: '+b.n:'')+'<br>Se trabaja en '+p.m+'.</small></li>'; });
@@ -2525,12 +2601,12 @@ var Viaje = (function(){
   return {
     abrir:function(){ q('vj').classList.add('on'); document.body.style.overflow='hidden'; empieza(); },
     cerrar:cerrar,
-    sigue:function(){ i++; parada(); if(i>=P.length && i>0){ var todo = P.every(function(p,n){ return p.o[fin[n]].ok; }); sello(todo?'Pedido entregado':'Fin del viaje', todo); } },
+    sigue:function(){ if(i===-2 && !RANK.apunta()) return; i++; parada(); if(i>=P.length && i>0){ var todo = P.every(function(p,n){ return p.o[fin[n]].ok; }); sello(todo?'Pedido entregado':'Fin del viaje', todo); } },
     mira:function(n){ if(cur!==null) return; var lista = !(i>=0 && P[i].inc); mira = (lista && mira===n) ? null : n; pinta();
       if(lista){ ver('#vjC'+n); } else { ver('.vj-ficha ~ .vj-go'); ver('#vjFicha dt'); } },
     reintenta:function(){ cur=null; mira=null; pinta(); arriba(); },
     elige:function(n){
-      if(i < 0){ tipo = n===1?'part':'pyme'; P = tipo==='part' ? [ENVASE('part'),MERCADO,ENVIO_P,COBRO_P,DINERO_P,PAPEL,FINAL_P] : [ENVASE('pyme'),MERCADO,ENTREGA,COBRO,DINERO,PAPEL,FINAL]; i=0; parada(); return; }
+      if(i < 0){ tipo = n===1?'part':'pyme'; P = tipo==='part' ? [ENVASE('part'),MERCADO,ENVIO_P,COBRO_P,DINERO_P,PAPEL,FINAL_P] : [ENVASE('pyme'),MERCADO,ENTREGA,COBRO,DINERO,PAPEL,FINAL]; i=0; RANK.empieza(); parada(); return; }
       if(cerrada(n)) return;
       cur=n; mira=n; var primera = sel[i]===undefined; if(primera) sel[i]=n; fin[i]=n;
       var bueno = P[i].o[n].ok, suma = 0;

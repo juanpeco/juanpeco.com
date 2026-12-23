@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Ranking · El viaje de una operación</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=Fraunces:wght@700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;background:#0B1022;color:#FFF8F2;font:500 16px/1.45 "DM Sans",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:1rem 1rem 3rem} h1{font:800 1.5rem/1.2 "Fraunces",Georgia,serif;margin:.4rem 0} h2{font:800 1.9rem/1.15 "Fraunces",Georgia,serif;margin:1.2rem 0 .2rem;text-align:center}
+small,.m{color:#B9BED3} nav{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.8rem 0}
+button{font:700 .95rem "DM Sans",system-ui,sans-serif;min-height:48px;border-radius:100px;border:1px solid #3A4468;background:#141B33;color:#FFF8F2;cursor:pointer;padding:0 .9rem}
+nav button[aria-pressed=true],.go{background:#FF8A6E;border-color:#FF8A6E;color:#0B1022}
+form{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.6rem 0 .3rem} input{flex:1;min-width:10rem;min-height:48px;border-radius:100px;border:1px solid #B3A7FF;background:#0B1022;color:#FFF8F2;padding:0 1.1rem;font:inherit}
+ol{list-style:none;padding:0;margin:.8rem 0}
+.g{--c:#F4C542}.p{--c:#CDD6E4}.b{--c:#D8894A}
+.medal{width:54px;height:54px;border-radius:50%;margin:auto;display:grid;place-items:center;font:800 1.4rem "Fraunces",Georgia,serif;color:#0B1022;background:radial-gradient(circle at 32% 28%,#fff,var(--c) 55%);box-shadow:0 0 0 4px rgba(255,255,255,.14),0 0 28px var(--c);flex:none}
+/* A podio */
+.podio{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;align-items:end;margin-top:1rem;text-align:center}
+.col{min-width:0;animation:sube .8s cubic-bezier(.2,1.3,.4,1) both} .col.g{animation-delay:.6s}.col.p{animation-delay:.3s}
+.col .n{font-weight:800;margin:.5rem 0 0;overflow-wrap:anywhere;font-size:.95rem}.col .t{color:var(--c);font-weight:800;font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;min-height:2.2rem}
+.peana{border-radius:14px 14px 0 0;background:linear-gradient(var(--c),#141B33 92%);padding-top:.6rem;color:#0B1022;font-weight:800}.g .peana{height:150px}.p .peana{height:112px}.b .peana{height:86px}
+.g .medal{width:68px;height:68px;font-size:1.8rem}
+li{display:flex;align-items:center;gap:.8rem;padding:.7rem .9rem;border-radius:12px;margin:.35rem 0;background:#141B33;animation:entra .45s both}
+li .r{width:2rem;color:#B9BED3;font-weight:800} li .n{flex:1;min-width:0;overflow-wrap:anywhere} li .s{font:700 1rem "JetBrains Mono",monospace;text-align:right} li .s small{display:block;font-size:.7rem}
+li.yo{outline:2px solid #FF8A6E;background:#2A2036}
+/* C aula */
+.cod{text-align:center;margin:.6rem 0}.cod b{display:block;font:700 clamp(2.4rem,13vw,4.5rem) "JetBrains Mono",monospace;letter-spacing:.18em;color:#B3A7FF}
+.top{display:flex;align-items:center;gap:.7rem;border:2px solid var(--c);border-radius:20px;padding:1rem;margin:.6rem 0;background:linear-gradient(100deg,rgba(255,255,255,.1),#141B33 60%);animation:entra .5s both}
+.top .medal{margin:0}.top .tx{flex:1;min-width:0}.top .n{font:800 clamp(1.15rem,5.2vw,2.4rem)/1.15 "Fraunces",Georgia,serif;overflow-wrap:anywhere}.top .t{color:var(--c);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem}.top .s{flex:none;font:700 1.2rem "JetBrains Mono",monospace;text-align:right}.top.yo{outline:3px solid #FF8A6E}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}.chips span{background:#141B33;border-radius:100px;padding:.45rem .8rem;animation:entra .4s both}.chips span.yo{outline:2px solid #FF8A6E}
+#av{min-height:1.4rem;color:#FF8A6E;font-weight:700}
+@keyframes sube{from{opacity:0;transform:translateY(60px)}}@keyframes entra{from{opacity:0;transform:translateX(-24px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+nav{grid-template-columns:repeat(2,1fr)} #clases{grid-template-columns:repeat(3,1fr)} .acc{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0} .x{min-height:36px;padding:0 .7rem;font-size:.8rem} a{color:#B3A7FF} details{margin:1.4rem 0;color:#B9BED3} summary{cursor:pointer;color:#B3A7FF;font-weight:700} .demo{border:1px dashed #FF8A6E;border-radius:12px;padding:.6rem .9rem;margin:.6rem 0} [hidden]{display:none!important}</style></head><body><main>
+<p><a href="/#viaje">← Volver al juego</a></p><h1>Ranking</h1><p class="demo" id="demo" hidden>Demostración: apodos y puntos inventados. No se guarda ni se envía nada.</p>
+<nav id="clases"><button type="button" data-c="CI1" aria-pressed="true">1.º CI</button><button type="button" data-c="CI2" aria-pressed="false">2.º CI</button><button type="button" data-c="VIS" aria-pressed="false">Otros centros</button></nav>
+<nav id="vistas"><button type="button" data-v="A" aria-pressed="true">Podio</button><button type="button" data-v="C" aria-pressed="false">Proyectar en clase</button></nav>
+<p id="av" role="status"></p><div id="v"></div>
+<div class="acc"><button type="button" class="x" id="mio" hidden>Borrar mi entrada</button></div>
+<details id="pd"><summary>Modo profe</summary><form id="pf"><input id="clave" type="password" placeholder="Clave de profe" aria-label="Clave de profe" autocomplete="off"><button>Entrar</button></form><button type="button" class="x" id="todo" hidden>Vaciar esta lista</button></details>
+<details id="privacidad"><summary>Privacidad</summary><p><b>Responsable:</b> Juan Peco, juanpeco.com (contacto en la web).<br><b>Qué se guarda:</b> apodo, puntos, tiempo, lista elegida, centro (si lo escribes) y un identificador aleatorio del dispositivo.<br><b>Para qué:</b> mostrar un ranking público en esta web, con tu consentimiento. Participar es voluntario.<br><b>Cuánto:</b> durante el curso; se borra a partir del 1 de septiembre. Se muestran los 50 primeros.<br><b>Dónde:</b> en Cloudflare, proveedor del servicio.<br><b>Tus derechos:</b> borra tu entrada desde aquí o pide al responsable el acceso, la rectificación o la supresión. También puedes reclamar ante la AEPD.</p><p>No pongas tu nombre real. Si tienes menos de 14 años, juega sin apuntarte.</p></details>
+</main><script src="ranking-config.js"></script><script src="ranking.js"></script></body></html>
