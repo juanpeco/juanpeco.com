@@ -597,6 +597,37 @@ body.x180-lock{ overflow:hidden; }
 .n-pitch{ list-style:none; padding:0; counter-reset:n; } .n-pitch li{ counter-increment:n; display:flex; gap:14px; align-items:baseline; padding:12px 0; border-bottom:1px solid var(--ed-border); font:600 1.15rem var(--ed-fh); } .n-pitch li::before{ content:counter(n); font-size:1.8rem; color:#FF8A6E; }
 @media(max-width:899px){ .x180-dots{ position:static; background:none; } .x180-lines{ font-size:clamp(1.8rem,8.4vw,2.6rem); min-height:2.4em; } .x180-final-line{ font-size:clamp(2rem,9.6vw,3rem); } }
 @media(prefers-reduced-motion:reduce){ .x180-lines .ln{ transform:none; filter:none; transition:none; } }
+
+/* ═══ 180 minutos · una pantalla, sin scroll, avanza solo ═══ */
+.x180{ height:100vh; height:100dvh; overflow:hidden; overscroll-behavior:none; touch-action:manipulation; }
+.x180 .x180-scene{ overflow:hidden; padding:3.6rem clamp(1rem,4vw,3rem) 5.2rem; }
+.x180 .x180-scenegrid{ flex:none; margin:auto; gap:clamp(.8rem,3vh,3rem); align-items:center; transform-origin:top center; }
+.x180 .x180-dots{ position:static; background:none; padding:0; margin:0 auto .6rem; width:100%; max-width:1180px; display:flex; align-items:center; gap:6px; }
+.x180 .x180-dots b{ margin-right:.4rem; white-space:nowrap; }
+.x180-bar{ flex:1; height:5px; border-radius:5px; background:rgba(255,255,255,.18); overflow:hidden; }
+.x180-bar i{ display:block; height:100%; width:0; background:linear-gradient(90deg,#FF8A6E,#B3A7FF); transition-property:width; transition-timing-function:linear; }
+.x180-bar.done i{ width:100%; }
+.x180 .x180-narrative{ min-height:0; }
+.x180 .x180-lines{ font-size:clamp(1.6rem,min(5vw,7vh),4rem); min-height:0; }
+.x180 .x180-hint{ opacity:1!important; margin-top:.9rem; align-self:flex-start; padding:.5rem .9rem; border:1px solid rgba(255,138,110,.55); border-radius:100px; background:rgba(226,101,75,.14); color:#FFF8F2; font-size:.72rem; }
+.x180 .x180-after{ margin-top:.8rem; min-height:6.2em; align-content:flex-start; gap:.6rem 1.4rem; }
+.x180-key{ flex-basis:100%; font:italic 500 clamp(1rem,min(2vw,3vh),1.45rem)/1.35 var(--ed-fh); color:#FF8A6E; animation:x180fade .8s both; }
+.x180 .x180-panel-label,.x180 .x180-tabs,.x180 #x180Ped{ display:none!important; }
+.x180 #x180Sim{ display:block!important; }
+.x180 .x180-panel{ padding:clamp(.7rem,2vh,1.6rem); margin:0; }
+.x180 .xsim{ padding:clamp(.8rem,2vh,1.4rem); }
+.x180 .n-people{ margin:.5rem 0; } .x180 .n-people i{ aspect-ratio:auto; height:clamp(3.4rem,16vh,9rem); }
+.x180 .n-huge{ font-size:clamp(1.7rem,min(4.4vw,6vh),3.2rem)!important; }
+.x180 .n-goal{ margin:.5rem 0; } .x180 .n-pitch{ margin:0; } .x180 .n-pitch li{ padding:clamp(.25rem,1vh,.75rem) 0; }
+.x180 .x180-footer{ padding:.7rem 1rem; flex-wrap:nowrap; }
+.x180 .x180-status{ display:none; }
+.x180 .x180-skip{ top:.6rem; }
+.x180-final{ flex-direction:column; gap:1.6rem; }
+.x180-end{ display:none; flex-wrap:wrap; gap:.8rem; justify-content:center; }
+.x180-end button{ font-weight:700; border-radius:100px; padding:.9rem 1.6rem; border:1px solid rgba(255,255,255,.35); color:#fff; background:transparent; cursor:pointer; }
+.x180-end button:first-child{ background:#C24E37; border-color:#C24E37; }
+@media(max-width:899px) and (orientation:portrait){ .x180 .x180-lines{ font-size:clamp(1.6rem,min(8.4vw,4.8vh),3rem); } }
+@media(orientation:landscape) and (max-height:600px){ .x180 .x180-scenegrid{ grid-template-columns:1fr 1fr; gap:1.2rem; } }
 </style>
 <style id="ed-doc-sheet">
 .doc-sheet{ position:fixed; inset:0; z-index:3000; display:none; }
@@ -1208,7 +1239,7 @@ body.x180-lock{ overflow:hidden; }
   <!-- Cierre -->
   <div id="x180Final" class="x180-final">
     <p id="x180FinalLine" class="x180-final-line"></p>
-    <button id="x180FinalExit" class="x180-final-exit" style="display:none;" onclick="Exp180.finish()">Volver a la web &rarr;</button>
+    <div id="x180End" class="x180-end"><button type="button" onclick="Exp180.share(this)">Compartir ↗</button><button type="button" onclick="Exp180.replay()">Verlo otra vez</button><button type="button" id="x180FinalExit" onclick="Exp180.finish()">Volver a la web &rarr;</button></div>
   </div>
 </div>
 
@@ -1544,7 +1575,7 @@ var Exp180 = (function(){
     finalTimers.forEach(clearTimeout); finalTimers = [];
     var line = q('x180FinalLine');
     line.textContent = ''; line.classList.remove('on'); line.removeAttribute('style');
-    q('x180FinalExit').style.display = 'none';
+    q('x180End').style.display = 'none';
   }
 
   function setState(s){
@@ -1564,9 +1595,29 @@ var Exp180 = (function(){
   function renderDots(){
     var html = '<b>'+SCENES[sceneIndex].time+'</b>';
     el.overlay.setAttribute('data-acto', ['I','II','III','IV','V'][sceneIndex]);
-    SCENES.forEach(function(s,i){ html += '<span class="dot'+(i===sceneIndex?' on':'')+'">'+(i===sceneIndex?'●':'○')+'</span> '; });
+    SCENES.forEach(function(s,i){ html += '<span class="x180-bar'+(i<sceneIndex?' done':'')+(i===sceneIndex?' now':'')+'"><i></i></span>'; });
     q('x180Dots').innerHTML = html;
   }
+  var HOLD = 5500;
+  function bar(to, ms){
+    var b = document.querySelector('#x180Dots .now i'); if(!b) return;
+    if(ms){ void b.offsetWidth; }
+    b.style.transitionDuration = (ms||0)+'ms'; b.style.width = (to*100)+'%';
+  }
+  function holdBar(){ var b = document.querySelector('#x180Dots .now i'); if(b){ var w = getComputedStyle(b).width; b.style.transitionDuration='0ms'; b.style.width=w; } }
+  function hint(){ q('x180Hint').innerHTML = '<span class="x180-hint-dot"></span>' + (playing ? 'Avanza solo · sin scroll' : 'En pausa · pulsa Reanudar'); }
+  // Todo cabe en una pantalla: si no, se reduce el conjunto
+  function fit(){
+    var sc = q('x180Scene'), g = sc.querySelector('.x180-scenegrid'), cs = getComputedStyle(sc);
+    g.style.transform = 'none'; g.style.marginBottom = '';
+    var avail = sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - q('x180Dots').offsetHeight - 12;
+    var h = g.offsetHeight;
+    if(h > avail){ g.style.transform = 'scale('+(avail/h)+')'; g.style.marginBottom = (avail-h)+'px'; }
+    sc.scrollTop = 0;
+  }
+  window.addEventListener('resize', function(){ if(el.overlay && el.overlay.classList.contains('state-scene')) fit(); });
+  // Sin scroll ni arrastre dentro de la experiencia
+  ['wheel','touchmove'].forEach(function(t){ q('exp180Overlay').addEventListener(t, function(ev){ if(!ev.target.closest('.x180-drawer-panel')) ev.preventDefault(); }, {passive:false}); });
 
   function hideIntroZone(el){
     if(!el) return;
@@ -1615,6 +1666,7 @@ var Exp180 = (function(){
     if(lbl) lbl.textContent = sc.ev.cat;
     q('x180Status').textContent = 'Escena ' + (sceneIndex+1) + ' de ' + SCENES.length;
     switchTab('sim');
+    hint(); fit();
   }
 
   function revealLinesUpTo(n){
@@ -1627,11 +1679,12 @@ var Exp180 = (function(){
   function runLineTimer(){
     clearTimeout(timer);
     if(!playing) return;
-    if(sceneFinished) return;
+    if(sceneFinished){ bar(1, HOLD); timer = setTimeout(nextScene, HOLD); return; }
     var sc = SCENES[sceneIndex];
     var curLine = sc.lines[revealed - 1];
     // Ritmo más ágil: pausa corta en "(...)", y lectura proporcional pero más rápida
     var delay = (curLine === "(...)") ? 900 : Math.max(1500, (curLine.split(' ').length/3.5)*1000 + 900);
+    bar(0.6*revealed/sc.lines.length, delay);
     timer = setTimeout(function(){
       // La comprobación terminal vive AQUÍ: así la última frase disfruta
       // de su tiempo de lectura antes de revelar los paneles.
@@ -1660,6 +1713,7 @@ var Exp180 = (function(){
     var wasFirstTime = !isBlockSeen(sceneIndex);
     var after = q('x180After');
     after.innerHTML =
+      '<p class="x180-key">'+SCENES[sceneIndex].obs+'</p>' +
       '<a onclick="Exp180.openDrawer()">Ver la ficha</a>' +
       (sceneIndex < SCENES.length-1 ? '<button class="next" onclick="Exp180.next()">Siguiente escena &rarr;</button>' : '<button class="next" onclick="Exp180.next()">Ver cierre &rarr;</button>');
     // Si esta era la primera vez en el bloque, revelar con fundido y recordarlo
@@ -1667,12 +1721,15 @@ var Exp180 = (function(){
       markBlockSeen(sceneIndex);
       setIntroVisibility(false);
     }
+    fit();
+    if(playing) runLineTimer();
   }
 
   function togglePlay(){
     playing = !playing;
     q('x180Play').textContent = playing ? 'Pausa' : 'Reanudar';
-    if(playing) runLineTimer(); else clearTimeout(timer);
+    hint();
+    if(playing) runLineTimer(); else { clearTimeout(timer); holdBar(); }
   }
 
   function prevScene(){
@@ -1727,6 +1784,7 @@ var Exp180 = (function(){
     var sc = SCENES[sceneIndex], e = sc.ev;
     q('x180DrawerBody').innerHTML =
       '<span class="cat">'+e.cat+'</span><h3>'+e.title+'</h3><p>'+e.desc+'</p>' +
+      '<span class="lbl">Lo que se trabaja</span><p>'+sc.comp.join(' · ')+'</p>' +
       '<span class="lbl">Contenidos</span><p>'+e.saber+'</p>' +
       '<span class="lbl">Qué se evalúa</span><p>'+e.crit+'</p>' +
       '<div class="ctx">Negociación internacional (0824), RA 3: diseñar el proceso de negociación proponiendo los términos más ventajosos. Real Decreto 1574/2011.</div>' +
@@ -1753,14 +1811,19 @@ var Exp180 = (function(){
       finalTimers.push(setTimeout(function(){
         lineEl.textContent = 'Fin.'; lineEl.style.opacity='.3'; lineEl.style.fontStyle='italic'; lineEl.style.fontSize='.9rem';
         lineEl.classList.add('on');
-        q('x180FinalExit').style.display = 'inline-block';
-        // Cierre automático: devuelve al recorrido de la web tras un último respiro
-        finalTimers.push(setTimeout(function(){
-          if(el.overlay.classList.contains('state-final')){ closeOverlay(); }
-        }, 6000));
+        q('x180End').style.display = 'flex';
       }, 1400));
     }
   }
+  function share(btn){
+    var url = 'https://juanpeco.com/#modulo-180';
+    var data = { title:'El objetivo no era la mejor oferta', text:'¿Has negociado lo que necesitabas o lo que parecía mejor?', url:url };
+    if(navigator.share){ navigator.share(data).catch(function(){}); return; }
+    var done = function(){ btn.textContent = 'Enlace copiado ✓'; };
+    if(navigator.clipboard){ navigator.clipboard.writeText(url).then(done, function(){ prompt('Copia el enlace', url); }); }
+    else prompt('Copia el enlace', url);
+  }
+  function replay(){ clearFinal(); startClassroom(); }
 
   function closeOverlay(){
     if(!el.overlay.classList.contains('is-active')) return;
@@ -1789,7 +1852,9 @@ var Exp180 = (function(){
     tab: switchTab,
     openDrawer: openDrawer,
     closeDrawer: closeDrawer,
-    finish: closeOverlay
+    finish: closeOverlay,
+    share: share,
+    replay: replay
   };
 
   init();
