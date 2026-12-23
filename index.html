@@ -701,6 +701,86 @@ body.x180-lock{ overflow:hidden; }
 @media(max-width:720px){ .doc-panel{ top:0; left:0; transform:none; width:100vw; height:100vh; border-radius:0; } }
 
 </style>
+<style>
+.vj-door{ background:#0B1022; color:#FFF8F2; border-radius:28px; padding:clamp(2rem,5vw,4rem); text-align:center; }
+.vj-door .pill{ justify-content:center; } .vj-door h2{ color:#FFF8F2; margin:.8rem auto; max-width:none; } .vj-door .lead{ color:#B9BED3; margin:0 auto 1.8rem; }
+.vj-start,.vj .vj-go{ font:700 1rem/1 'DM Sans',system-ui,sans-serif; background:#FF8A6E; color:#0B1022; border:0; border-radius:100px; padding:1rem 1.8rem; min-height:48px; cursor:pointer; }
+.vj-esp{ margin-top:2rem; text-align:left; border-top:1px solid rgba(255,255,255,.12); padding-top:1rem; color:#B9BED3; }
+.vj-esp summary{ cursor:pointer; color:#B3A7FF; font-weight:700; min-height:44px; } .vj-esp ul{ display:grid; gap:.5rem 1.5rem; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); padding:0; list-style:none; margin-top:1rem; } .vj-esp b{ color:#FFF8F2; }
+.vj{ position:fixed; inset:0; z-index:2000; display:none; flex-direction:column; background:#0B1022; color:#FFF8F2; font-family:'DM Sans',system-ui,sans-serif; }
+.vj.on{ display:flex; }
+.vj-top{ display:flex; align-items:center; gap:1rem; padding:.8rem 1rem; max-width:900px; width:100%; margin:auto; box-sizing:border-box; }
+.vj-ruta{ flex:1; position:relative; display:flex; justify-content:space-between; }
+.vj-ruta::before,.vj-ruta s{ content:''; position:absolute; left:0; top:50%; height:2px; background:rgba(255,255,255,.18); width:100%; }
+.vj-ruta s{ background:#FF8A6E; width:0; transition:width .8s ease; }
+.vj-ruta i{ position:relative; width:12px; height:12px; border-radius:50%; background:#1F2847; border:2px solid rgba(255,255,255,.3); }
+.vj-ruta i.ok{ background:#B3A7FF; border-color:#B3A7FF; } .vj-ruta i.ko{ background:#FF8A6E; border-color:#FF8A6E; }
+.vj-ruta em{ position:absolute; top:50%; left:0; width:22px; height:18px; margin:-9px 0 0 -11px; border-radius:4px; background:#FFF8F2; transition:left .8s ease; z-index:2; }
+.vj-ruta em::after{ content:''; position:absolute; left:9px; top:0; width:4px; height:18px; background:#FF8A6E; }
+.vj-x{ background:none; color:#B9BED3; border:1px solid rgba(255,255,255,.18); border-radius:100px; min-height:44px; padding:0 1rem; cursor:pointer; }
+.vj-body{ flex:1; min-height:0; overflow:auto; display:flex; padding:.5rem 1.2rem 1.5rem; }
+.vj-card{ margin:auto; width:100%; max-width:640px; }
+.vj-k{ color:#FF8A6E; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase; margin:0 0 .6rem; }
+.vj h3{ font:600 clamp(1.6rem,6vw,2.6rem)/1.15 'Fraunces',Georgia,serif; color:#FFF8F2; margin:0 0 1rem; }
+.vj p{ color:#B9BED3; line-height:1.5; }
+.vj-op{ display:block; width:100%; text-align:left; margin:.55rem 0; padding:.9rem 1rem; border-radius:14px; border:1px solid rgba(255,255,255,.16); background:#141B33; color:#FFF8F2; font:500 1rem/1.4 inherit; font-family:inherit; cursor:pointer; min-height:48px; }
+.vj-op:disabled{ opacity:.45; cursor:default; } .vj-op.sel{ opacity:1; border-color:#FF8A6E; background:#2A2036; } .vj-op.sel.ok{ border-color:#B3A7FF; background:#22224A; }
+.vj-res{ margin:.9rem 0; padding:.8rem 1rem; border-left:3px solid #FF8A6E; background:#141B33; border-radius:0 12px 12px 0; } .vj-res.ok{ border-color:#B3A7FF; }
+.vj-res b{ display:block; color:#FF8A6E; margin-bottom:.25rem; } .vj-res.ok b{ color:#B3A7FF; } .vj-res span{ color:#FFF8F2; font-size:.95rem; }
+.vj-inf{ list-style:none; padding:0; } .vj-inf li{ padding:.8rem 0; border-top:1px solid rgba(255,255,255,.12); } .vj-inf b{ color:#FFF8F2; } .vj-inf small{ display:block; color:#B9BED3; line-height:1.45; }
+.vj-cta{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; } .vj .vj-sec{ background:none; color:#FFF8F2; border:1px solid rgba(255,255,255,.3); border-radius:100px; min-height:48px; padding:0 1.3rem; font-weight:700; cursor:pointer; }
+.vj-dia{ flex:1; font:700 .8rem/1 'JetBrains Mono',monospace; letter-spacing:.15em; text-transform:uppercase; color:#FF8A6E; }
+.vj-escena{ flex:none; height:clamp(90px,21vh,190px); max-width:900px; width:100%; margin:auto; } .vj-escena svg{ width:100%; height:100%; overflow:visible; }
+#vjMapa .base{ fill:none; stroke:rgba(255,255,255,.22); stroke-width:2; stroke-dasharray:3 6; } #vjMapa .hecho{ fill:none; stroke:#FF8A6E; stroke-width:3; stroke-linecap:round; stroke-dasharray:0 999; }
+#vjMapa .olas path{ fill:none; stroke:rgba(179,167,255,.18); stroke-width:1.5; animation:vjola 6s linear infinite; } @keyframes vjola{ to{ transform:translateX(40px); } }
+#vjMapa circle{ fill:#1F2847; stroke:rgba(255,255,255,.45); stroke-width:2; } #vjMapa circle.ok{ fill:#B3A7FF; stroke:#B3A7FF; } #vjMapa circle.ko{ fill:#FF8A6E; stroke:#FF8A6E; }
+#vjMapa text{ fill:#B9BED3; font:700 10px 'DM Sans',sans-serif; text-anchor:middle; letter-spacing:.08em; }
+#vjCaja rect{ fill:#FFF8F2; } #vjCaja path{ fill:#FF8A6E; } #vjMapa #vjCaja .halo{ fill:rgba(255,138,110,.18); stroke:none; animation:vjlat 1.6s ease-in-out infinite; } @keyframes vjlat{ 50%{ r:20px; } }
+.vj-med{ flex:none; display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; max-width:640px; width:100%; box-sizing:border-box; margin:.3rem auto; padding:0 1.2rem; }
+.vj-med span{ font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:#B9BED3; } .vj-med i{ display:block; height:7px; border-radius:9px; background:#1F2847; overflow:hidden; margin-top:.25rem; }
+.vj-med b{ display:block; height:100%; width:70%; background:#B3A7FF; transition:width .9s cubic-bezier(.2,1.4,.4,1), background .4s; } .vj-med b.bajo{ background:#FF8A6E; }
+.vj-g{ margin:.6rem 0 .4rem; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:#B9BED3; }
+.vj-incs{ display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; } .vj-inc{ min-height:46px; border-radius:10px; border:1px solid #3A4468; background:#141B33; color:#FFF8F2; font:700 .95rem 'DM Sans',system-ui,sans-serif; cursor:pointer; } .vj-inc.on{ border-color:#FF8A6E; background:#FF8A6E; color:#0B1022; }
+.vj-pista{ color:#B9BED3; } .vj-ficha{ border:1px solid #3A4468; border-radius:12px; padding:.9rem 1rem; margin:.8rem 0; color:#FFF8F2; } .vj-ficha b{ color:#B3A7FF; } .vj-ficha dl{ margin:.5rem 0 0; } .vj-ficha dt{ font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:#FF8A6E; margin-top:.55rem; } .vj-ficha dd{ margin:.15rem 0 0; line-height:1.45; }
+.vj-hud{ display:flex; gap:.8rem; align-items:center; font:700 .8rem "DM Sans",system-ui,sans-serif; color:#B9BED3; } #vjPts{ color:#FF8A6E; font-size:1rem; display:inline-block; } #vjPts.sube{ animation:vjsube .7s ease; } @keyframes vjsube{ 40%{ transform:scale(1.5); } } .vj-card h3.vj-gancho{ font-size:2rem; line-height:1.18; } .vj-reglas{ list-style:none; padding:0; margin:1rem 0; } .vj-reglas li{ border-left:2px solid #B3A7FF; padding:.2rem 0 .2rem .8rem; margin:.6rem 0; color:#FFF8F2; } .vj-mas{ color:#FF8A6E !important; font-size:1.05rem; } .vj-total{ color:#FFF8F2; } .vj-total b{ font-size:2.4rem; color:#FF8A6E; } .vj-chuleta{ padding-left:1.2rem; color:#FFF8F2; line-height:1.45; } .vj-chuleta li{ margin:.55rem 0; } .vj-chuleta b{ color:#B3A7FF; display:block; } .vj-det{ margin:1rem 0; color:#FFF8F2; } .vj-fuentes a{ color:#FFF8F2; } .vj-fuentes li{ margin:.45rem 0; } .vj-det summary{ cursor:pointer; color:#B3A7FF; font-weight:700; } @media (prefers-reduced-motion:reduce){ #vjPts.sube{ animation:none; } } .vj-carta{ border:1px solid #3A4468; background:#141B33; color:#FFF8F2; border-radius:14px; font:400 .95rem/1.4 "DM Sans",system-ui,sans-serif; } .vj-cab{ display:flex; width:100%; justify-content:space-between; align-items:center; gap:1rem; min-height:54px; padding:.6rem 1rem; background:none; border:0; color:#B3A7FF; text-align:left; font:inherit; cursor:pointer; } .vj-cab strong{ font-size:1.05rem; } .vj-cab span{ font-size:1.6rem; line-height:1; color:#FF8A6E; } .vj-cab:disabled{ cursor:default; } .vj-cab:disabled span{ visibility:hidden; } .vj-dentro{ padding:0 1rem 1rem; } .vj-carta dl{ margin:0 0 .8rem; } .vj-carta dt{ font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:#B9BED3; margin-top:.45rem; } .vj-carta dd{ margin:.1rem 0 0; } .vj-carta.abierta{ border-color:#B3A7FF; } .vj-carta.usada{ opacity:.5; } .vj-carta.sel,.vj-carta.ko{ border-width:2px; } .vj-carta.sel{ border-color:#B3A7FF; } .vj-carta.ko{ border-color:#FF8A6E; } .vj-inc.usada{ opacity:.4; text-decoration:line-through; } .vj-lista{ display:grid; gap:.45rem; margin:.6rem 0; } .vj-lista .vj-inc{ text-align:left; padding:.7rem 1rem; } .vj-res em{ color:#B3A7FF; font-style:normal; font-weight:800; }
+.vj-ficha dl{ margin:0; } .vj-quien{ border:1px solid #3A4468; border-radius:12px; padding:.8rem 1rem; margin:0 0 .7rem; color:#FFF8F2; } .vj-quien b{ color:#B3A7FF; } .vj-quien ul{ margin:.4rem 0 0; padding-left:1.1rem; line-height:1.5; }
+.vj-sello{ position:fixed; left:50%; top:14%; z-index:5; pointer-events:none; opacity:0; border:4px solid #FF8A6E; color:#FF8A6E; background:rgba(11,16,34,.94); border-radius:12px; padding:.7rem 1.4rem; font:800 clamp(1.3rem,6vw,2.4rem)/1.1 'DM Sans',sans-serif; text-transform:uppercase; letter-spacing:.06em; text-align:center; width:max-content; max-width:82vw; }
+.vj-sello.ok{ border-color:#B3A7FF; color:#B3A7FF; } .vj-sello.on{ animation:vjsello 1.3s ease-out forwards; }
+@keyframes vjsello{ 0%{ opacity:0; transform:translate(-50%,-50%) rotate(-8deg) scale(2.6); } 18%{ opacity:1; transform:translate(-50%,-50%) rotate(-8deg) scale(.94); } 26%,75%{ opacity:1; transform:translate(-50%,-50%) rotate(-8deg) scale(1); } 100%{ opacity:0; transform:translate(-50%,-70%) rotate(-8deg) scale(1); } }
+.vj.tiembla .vj-escena{ animation:vjtiembla .45s; } @keyframes vjtiembla{ 20%,60%{ transform:translateX(-7px); } 40%,80%{ transform:translateX(7px); } }
+.vj-pas{ display:flex; flex-wrap:wrap; gap:.6rem; margin:0 0 1.2rem; } .vj-pas span{ border:2px solid #FF8A6E; color:#FF8A6E; border-radius:8px; padding:.45rem .7rem; font-weight:800; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; transform:rotate(var(--r)); animation:vjpas .45s var(--d) backwards; } .vj-pas span.ok{ border-color:#B3A7FF; color:#B3A7FF; }
+@keyframes vjpas{ from{ opacity:0; transform:rotate(var(--r)) scale(2.4); } }
+@media(max-height:560px){ .vj-escena{ height:70px; } }
+@media(prefers-reduced-motion:reduce){ #vjMapa .olas path,#vjMapa #vjCaja .halo,.vj-sello.on,.vj.tiembla .vj-escena,.vj-pas span{ animation-duration:.01s; animation-iteration-count:1; } .vj-sello.on{ animation:vjsello 1.3s steps(1) forwards; } }
+@media print{ .vj-escena,.vj-med,.vj-sello{ display:none!important; } body.vj-print > *:not(.vj){ display:none!important; } body.vj-print .vj{ position:static; display:block; background:#fff; } body.vj-print .vj-top,body.vj-print .vj-cta{ display:none; } body.vj-print .vj *{ color:#111!important; background:none!important; } body.vj-print .vj-body{ overflow:visible; display:block; } }
+@media(prefers-reduced-motion:reduce){ .vj-ruta s,.vj-ruta em{ transition:none; } }
+.vj-polvo{ position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:4; }
+.vj.portada{ background-image:radial-gradient(120% 70% at 50% 110%,rgba(232,69,44,.34),transparent 70%); }
+.vj-titular span{ display:block; animation:vjentra .7s cubic-bezier(.2,.9,.3,1) both; } .vj-titular span:nth-child(2){ animation-delay:.35s; color:#B3A7FF; } .vj-titular span:nth-child(3){ animation-delay:.7s; color:#FF8A6E; }
+.vj .vj-card h3.vj-titular{ font-size:clamp(2.1rem,9vw,3.6rem); line-height:1.08; }
+@keyframes vjentra{ from{ opacity:0; transform:translateY(28px) scale(.96); } }
+.vj.portada .vj-card .vj-go{ animation:vjlate 1.8s ease-in-out 1.2s infinite; } @keyframes vjlate{ 50%{ transform:scale(1.06); box-shadow:0 0 0 12px rgba(255,138,110,.14); } }
+.vj-cap{ position:fixed; inset:0; z-index:8; border:0; margin:0; padding:1rem; width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; background:radial-gradient(90% 60% at 50% 50%,#2A1C38,#0B1022 75%); color:#FFF8F2; font-family:"DM Sans",system-ui,sans-serif; cursor:pointer; transition:opacity .3s; }
+.vj-cap.fuera{ opacity:0; pointer-events:none; }
+.vj-cap .d{ font:700 .9rem "JetBrains Mono",monospace; letter-spacing:.35em; text-transform:uppercase; color:#FF8A6E; }
+.vj-cap .n{ font:800 min(42vw,15rem)/1 "Fraunces",Georgia,serif; color:#B3A7FF; animation:vjgolpe .55s cubic-bezier(.2,1.5,.4,1) both; }
+.vj-cap .t{ font-size:clamp(1.7rem,7vw,3rem); font-weight:800; text-align:center; animation:vjentra .5s .15s both; }
+.vj-cap i{ width:min(60vw,20rem); height:3px; background:#FF8A6E; transform-origin:left; animation:vjraya 1.15s linear both; }
+@keyframes vjraya{ from{ transform:scaleX(0); } } @keyframes vjgolpe{ from{ opacity:0; transform:scale(2.4); } }
+.vj-destello{ position:fixed; inset:0; z-index:3; pointer-events:none; animation:vjfogonazo .75s ease-out forwards; }
+.vj-destello.ok{ box-shadow:inset 0 0 140px 30px rgba(179,167,255,.75); } .vj-destello.ko{ box-shadow:inset 0 0 160px 40px rgba(232,69,44,.85); background:rgba(232,69,44,.16); }
+@keyframes vjfogonazo{ to{ opacity:0; } }
+.vj-racha{ position:fixed; left:0; right:0; top:30%; z-index:6; pointer-events:none; text-align:center; font:800 clamp(2rem,11vw,4.5rem) "DM Sans",system-ui,sans-serif; color:#FFF8F2; text-shadow:0 0 30px #E8452C,0 3px 0 #B8231A; animation:vjracha 1.5s ease forwards; }
+@keyframes vjracha{ 0%{ opacity:0; transform:scale(2.2) rotate(-8deg); } 18%{ opacity:1; transform:scale(1) rotate(-4deg); } 75%{ opacity:1; } 100%{ opacity:0; transform:translateY(-40px) rotate(-4deg); } }
+.vj-vuela{ position:fixed; left:0; right:0; top:50%; z-index:6; pointer-events:none; text-align:center; font:800 3rem "DM Sans",system-ui,sans-serif; color:#FF8A6E; text-shadow:0 4px 20px #000; animation:vjvuela 1.2s cubic-bezier(.5,0,.3,1) forwards; }
+@keyframes vjvuela{ 0%{ opacity:0; transform:scale(.4); } 20%,45%{ opacity:1; transform:scale(1.2); } 100%{ opacity:0; transform:translate(var(--x),var(--y)) scale(.3); } }
+#vjCard > *{ animation:vjsube2 .45s ease both; } @keyframes vjsube2{ from{ opacity:0; transform:translateY(14px); } }
+.vj-total b{ font-size:4.2rem !important; font-variant-numeric:tabular-nums; }
+@media(prefers-reduced-motion:reduce){ .vj-titular span,.vj.portada .vj-card .vj-go,#vjCard > *{ animation:none; } }
+@media print{ .vj-polvo,.vj-cap,.vj-destello,.vj-racha,.vj-vuela{ display:none!important; } #vjCard > *{ animation:none!important; } }
+.vj-cert{ border:2px solid #B3A7FF; border-radius:16px; padding:1rem; margin:0 0 1.4rem; background:#141B33; color:#FFF8F2; } .vj-cert label{ display:block; margin-bottom:.4rem; } .vj-cert-f{ display:flex; gap:.5rem; flex-wrap:wrap; } .vj-cert input{ flex:1; min-width:11rem; min-height:48px; border-radius:100px; border:1px solid #B3A7FF; background:#0B1022; color:#FFF8F2; padding:0 1.1rem; font:500 1rem "DM Sans",system-ui,sans-serif; } .vj-cert img{ width:100%; height:auto; border-radius:10px; margin-top:.6rem; } .vj-cert a.vj-sec{ display:inline-flex; align-items:center; text-decoration:none; color:#FFF8F2; border:1px solid rgba(255,255,255,.3); border-radius:100px; min-height:48px; padding:0 1.4rem; } .vj-reto{ border:1px dashed #FF8A6E; border-radius:12px; padding:.8rem 1rem; color:#FFF8F2; }
+@media print{ .vj-cert,.vj-reto{ display:none!important; } }
+</style>
 </head>
 <body class="h-full">
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -799,6 +879,16 @@ body.x180-lock{ overflow:hidden; }
 </section>
 
 <!-- ── ESPECIALIDADES ── -->
+<section id="viaje" class="sec">
+  <div class="wrap">
+    <div class="vj-door reveal">
+      <p class="pill">Juega la operación</p>
+      <h2>El viaje de una operación</h2>
+      <p class="lead">Saca Pimentón de Murcia DOP y llévalo hasta un cliente de fuera de la Unión Europea. Siete decisiones, sus consecuencias y un informe final.</p>
+      <button type="button" class="vj-start" onclick="Viaje.abrir()">Empezar el viaje →</button>
+    </div>
+  </div>
+</section>
 <section id="especializacion" class="sec">
   <div class="wrap">
     <header class="head reveal">
@@ -2087,6 +2177,379 @@ var JP_PROOF = { testimonios: [], recurso: null };
       R.appendChild(d); R.appendChild(a); R.hidden=false;
     }
   }catch(e){}
+})();
+</script>
+<div class="vj" id="vj" role="dialog" aria-modal="true" aria-label="El viaje de una operación">
+  <div class="vj-top"><div class="vj-dia" id="vjDia">Día 0</div><div class="vj-hud"><span id="vjPaso">7 paradas</span><span id="vjPts">0 pts</span></div><button type="button" class="vj-x" onclick="Viaje.cerrar()">Salir ×</button></div>
+  <div class="vj-escena"><svg id="vjMapa" viewBox="0 0 400 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g class="olas"><path d="M-40 112q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/><path d="M-20 122q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/></g>
+    <path id="vjCamino" class="base" d="M28 96C90 20 160 18 205 58S310 104 372 40"/><path id="vjHecho" class="hecho" d="M28 96C90 20 160 18 205 58S310 104 372 40"/>
+    <g id="vjPuntos"></g><text x="28" y="116">Murcia</text><text x="372" y="22">Destino</text>
+    <g id="vjCaja"><circle r="15" class="halo"/><rect x="-9" y="-8" width="18" height="16" rx="3"/><path d="M-2-8h4v16h-4z"/></g>
+  </svg></div>
+  <div class="vj-med" id="vjMed"><div><span>Margen</span><i><b></b></i></div><div><span>Seguridad</span><i><b></b></i></div><div><span>Caja</span><i><b></b></i></div></div>
+  <div class="vj-body"><div class="vj-card" id="vjCard" aria-live="polite"></div></div>
+  <div class="vj-sello" id="vjSello" aria-hidden="true"></div>
+</div>
+<script>
+/* efectos: polvo de pimentón, capítulos, aciertos, fallos y final. Nada si se pide menos movimiento. */
+var FX = (function(){
+  var quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var cv, cx, ps = [], raf = 0, ambiente = false, W = 0, H = 0;
+  var COL = ['#FF8A6E','#E8452C','#B8231A','#FFB08F','#B3A7FF'];
+  function vj(){ return document.getElementById('vj'); }
+  function lienzo(){
+    if(!cv){ cv = document.createElement('canvas'); cv.className = 'vj-polvo'; cv.setAttribute('aria-hidden','true'); vj().appendChild(cv); cx = cv.getContext('2d'); }
+    if(W!==innerWidth || H!==innerHeight){ W = innerWidth; H = innerHeight; var d = Math.min(devicePixelRatio||1, 2); cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); }
+  }
+  function mota(o){ ps.push(o); }
+  function flota(y){ mota({x:Math.random()*W, y:y===undefined?H+8:y, vx:(Math.random()-.5)*.3, vy:-(.25+Math.random()*.7), r:.8+Math.random()*2.6, c:COL[Math.random()*4|0], a:.25+Math.random()*.5, g:0, v:1, d:0}); }
+  function paso(){
+    raf = 0; if(!vj().classList.contains('on')){ ps = []; return; }
+    lienzo(); cx.clearRect(0,0,W,H);
+    if(ambiente && ps.length < 70 && Math.random()<.5) flota();
+    ps = ps.filter(function(p){
+      p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= .992; p.v -= p.d;
+      if(p.v<=0 || p.y<-12 || p.y>H+20) return false;
+      cx.globalAlpha = p.a*Math.min(1,p.v*2); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x,p.y,p.r,0,7); cx.fill(); return true;
+    });
+    if(ps.length || ambiente) raf = requestAnimationFrame(paso);
+  }
+  function anda(){ if(!raf) raf = requestAnimationFrame(paso); }
+  function estalla(x,y,n,f){
+    lienzo(); for(var k=0;k<n;k++){ var a = Math.random()*6.283, s = (2+Math.random()*7)*f; mota({x:x, y:y, vx:Math.cos(a)*s, vy:Math.sin(a)*s-3*f, r:1.5+Math.random()*3.5, c:COL[Math.random()*COL.length|0], a:.95, g:.17, v:1, d:.012+Math.random()*.012}); }
+    anda();
+  }
+  function destello(clase){ var e = document.createElement('div'); e.className = 'vj-destello '+clase; vj().appendChild(e); setTimeout(function(){ e.remove(); }, 800); }
+  function quita(){ var e = vj().querySelector('.vj-cap'); if(e) e.remove(); }
+  return {
+    ambiente:function(si){ if(quieto) return; ambiente = si; if(si){ lienzo(); if(!ps.length) for(var k=0;k<40;k++) flota(Math.random()*H); anda(); } },
+    limpia:function(){ quita(); ps = []; if(cx) cx.clearRect(0,0,W,H); },
+    capitulo:function(n,nombre,dia){
+      quita(); if(quieto) return;
+      var e = document.createElement('button'); e.type = 'button'; e.className = 'vj-cap'; e.setAttribute('aria-label','Parada '+n+': '+nombre+'. Tocar para seguir');
+      e.innerHTML = '<span class="d">'+dia+'</span><span class="n">'+n+'</span><span class="t">'+nombre+'</span><i></i>';
+      var fuera = function(){ e.classList.add('fuera'); setTimeout(function(){ e.remove(); }, 300); };
+      e.onclick = fuera; vj().appendChild(e); setTimeout(fuera, 1150);
+    },
+    bien:function(racha){
+      if(quieto) return; destello('ok'); estalla(W/2, H*.22, 70+Math.min(racha,5)*25, 1);
+      if(racha>1){ var e = document.createElement('div'); e.className = 'vj-racha'; e.textContent = 'RACHA ×'+racha; vj().appendChild(e); setTimeout(function(){ e.remove(); }, 1500); }
+    },
+    mal:function(){ if(!quieto) destello('ko'); },
+    suma:function(n){
+      if(quieto || !n) return; var m = document.getElementById('vjPts').getBoundingClientRect(), e = document.createElement('div');
+      e.className = 'vj-vuela'; e.textContent = '+'+n; vj().appendChild(e);
+      e.style.setProperty('--x',(m.left+m.width/2-innerWidth/2)+'px'); e.style.setProperty('--y',(m.top-innerHeight*.5)+'px'); setTimeout(function(){ e.remove(); }, 1200);
+    },
+    cuenta:function(el,hasta){
+      if(quieto){ el.textContent = hasta; return; } var t0 = null;
+      (function f(){ requestAnimationFrame(function(t){ if(t0===null) t0 = t; var k = Math.min((t-t0)/1500,1); el.textContent = Math.round(hasta*(1-Math.pow(1-k,3))); if(k<1) f(); }); })();
+    },
+    fiesta:function(){ if(quieto) return; [0,350,750,1200].forEach(function(t,k){ setTimeout(function(){ if(vj().classList.contains('on')){ lienzo(); estalla(W*[.5,.2,.8,.5][k], H*[.3,.25,.25,.18][k], 110, 1.1); } }, t); }); }
+  };
+})();
+/* certificado de crack: solo con las 7 a la primera. El nombre no sale del dispositivo. */
+var CERT = (function(){
+  var url = '';
+  var FEO = /^(put[oa]s?|putada|putilla|put[oa]n|hij[oa]put[oa]|hdp|hijueputa|mierd\w*|jod(er|ete|id[oa])|joputa|gilipoll\w*|gilip[oi]chas?|cabr[oó]n\w*|coñ[oa]s?|polla[sz]?|pollon|verga|pich[aá]|chich[oi]|zorr[oa]n?a?s?|maric[oó]n\w*|marica|bollera|subnormal\w*|retrasad[oa]|imb[eé]cil\w*|idiota|est[uú]pid[oa]|capull[oa]|pendej[oa]|mamon\w*|mam[oó]n\w*|culo|culer[oa]|caga\w*|follar?|follador\w*|follamos|puñet\w*|nazi|fuck\w*|shit|bitch|dick)$/;
+  function sucio(n){
+    var t = n.toLowerCase().replace(/[4@]/g,'a').replace(/3/g,'e').replace(/[1!]/g,'i').replace(/0/g,'o').replace(/[5$]/g,'s').replace(/7/g,'t');
+    var partes = t.split(/[^a-záéíóúüñ]+/).filter(Boolean), junto = partes.every(function(p){ return p.length===1; }) ? [partes.join('')] : [];
+    return partes.concat(junto).some(function(p){ return FEO.test(p) || FEO.test(p.replace(/(.)\1{2,}/g,'$1')) || FEO.test(p.replace(/(.)\1+/g,'$1')); }) || /hij[oa] ?de ?(la )?(gran )?put/.test(t);
+  }
+  function pinta(nombre, pts){
+    var c = document.createElement('canvas'); c.width = 1080; c.height = 1350; var x = c.getContext('2d');
+    var g = x.createRadialGradient(540,1350,50,540,900,1200); g.addColorStop(0,'#4A1A24'); g.addColorStop(.55,'#141B33'); g.addColorStop(1,'#0B1022'); x.fillStyle = g; x.fillRect(0,0,1080,1350);
+    var r = 7, COL = ['#FF8A6E','#E8452C','#B8231A','#B3A7FF'];
+    for(var k=0;k<170;k++){ r = (r*16807)%2147483647; var a = r%1080; r = (r*16807)%2147483647; var b = r%1350; if(a>130 && a<950 && b>130 && b<1270) continue; x.fillStyle = COL[k%4]; x.globalAlpha = .75; x.beginPath(); x.arc(a,b,3+r%8,0,7); x.fill(); }
+    x.globalAlpha = 1; x.strokeStyle = '#B3A7FF'; x.lineWidth = 4; x.strokeRect(46,46,988,1258); x.lineWidth = 1.5; x.strokeRect(66,66,948,1218);
+    x.textAlign = 'center';
+    function t(s,y,tam,color,peso,fam,max){ var f = function(){ x.font = (peso||500)+' '+tam+'px '+(fam||'"DM Sans", system-ui, sans-serif'); }; f(); while(max && x.measureText(s).width>max && tam>20){ tam -= 2; f(); } x.fillStyle = color; x.fillText(s,540,y); }
+    var SER = '"Fraunces", Georgia, serif';
+    t('EL VIAJE DE UNA OPERACIÓN',190,30,'#FF8A6E',700);
+    t('Certificado de',330,66,'#FFF8F2',600,SER);
+    t('CRACK',510,200,'#B3A7FF',800,SER,880);
+    t('de la exportación',595,56,'#FFF8F2',500,SER);
+    t('Se lo ha ganado',710,30,'#B9BED3');
+    t(nombre,800,80,'#FFF8F2',700,SER,860);
+    x.fillStyle = '#FF8A6E'; x.fillRect(340,832,400,4);
+    t('7 de 7 decisiones a la primera · '+pts+' puntos',910,36,'#FFF8F2',700,null,880);
+    t('Pimentón de Murcia DOP, de Murcia a fuera de la UE',970,30,'#B9BED3',500,null,880);
+    t(new Date().toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'}),1090,30,'#B9BED3');
+    t('juanpeco.com',1150,44,'#FF8A6E',700);
+    t('Diploma de un juego didáctico. No es un título ni una acreditación oficial.',1240,24,'#B9BED3',500,null,880);
+    return c.toDataURL('image/png');
+  }
+  return {
+    bloque:function(){ return '<div class="vj-cert"><p class="vj-k">Partida perfecta</p><h3>Tu certificado de crack</h3><label for="vjNombre">¿A nombre de quién? Nombre o apodo</label><div class="vj-cert-f"><input id="vjNombre" type="text" maxlength="40" autocomplete="name" placeholder="Tu nombre"><button type="button" class="vj-go" onclick="CERT.crea()">Crear</button></div><p class="vj-cert-av" role="status"></p><div id="vjCertVer"></div></div>'; },
+    crea:function(){
+      var i = document.getElementById('vjNombre'), av = document.querySelector('.vj-cert-av'), n = i.value.replace(/\s+/g,' ').trim();
+      if(!n){ av.textContent = 'Escribe tu nombre para ponerlo en el certificado.'; i.focus(); return; }
+      if(sucio(n)){ av.textContent = 'Sin palabrotas, crack. Pon otro nombre o apodo.'; document.getElementById('vjCertVer').innerHTML = ''; i.focus(); return; }
+      var listo = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 100px Fraunces'), document.fonts.load('700 40px "DM Sans"')]).catch(function(){}) : Promise.resolve();
+      listo.then(function(){
+        url = pinta(n, document.getElementById('vjCuenta').dataset.pts);
+        var v = document.getElementById('vjCertVer');
+        v.innerHTML = '<img alt="Certificado de crack de la exportación"><p><small>En el móvil, mantén pulsada la imagen para guardarla.</small></p><div class="vj-cta"><a class="vj-sec vj-baja" download="certificado-crack-exportacion.png">Descargar</a><button type="button" class="vj-sec vj-comparte" onclick="CERT.comparte()" hidden>Compartir</button></div>';
+        v.querySelector('img').src = url; v.querySelector('a').href = url; av.textContent = 'Certificado creado.';
+        if(navigator.canShare){ fetch(url).then(function(r){ return r.blob(); }).then(function(b){ if(navigator.canShare({files:[new File([b],'certificado.png',{type:'image/png'})]})) v.querySelector('.vj-comparte').hidden = false; }).catch(function(){}); }
+        v.scrollIntoView({block:'nearest'});
+      });
+    },
+    comparte:function(){ fetch(url).then(function(r){ return r.blob(); }).then(function(b){ return navigator.share({files:[new File([b],'certificado-crack-exportacion.png',{type:'image/png'})]}); }).catch(function(){}); }
+  };
+})();
+var Viaje = (function(){
+  var pts = 0, racha = 0, gana = '', i = -2, sel = [], fin = [], cur = null, malas = [], orden = [], tipo = null, mira = null, P = [], anim = 0, pos = 0;
+  function q(id){ return document.getElementById(id); }
+  /* opción: n=nombre, f=ficha [título,texto], s=sello, x=explicación, e=[margen,seguridad,caja], ok */
+  function o(n,f,s,x,e,ok){ return {n:n,f:f,s:s,x:x,e:e,ok:ok}; }  /* ok undefined = elección libre */
+
+  var FUENTES = [['IVA: exención de exportaciones (AEAT)','https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-03-entregas-realizadas-empresarios-profesionales/entregas-bienes-servic-realizadas-empresarios-profesionales/operaciones-exentas/entregas-bienes-prestac-servic-exentas-asimiladas.html'],['Prueba de salida: Reglamento del IVA, art. 9 (BOE)','https://boe.es/buscar/pdf/1992/BOE-A-1992-28925-consolidado.pdf'],['Contenido de la factura: RD 1619/2012 (BOE)','https://www.boe.es/buscar/act.php?id=BOE-A-2012-14696'],['Incoterms 2020 (ICC)','https://iccwbo.org/business-solutions/incoterms-rules/incoterms-2020/'],['Medios de pago (trade.gov)','https://www.trade.gov/sites/default/files/2022-07/Trade_Finance_Guide_2022.pdf'],['Factoring (Banco de España)','https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/pymesautonomos/guia_textual/factoring/'],['Pimentón de Murcia DOP: estatutos (BOE)','https://www.boe.es/buscar/doc.php?id=BOE-A-2024-8262'],['Estados Unidos: importar alimentos (FDA)','https://www.fda.gov/industry/importing-fda-regulated-products/importing-human-foods'],['Reino Unido: hierbas y especias (GOV.UK)','https://www.gov.uk/government/publications/importing-herbs-and-spices/importing-herbs-and-spices'],['Acuerdo agrícola UE-Suiza (EUR-Lex)','https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:22002A0430(04)'],['Suiza: importar alimentos (OSAV)','https://www.blv.admin.ch/fr/importation-aliments-ue'],['Consumidores: Reglamento Roma I, art. 6 (EUR-Lex)','https://eur-lex.europa.eu/eli/reg/2008/593']];
+  var PUBLICO = [
+    o('Distribuidor gourmet',[['Quién es','Una empresa del país de destino que sirve a supermercados y tiendas gourmet.'],['Qué busca','Margen y suministro estable.']]),
+    o('Particular aficionado',[['Quién es','Una persona que disfruta probando productos gourmet y compra en tu web.'],['Qué busca','Origen y sabor, para su propia cocina.']])
+  ];
+
+  var ENVASES = {
+    pyme:[
+      o('Lata pequeña, en cajas',[['Qué es','Lata metálica de venta, agrupada en cajas.'],['A favor','Resistente y fácil de colocar en una tienda.'],['En contra','Cuesta más y no se ve el producto.']],'Listo para el lineal','El distribuidor la puede poner a la venta y viaja bien.',[0,8,0],true),
+      o('Tarro de vidrio',[['Qué es','Tarro transparente con tapa.'],['A favor','Se ve el producto y se puede volver a cerrar.'],['En contra','Pesa más en el envío.']],'Frágil y a la luz','Se puede vender, pero tendrás que proteger el color y los golpes.',[-5,-12,0],false),
+      o('Saco a granel',[['Qué es','Un envase grande con muchos kilos.'],['A favor','Sale barato por kilo.'],['En contra','Hay que volver a envasar para vender en pequeño.']],'Sin formato de venta','No sirve para un distribuidor que abastece lineales gourmet.',[-8,-15,0],false)
+    ],
+    part:[
+      o('Lata pequeña protegida',[['Qué es','Lata metálica con embalaje para el envío.'],['A favor','Resistente y fácil de guardar.'],['En contra','Cuesta más y no se ve el producto.']],'Envase protegido','Llega en buen estado y se conserva bien en casa.',[0,8,0],true),
+      o('Estuche regalo con latas',[['Qué es','Varias latas en una caja cuidada.'],['A favor','Se puede regalar y sube el valor del pedido.'],['En contra','Más coste y más peso.']],'Experiencia gourmet','Encaja con quien disfruta probando. Calcula el coste de envío.',[5,3,-5],true),
+      o('Bolsa transparente',[['Qué es','Bolsa de plástico que deja ver el producto.'],['A favor','Barata y ligera.'],['En contra','Poco vistosa para regalar.']],'Producto expuesto','La DOP exige que el envase proteja bien el producto. Esta protege peor y su imagen no es gourmet.',[3,-20,0],false)
+    ]};
+
+  var MERCADO = { m:'Marketing Internacional', k:'Parada 2 · El mercado', q:'¿Qué mercado estudias primero?',
+    a:'Ningún país es correcto sin datos: compara demanda, requisitos de entrada y coste de llegar.',
+    o:[
+      o('Reino Unido',[['Qué es','Mercado europeo que ya no está en la UE.'],['A favor','Cercano y con mucha oferta gastronómica internacional.'],['En contra','Sus normas pueden cambiar por un acuerdo reciente con la UE.']],'Mercado con requisitos claros','Buena candidata. Antes de decidir, confirma demanda y coste.',[0,5,0],true),
+      o('Suiza',[['Qué es','Mercado europeo fuera de la UE.'],['A favor','Cercano y con un acuerdo agrícola con la UE.'],['En contra','Mercado más pequeño y con varios idiomas.']],'Mercado con requisitos claros','Buena candidata. Antes de decidir, confirma demanda y coste.',[0,5,0],true),
+      o('Estados Unidos',[['Qué es','Mercado grande y lejano.'],['A favor','Muchos consumidores potenciales.'],['En contra','Exige registro y aviso previo ante la FDA.']],'Mercado con trámites propios','Buena candidata si el elaborador está registrado y puedes hacer el aviso previo.',[0,0,-5],true)
+    ]};
+
+  var INC = [
+   ['EXW','En fábrica','Dejas la mercancía a su disposición en tu almacén. No la cargas ni despachas la exportación.','Todo lo demás: carga, exportación, transporte e importación.','En tu almacén.','Exportación en manos ajenas','Parece lo más cómodo, pero dejas la exportación en manos de tu cliente. La ICC lo considera más propio de ventas nacionales.',[-5,-30,0]],
+   ['FCA','Franco transportista','Despachas la exportación y entregas al transportista que él contrata.','Transporte principal e importación.','Al entregar al transportista.','Reparto asumible','Haces lo que controlas en origen y tu cliente hace la importación.',[0,10,0]],
+   ['CPT','Transporte pagado hasta','Despachas la exportación y pagas el transporte hasta destino.','Importación. El seguro, si lo quiere.','En origen, al entregar al transportista, aunque tú pagues hasta destino.','Transporte pagado','Válido: pagas el transporte, pero el riesgo pasa en origen. Inclúyelo en el precio.',[-5,8,-5]],
+   ['CIP','Transporte y seguro pagados hasta','Como CPT, y además contratas un seguro de cobertura amplia (cláusulas ICC A).','Importación.','En origen, al entregar al transportista.','Envío asegurado','Válido: transporte y seguro a tu cargo. Inclúyelos en el precio.',[-8,12,-5]],
+   ['DAP','Entregada en lugar','Llevas la mercancía hasta el lugar de destino, lista para descargar.','Descarga e importación.','En destino, antes de descargar.','Más riesgo para ti','Se puede pactar, pero respondes de la mercancía hasta destino.',[-10,-15,-5]],
+   ['DPU','Entregada en lugar descargada','Llevas la mercancía a destino y además la descargas.','Importación.','En destino, ya descargada.','Más riesgo para ti','Se puede pactar, pero respondes hasta destino y organizas la descarga.',[-12,-18,-5]],
+   ['DDP','Entregada derechos pagados','Todo hasta destino, incluidos aranceles e impuestos de importación.','Descargar.','En destino, antes de descargar.','Costes imprevistos','Asumes la importación en un país cuyos trámites no conoces.',[-20,-20,-10]],
+   ['FAS','Franco al costado del buque','Despachas la exportación y dejas la carga junto al barco.','Flete e importación.','Al costado del buque, en origen.','Regla marítima','Está pensado para carga que se deja junto al barco. Con contenedor hay reglas que encajan mejor.',[0,-10,0]],
+   ['FOB','Franco a bordo','Despachas la exportación y pones la carga a bordo.','Flete e importación.','Con la carga a bordo, en origen.','Regla marítima','Está pensado para carga puesta en el barco. Con contenedor hay reglas que encajan mejor.',[0,-10,0]],
+   ['CFR','Coste y flete','Pones la carga a bordo y pagas el flete hasta el puerto de destino.','Importación.','Con la carga a bordo, en origen.','Regla marítima','Está pensado para carga puesta en el barco. Con contenedor hay reglas que encajan mejor.',[-5,-10,-5]],
+   ['CIF','Coste, seguro y flete','Como CFR, y además contratas un seguro mínimo (cláusulas ICC C).','Importación.','Con la carga a bordo, en origen.','Regla marítima','Está pensado para carga puesta en el barco. Con contenedor hay reglas que encajan mejor.',[-8,-8,-5]]];
+  var ENTREGA = { m:'Negociación Internacional', k:'Parada 3 · El Incoterm', q:'Envías en contenedor a un cliente nuevo. ¿Qué Incoterm pactas?', inc:true,
+    a:'El Incoterm reparte tareas, costes y riesgo. Para empezar, conviene no asumir lo que no controlas en destino.',
+    o:INC.map(function(x,n){ return o(x[0]+' · '+x[1],[['Tú (vendes)',x[2]],['Tu cliente (compra)',x[3]],['El riesgo pasa a tu cliente',x[4]]],x[5],x[6],x[7],n>=1&&n<=3); }) };
+
+  var COBRO = { m:'Medios de Pago Internacionales', k:'Parada 4 · El cobro', q:'Es un cliente nuevo. ¿Cómo vas a cobrar?',
+    a:'Cada medio de pago reparte el riesgo de forma distinta entre vendedor y comprador.',
+    o:[
+      o('Cuenta abierta',[['Qué es','Envías y te paga después.'],['A favor','Fácil, barato y atractivo para el comprador.'],['En contra','Entregas antes de cobrar.']],'Riesgo de impago','Con un cliente nuevo y sin cobertura, puedes quedarte sin mercancía y sin cobro.',[0,-30,-20],false),
+      o('Cobranza documentaria',[['Qué es','Los bancos entregan los documentos contra pago o aceptación.'],['A favor','Más barata que otras fórmulas bancarias.'],['En contra','Los bancos no garantizan el pago.']],'Sin garantía bancaria','Ordena la entrega de documentos, pero el comprador puede no pagar.',[0,-15,-10],false),
+      o('Crédito documentario',[['Qué es','Un banco se compromete a pagar contra documentos.'],['A favor','Compromiso de un banco.'],['En contra','Comisiones y documentos sin errores.']],'Cobro respaldado','Tienes compromiso bancario. Comprueba que las comisiones caben en tu margen.',[-8,15,0],true),
+      o('Pago anticipado',[['Qué es','El comprador paga antes del envío.'],['A favor','Tienes el dinero desde el principio.'],['En contra','Muchos compradores no lo aceptan.']],'Cobro anticipado','Es lo más seguro para ti, si tu cliente lo acepta.',[0,10,10],true)
+    ]};
+  var COBRO_P = { m:'Medios de Pago Internacionales', k:'Parada 4 · El cobro', q:'¿Cómo vas a cobrar a un particular?',
+    a:'El medio de pago cambia con el cliente: a un particular no se le pide un crédito documentario.',
+    o:[
+      o('Pasarela de pago en la web',[['Qué es','Paga al hacer el pedido, con tarjeta o monedero.'],['A favor','Rápido y cómodo.'],['En contra','Comisiones y posibles cargos discutidos.']],'Cobro anticipado','Cobras antes de enviar.',[-3,8,8],true),
+      o('Transferencia antes de enviar',[['Qué es','Envías cuando el dinero está en tu cuenta.'],['A favor','Sin comisión de pasarela para ti.'],['En contra','Incómodo: algunos abandonan la compra.']],'Cobro seguro','Es seguro, aunque puede costarte ventas.',[0,8,5],true),
+      o('Contra reembolso',[['Qué es','Paga cuando recibe el paquete.'],['A favor','Da confianza a quien compra por primera vez.'],['En contra','No siempre está disponible fuera de la UE.']],'Riesgo de impago','Si no recoge el paquete, pagas el envío y no cobras.',[-10,-25,-15],false)
+    ]};
+
+  var DINERO = { m:'Financiación Internacional', k:'Parada 5 · El dinero', q:'Cobrarás a 90 días y tienes que pagar al proveedor ahora.',
+    a:'Vender no es lo mismo que tener dinero: hay que financiar el plazo y contar su coste.',
+    o:[
+      o('Anticipo de facturas',[['Qué es','El banco te adelanta el importe de la factura.'],['A favor','Tienes dinero ya.'],['En contra','Intereses, y normalmente te lo reclaman si no te pagan.']],'Liquidez con coste','Tienes caja ahora. Sigues pendiente de que el cliente pague.',[-8,0,20],true),
+      o('Factoring',[['Qué es','Cedes la factura a una entidad que te adelanta dinero.'],['A favor','Dinero ya y gestión del cobro.'],['En contra','Coste, y el riesgo de impago depende del contrato.']],'Liquidez con coste','Tienes caja. Revisa si es con o sin recurso.',[-10,8,20],true),
+      o('Póliza de crédito',[['Qué es','El banco te da un límite para usar cuando lo necesites.'],['A favor','Flexible.'],['En contra','Hay que tenerla aprobada antes.']],'Liquidez con coste','Cubres el desfase con flexibilidad, si ya la tienes concedida.',[-6,0,15],true),
+      o('Esperar sin financiar',[['Qué es','Aguantas con lo que hay en caja.'],['A favor','No pagas intereses.'],['En contra','Dependes de que la caja alcance hasta cobrar.']],'Falta de liquidez','Sin previsión, puedes no llegar a pagar aunque hayas vendido.',[0,-10,-40],false)
+    ]};
+  var DINERO_P = { m:'Financiación Internacional', k:'Parada 5 · El dinero', q:'Los pedidos crecen. ¿Cómo repones producto?',
+    a:'Cobrar por adelantado no quita la necesidad de prever la tesorería.',
+    o:[
+      o('Comprar según previsión',[['Qué es','Calculas cobros y pagos antes de comprar.'],['A favor','No inmovilizas dinero de más.'],['En contra','Puedes quedarte corto.']],'Tesorería cubierta','Compras lo que puedes pagar.',[0,0,10],true),
+      o('Preventa',[['Qué es','Cobras los pedidos y después compras.'],['A favor','El cliente financia la compra.'],['En contra','El cliente tiene que esperar.']],'Tesorería cubierta','Válido si informas bien del plazo y lo cumples.',[0,-3,15],true),
+      o('Gran compra para ahorrar',[['Qué es','Pides mucho volumen de una vez.'],['A favor','Baja el precio por unidad.'],['En contra','Mucho dinero en almacén.']],'Falta de liquidez','Sin demanda comprobada, el ahorro se queda en el almacén.',[8,-5,-40],false)
+    ]};
+
+  var DOC = [
+    ['Factura comercial',[['Qué es','Documento de la venta: partes, mercancía, precio e Incoterm.']],'Prueba insuficiente','La factura acredita la venta, no la salida.',[0,-20,0],false],
+    ['Lista de contenido (packing list)',[['Qué es','Detalle de bultos, pesos y contenido.']],'Prueba insuficiente','Ayuda en la aduana, pero no acredita la salida.',[0,-20,0],false],
+    ['Declaración de exportación (DUA)',[['Qué es','Declaración de exportación que se presenta ante la aduana.']],'Salida acreditada','Guarda la copia con la salida acreditada. Los envíos urgentes de poco valor pueden seguir un trámite simplificado: pide a la mensajería el justificante.',[0,15,0],true],
+    ['Certificado de origen',[['Qué es','Indica de qué país es la mercancía.']],'Prueba insuficiente','Habla del origen, no de la salida.',[0,-20,0],false]];
+  var PAPEL = { m:'Gestión Aduanera', k:'Parada 6 · Los documentos', q:'¿Qué documento acredita que la mercancía salió de la UE?',
+    a:'Hay que conservar lo que acredita la salida ante la aduana, además de las facturas y los documentos de transporte.',
+    o:DOC.map(function(d){ return o(d[0],d[1],d[2],d[3],d[4],d[5]); }) };
+
+  var FINAL = { m:'Gestión Aduanera y Comercio Digital Internacional', k:'Parada 7 · El IVA', q:'Haces la factura. ¿Qué pones?',
+    a:'Al salir de la UE, la venta está exenta de IVA español si se acredita la salida. En destino mandan sus impuestos.',
+    o:[
+      o('IVA español',[['Qué es','Facturas como en una venta en España.'],['A favor','Es la factura que ya conoces.'],['En contra','Sube el precio final.']],'IVA mal aplicado','La mercancía sale de la UE: encareces la venta y toca rectificar.',[-10,-10,0],false),
+      o('Exenta por exportación',[['Qué es','Factura sin IVA, citando el artículo 21 de la Ley 37/1992.'],['A favor','No sube el precio.'],['En contra','Tienes que poder justificarlo.']],'Factura en regla','Justificas la exención. El destino cobrará lo que diga su norma.',[5,10,0],true),
+      o('Inversión del sujeto pasivo',[['Qué es','El comprador declara el IVA en lugar de ti.'],['A favor','No cobras IVA.'],['En contra','Solo vale en supuestos concretos.']],'Figura equivocada','Es una exportación: no se factura así.',[0,-15,0],false)
+    ]};
+  var FINAL_P = { m:'Comercio Digital Internacional', k:'Parada 7 · La etiqueta', q:'Preparas el paquete. ¿Qué información lleva?',
+    a:'El sello de calidad no sustituye la información que exige el país de destino.',
+    o:[
+      o('La misma etiqueta de España',[['Qué es','El envase tal como lo vendes aquí.'],['A favor','Sin coste extra.'],['En contra','Está pensada para el consumidor de aquí.']],'Etiqueta sin comprobar','Puede no cumplir las normas del país.',[0,-20,0],false),
+      o('Etiqueta adaptada al destino',[['Qué es','Una etiqueta revisada para cada país.'],['A favor','Pensada para quien la va a leer.'],['En contra','Lleva tiempo y coste.']],'Cliente informado','Tu cliente sabe qué compra y cumples lo que has comprobado.',[-3,15,0],true),
+      o('Solo el sello DOP',[['Qué es','El envase con el distintivo de la denominación y poco más.'],['A favor','Imagen limpia y reconocible.'],['En contra','Da poca información.']],'Etiqueta incompleta','Puede faltar información que el país de destino exige.',[0,-20,0],false)
+    ]};
+  var ENVIO_P = { m:'Comercio Digital Internacional', k:'Parada 3 · La oferta', q:'¿Cómo presentas el precio en tu web?',
+    a:'Con un consumidor, lo que no avisas antes se convierte en reclamación.',
+    o:[
+      o('Precio con envío y aviso',[['Qué es','Precio con envío y aviso de posibles impuestos al recibir.'],['A favor','El cliente sabe a qué se expone.'],['En contra','Alguno no compra al leerlo.']],'Condiciones claras','El cliente decide sabiendo lo que puede costarle.',[0,10,0],true),
+      o('Todo incluido, impuestos también',[['Qué es','Un precio final: tú pagas los impuestos de destino.'],['A favor','Sin sorpresas para el cliente.'],['En contra','Tienes que calcularlos y pagarlos.']],'Costes imprevistos','Solo funciona si sabes calcular y pagar esos impuestos.',[-20,-10,-5],false),
+      o('«Envío gratis», sin más',[['Qué es','Precio con envío, sin mencionar impuestos.'],['A favor','Mensaje corto y atractivo.'],['En contra','No informa de lo que pasa al llegar.']],'Cliente sin informar','Puede rechazar el paquete y reclamarte.',[-10,-20,-5],false)
+    ]};
+
+  var ENVASE = function(t){ return { m:'Marketing Internacional', k:'Parada 1 · El envase', q:'¿Cómo vas a presentar tu pimentón?', a:'El envase protege y vende. Se decide pensando en quién compra.', o:ENVASES[t] }; };
+
+  function punto(t){ var c = q('vjCamino'); return c.getPointAtLength(c.getTotalLength()*t); }
+  function mueve(t){
+    var c = q('vjCamino'), L = c.getTotalLength(), de = pos, ini = null;
+    var quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    cancelAnimationFrame(anim);
+    function paso(ts){
+      if(ini===null) ini = ts;
+      var k = quieto ? 1 : Math.min((ts-ini)/1100, 1), e = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
+      pos = de + (t-de)*e; var p = punto(pos);
+      q('vjCaja').setAttribute('transform','translate('+p.x+' '+p.y+')');
+      q('vjHecho').style.strokeDasharray = (L*pos)+' '+L;
+      if(k<1) anim = requestAnimationFrame(paso);
+    }
+    anim = requestAnimationFrame(paso);
+  }
+  function ruta(){
+    var h = '';
+    for(var n=0;n<7;n++){ var p = punto((n+1)/7); h += '<circle cx="'+p.x+'" cy="'+p.y+'" r="5" class="'+(sel[n]===undefined?'':(P[n].o[sel[n]].ok?'ok':'ko'))+'"/>'; }
+    q('vjPuntos').innerHTML = h;
+    var hechas = sel.length;
+    mueve(Math.max(0, Math.min(i>=7?7:(sel[i]===undefined?i:i+1),7))/7);
+    q('vjPaso').textContent = i<0 ? '7 paradas' : (i<7 ? 'Parada '+(i+1)+' de 7' : 'Viaje completado');
+    q('vjPts').textContent = pts+' pts';
+    q('vjDia').textContent = 'Día ' + (tipo==='part'?[0,2,5,7,9,12,14,25]:[0,3,5,12,20,45,60,90])[hechas];
+    var v = [70,70,70];
+    fin.forEach(function(s,n){ P[n].o[s].e.forEach(function(d,k){ v[k] = Math.max(4, Math.min(100, v[k]+d)); }); });
+    q('vjMed').querySelectorAll('b').forEach(function(b,k){ b.style.width = v[k]+'%'; b.className = v[k]<45 ? 'bajo' : ''; });
+  }
+  function sello(texto, bien){
+    var e = q('vjSello'); e.textContent = texto; e.className = 'vj-sello'; void e.offsetWidth; e.className = 'vj-sello on'+(bien?' ok':'');
+    if(!bien){ var m = q('vj'); m.classList.remove('tiembla'); void m.offsetWidth; m.classList.add('tiembla'); if(navigator.vibrate) navigator.vibrate(90); }
+  }
+  function dl(f){ return '<dl>'+f.map(function(x){ return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'; }).join('')+'</dl>'; }
+  function baraja(n){ var a=[]; for(var k=0;k<n;k++) a.push(k); for(k=n-1;k>0;k--){ var j=Math.floor(Math.random()*(k+1)), t=a[k]; a[k]=a[j]; a[j]=t; } return a; }
+  /* resultado del intento: si falla, puede probar otra sin que se le diga cuál es */
+  function resultado(p){
+    var r = p.o[cur], ultima = i===6;
+    var h = '<div class="vj-res'+(r.ok?' ok':'')+'"><b>'+(r.ok?'✓ ':'✗ ')+r.s+'</b><span>'+r.x+(r.ok?'<br><br><em class="vj-mas">'+gana+'</em><br><br><em>Lo que te llevas:</em> '+p.a:'')+'</span></div>';
+    if(r.ok && ultima) h += quienHace();
+    if(!r.ok) h += '<button type="button" class="vj-go" onclick="Viaje.reintenta()">Probar otra opción</button> ';
+    return h + '<button type="button" class="'+(r.ok?'vj-go':'vj-sec')+'" onclick="Viaje.sigue()">'+(ultima?'Ver mi informe →':(r.ok?'Siguiente parada →':'Seguir sin corregir →'))+'</button>';
+  }
+  function cerrada(n){ return cur!==null || malas.indexOf(n)>=0; }
+  /* acordeón: se ven todos los nombres; se abre una cada vez y dentro está «Elegir» */
+  function tarjetas(p){
+    return '<div class="vj-lista">'+orden.map(function(n){ var x=p.o[n], abierta = mira===n;
+      var cls = 'vj-carta'+(abierta?' abierta':'')+(cur===n?(x.ok===false?' ko':' sel'):'')+(malas.indexOf(n)>=0&&cur!==n?' usada':'');
+      var h = '<div class="'+cls+'" id="vjC'+n+'"><button type="button" class="vj-cab" aria-expanded="'+abierta+'" onclick="Viaje.mira('+n+')"'+(cur!==null?' disabled':'')+'><strong>'+x.n+'</strong><span aria-hidden="true">'+(abierta?'−':'+')+'</span></button>';
+      if(abierta){ h += '<div class="vj-dentro">'+dl(x.f); if(!cerrada(n)) h += '<button type="button" class="vj-go" onclick="Viaje.elige('+n+')">Elegir</button>'; h += '</div>'; }
+      h += '</div>';
+      if(cur===n && i>=0) h += resultado(p);
+      return h; }).join('')+'</div>';
+  }
+  /* Incoterms: son 11, se tocan para verlos y se confirma */
+  function incoterms(p){
+    function boton(n){ return '<button type="button" class="vj-inc'+(mira===n?' on':'')+(malas.indexOf(n)>=0?' usada':'')+'" aria-pressed="'+(mira===n)+'" onclick="Viaje.mira('+n+')">'+INC[n][0]+'</button>'; }
+    var h = '<p class="vj-g">Cualquier transporte</p><div class="vj-incs">'+[0,1,2,3,4,5,6].map(boton).join('')+'</div><p class="vj-g">Solo marítimo y vías navegables</p><div class="vj-incs">'+[7,8,9,10].map(boton).join('')+'</div>';
+    if(mira===null) return h+'<p class="vj-pista">Toca un Incoterm para ver qué significa. Después, elige.</p>';
+    var x = p.o[mira];
+    h += '<div class="vj-ficha" id="vjFicha"><b>'+x.n+'</b>'+dl(x.f)+'</div>';
+    if(cur===null && malas.indexOf(mira)<0) h += '<button type="button" class="vj-go" onclick="Viaje.elige('+mira+')">Elegir '+INC[mira][0]+'</button>';
+    if(cur!==null) h += resultado(p);
+    return h;
+  }
+  function quienHace(){
+    var tu = ['Factura sin IVA español (exportación exenta).','Guarda la prueba de que la mercancía salió de la UE.'], el = [];
+    if(tipo==='part'){
+      tu.push('Avisa antes de vender de que puede haber impuestos al recibir.','Comprueba las normas de consumo y etiquetado de su país.');
+      el.push('Puede tener que pagar aranceles o impuestos de su país al recibir.');
+    } else {
+      var cod = INC[fin[2]][0];
+      if(cod==='DDP'){ tu.push('Con DDP, también pagas la importación en destino.'); el.push('Recibe la mercancía con la importación pagada por ti.'); }
+      else { el.push('Con '+cod+', hace la importación y paga aranceles e impuestos de su país.'); if(cod==='EXW'){ el.push('También despacha la exportación.'); tu.push('Pídele la prueba de salida: la exportación la tramita él.'); } }
+    }
+    function lista(t,a){ return '<div class="vj-quien"><b>'+t+'</b><ul>'+a.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>'; }
+    return '<p class="vj-k">En claro · '+(tipo==='part'?'Tu cliente: un particular':'Tu cliente: un distribuidor')+'</p>'+lista('Tú vendes',tu)+lista('Tu cliente compra',el);
+  }
+  function arriba(){ q('vj').querySelector('.vj-body').scrollTop = 0; }
+  function ver(sel_){ var e=q('vjCard').querySelector(sel_); if(e) e.scrollIntoView({block:'nearest'}); }
+  function pinta(){
+    ruta(); var c = q('vjCard');
+    if(i === -2){ c.innerHTML = '<p class="vj-k">Juego de comercio internacional</p><h3 class="vj-gancho vj-titular"><span>Un pedido de pimentón.</span><span>Siete decisiones.</span><span>¿Llegará, y lo cobrarás?</span></h3><ul class="vj-reglas"><li><b>Decides tú.</b> Eres quien exporta desde Murcia.</li><li><b>Fallar enseña.</b> Ves la consecuencia y corriges.</li><li><b>Te llevas tu chuleta</b> de exportador.</li><li><b>¿Las 7 a la primera?</b> Certificado de crack.</li></ul><p><small>100 puntos si aciertas a la primera, 50 si corriges. Las rachas suman extra.</small></p><button type="button" class="vj-go" onclick="Viaje.sigue()">Empezar el viaje</button>'; return; }
+    if(i < 0){ c.innerHTML = '<p class="vj-k">Tu producto</p><h3>Pimentón de Murcia DOP</h3><p>Denominación de Origen Protegida de la Unión Europea: solo puede llevar ese nombre el que cumple su pliego de condiciones.</p><h3>¿A quién se lo vas a vender fuera de la UE?</h3><p><strong>Tú vendes</strong>, como pyme o autónomo. Abre cada uno con + y elige.</p>'+tarjetas({o:PUBLICO}); return; }
+    if(i >= P.length){ informe(); return; }
+    var p = P[i];
+    c.innerHTML = '<p class="vj-k">'+p.k+'</p><h3>'+p.q+'</h3>'+(p.inc ? incoterms(p) : '<p>Abre cada opción con + y elige.</p>'+tarjetas(p));
+  }
+  function informe(){
+    var bien = P.filter(function(p,n){ return p.o[sel[n]].ok; }).length;
+    var corr = P.filter(function(p,n){ return !p.o[sel[n]].ok && p.o[fin[n]].ok; }).length;
+    var rango = bien===7?'Exportador experto':(bien>=5?'Buen exportador':(bien>=3?'Exportador en rodaje':'Primer embarque'));
+    var h = '<p class="vj-k">Tu resultado</p><h3 class="vj-gancho">'+rango+'</h3><p class="vj-total"><b id="vjCuenta" data-pts="'+pts+'">'+pts+'</b> puntos · '+bien+' de 7 a la primera'+(corr?' · '+corr+(corr===1?' error corregido':' errores corregidos'):'')+'</p>';
+    h += '<div class="vj-pas">'+P.map(function(p,n){ var r=p.o[fin[n]]; return '<span class="'+(r.ok?'ok':'ko')+'" style="--d:'+(n*.25)+'s;--r:'+[-7,5,-3,8,-6,4,-5][n]+'deg">'+r.s+'</span>'; }).join('')+'</div>';
+    h += bien===7 ? CERT.bloque() : '<p class="vj-reto">Acierta las 7 a la primera y llévate el <b>certificado de crack</b>.</p>';
+    h += '<p class="vj-k">Tu chuleta de exportador</p><ol class="vj-chuleta">'+P.map(function(p){ return '<li><b>'+p.k.split(' · ')[1]+'</b> '+p.a+'</li>'; }).join('')+'</ol>';
+    h += quienHace()+'<details class="vj-det"><summary>Ver mis decisiones</summary><ul class="vj-inf">';
+    P.forEach(function(p,n){ var a=p.o[sel[n]], b=p.o[fin[n]]; h += '<li><b>'+(a.ok?'✓ ':(b.ok?'↻ ':'✗ '))+p.k.split(' · ')[1]+'</b><small>Primer intento: '+a.n+(sel[n]!==fin[n]?'<br>Al final: '+b.n:'')+'<br>Se trabaja en '+p.m+'.</small></li>'; });
+    h += '</ul></details><details class="vj-det"><summary>Fuentes oficiales</summary><ul class="vj-fuentes">'+FUENTES.map(function(f){ return '<li><a href="'+f[1]+'" target="_blank" rel="noopener">'+f[0]+'</a></li>'; }).join('')+'</ul><p><small>Contrastado en diciembre de 2026. Puntos y aciertos son criterio didáctico.</small></p></details><p><small>Ejemplo didáctico simplificado. No es asesoramiento para una operación real.</small></p>';
+    h += '<div class="vj-cta"><button type="button" class="vj-go" onclick="Viaje.otra()">'+(bien===7?'Jugar otra vez':'Mejorar mi puntuación')+'</button><button type="button" class="vj-sec" id="vjReta" onclick="Viaje.reta()">Retar a un compañero</button><button type="button" class="vj-sec" onclick="Viaje.descarga()">Guardar en PDF</button></div>';
+    h += '<div class="vj-cta"><button type="button" class="vj-sec" onclick="Viaje.ir(\'perfil\')">Conocer mi perfil</button><button type="button" class="vj-sec" onclick="Viaje.ir(\'proyectos\')">Ver mis proyectos</button><button type="button" class="vj-sec" onclick="Viaje.ir(\'contacto\')">Contactar conmigo</button></div>';
+    q('vjCard').innerHTML = h; arriba();
+    FX.ambiente(true); FX.cuenta(q('vjCuenta'), pts); if(bien>=5) FX.fiesta();
+  }
+  function cerrar(){ FX.limpia(); FX.ambiente(false); q('vj').classList.remove('on'); document.body.style.overflow=''; }
+  window.addEventListener('keydown', function(e){ if(e.key==='Escape' && q('vj').classList.contains('on')) cerrar(); });
+  function parada(){ cur=null; mira=null; malas=[]; orden = (i>=0 && i<P.length) ? baraja(P[i].o.length) : baraja(2); FX.limpia(); pinta(); arriba(); FX.ambiente(i<0);
+    q('vj').classList.toggle('portada', i===-2);
+    if(i>=0 && i<P.length) FX.capitulo(i+1, P[i].k.split(' · ')[1], q('vjDia').textContent); }
+  function empieza(){ pts=0; racha=0; i=-2; sel=[]; fin=[]; tipo=null; P=[]; parada(); }
+  return {
+    abrir:function(){ q('vj').classList.add('on'); document.body.style.overflow='hidden'; empieza(); },
+    cerrar:cerrar,
+    sigue:function(){ i++; parada(); if(i>=P.length && i>0){ var todo = P.every(function(p,n){ return p.o[fin[n]].ok; }); sello(todo?'Pedido entregado':'Fin del viaje', todo); } },
+    mira:function(n){ if(cur!==null) return; var lista = !(i>=0 && P[i].inc); mira = (lista && mira===n) ? null : n; pinta();
+      if(lista){ ver('#vjC'+n); } else { ver('.vj-ficha ~ .vj-go'); ver('#vjFicha dt'); } },
+    reintenta:function(){ cur=null; mira=null; pinta(); arriba(); },
+    elige:function(n){
+      if(i < 0){ tipo = n===1?'part':'pyme'; P = tipo==='part' ? [ENVASE('part'),MERCADO,ENVIO_P,COBRO_P,DINERO_P,PAPEL,FINAL_P] : [ENVASE('pyme'),MERCADO,ENTREGA,COBRO,DINERO,PAPEL,FINAL]; i=0; parada(); return; }
+      if(cerrada(n)) return;
+      cur=n; mira=n; var primera = sel[i]===undefined; if(primera) sel[i]=n; fin[i]=n;
+      var bueno = P[i].o[n].ok, suma = 0;
+      if(primera){ if(bueno){ racha++; suma = 100 + 20*(racha-1); } else racha = 0; }
+      else if(bueno) suma = 50;
+      pts += suma; FX.suma(suma); if(bueno) FX.bien(primera?racha:0); else FX.mal(); gana = '+'+suma+' puntos'+(primera && racha>1 ? ' · racha de '+racha : (primera?' · a la primera':' · corregido'));
+      var r=P[i].o[n]; if(!r.ok) malas.push(n); pinta(); sello(r.s, r.ok); ver('.vj-res');
+      if(suma){ var m=q('vjPts'); m.classList.remove('sube'); void m.offsetWidth; m.classList.add('sube'); }
+    },
+    otra:empieza,
+    reta:function(){
+      var url='https://juanpeco.com/#viaje', texto='He hecho '+pts+' puntos exportando pimentón de Murcia. ¿Me superas?', b=q('vjReta');
+      if(navigator.share){ navigator.share({title:'El viaje de una operación', text:texto, url:url}).catch(function(){}); return; }
+      if(navigator.clipboard) navigator.clipboard.writeText(texto+' '+url).then(function(){ b.textContent='Reto copiado'; }, function(){ b.textContent=url; });
+      else b.textContent=url;
+    },
+    ir:function(id){ var d=document.getElementById(id); if(d){ cerrar(); d.scrollIntoView(); } else window.open('https://juanpeco.com/#'+id,'_blank'); },
+    descarga:function(){ var d=q('vjCard').querySelector('details'); if(d) d.open=true; document.body.classList.add('vj-print'); window.print(); document.body.classList.remove('vj-print'); }
+  };
 })();
 </script>
 </body>
