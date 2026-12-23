@@ -675,6 +675,14 @@ body.x180-lock{ overflow:hidden; }
 .x180 .x180-key{ color:#B3A7FF; font-style:normal; }
 .x180 .x180-skip, .x180 .x180-footer{ backdrop-filter:none; background:#0B1022; }
 .x180 .x180-footer{ border-top-color:rgba(255,255,255,.08); }
+.x180 .x180-scene.sin-papel .x180-after .next{ display:none; }
+.x180 .n-op small{ display:block; font-weight:400; opacity:.75; }
+.n-ficha{ display:grid; gap:.15rem; margin:.5rem 0; padding:.7rem .9rem; border-left:3px solid #FF8A6E; background:#1F2847; border-radius:0 12px 12px 0; font-size:.9rem; color:#FFF8F2; }
+.n-ficha b{ font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:#FF8A6E; }
+.x180 .n-fb{ margin:.7rem 0 0; font-weight:700; font-size:.9rem; } .x180 .n-fb.ok{ color:#B3A7FF; } .x180 .n-fb.ko{ color:#FF8A6E; }
+.n-again{ margin-top:.5rem; min-height:44px; padding:.5rem 1.1rem; border-radius:100px; border:1px solid #FF8A6E; background:none; color:#FFF8F2; font-weight:700; cursor:pointer; }
+.x180-moral{ margin:0; max-width:24ch; text-align:center; font:500 clamp(1.1rem,2.6vw,1.6rem)/1.35 var(--ed-fh); color:#B3A7FF; }
+.x180-moral:empty{ display:none; }
 @keyframes x180latido{ 0%,100%{ box-shadow:0 0 0 0 rgba(255,138,110,.5); } 60%{ box-shadow:0 0 0 10px rgba(255,138,110,0); } }
 @media(prefers-reduced-motion:reduce){ .x180 .x180-lines .ln{ transform:none; transition:none; } }
 </style>
@@ -1305,7 +1313,8 @@ body.x180-lock{ overflow:hidden; }
     <p id="x180FinalLine" class="x180-final-line"></p>
     <button type="button" id="x180FinalGo" class="x180-go" onclick="Exp180.more()" hidden>Seguir →</button>
     <p id="x180Score" class="x180-score"></p>
-    <div id="x180End" class="x180-end"><button type="button" onclick="Exp180.share(this)">Compartir ↗</button><button type="button" onclick="Exp180.replay()">Verlo otra vez</button><button type="button" id="x180FinalExit" onclick="Exp180.finish()">Volver a la web &rarr;</button></div>
+    <p id="x180Moral" class="x180-moral"></p>
+    <div id="x180End" class="x180-end"><button type="button" onclick="Exp180.share(this)">Compartir ↗</button><button type="button" onclick="Exp180.replay()">Jugar con el otro papel</button><button type="button" id="x180FinalExit" onclick="Exp180.finish()">Volver a la web &rarr;</button></div>
   </div>
 </div>
 
@@ -1639,7 +1648,7 @@ var Exp180 = (function(){
     finalTimers.forEach(clearTimeout); finalTimers = [];
     var line = q('x180FinalLine');
     line.textContent = ''; line.classList.remove('on'); line.removeAttribute('style');
-    q('x180End').style.display = 'none'; q('x180Score').textContent = ''; q('x180FinalGo').hidden = true;
+    q('x180End').style.display = 'none'; q('x180Score').textContent = ''; q('x180Moral').textContent = ''; q('x180FinalGo').hidden = true;
   }
 
   function setState(s){
@@ -1648,9 +1657,10 @@ var Exp180 = (function(){
   }
 
   var classroomStartedAt = 0;
-  function startClassroom(){
+  function startClassroom(nuevo){
     classroomStartedAt = Date.now();
-    sceneIndex = 0; revealed = 1; playing = true; sceneFinished = false; picks = {};
+    sceneIndex = 0; revealed = 1; playing = true; sceneFinished = false; picks = {}; retry = undefined; again = false;
+    role = (nuevo === 'compra' || nuevo === 'venta') ? nuevo : null;
     setState('scene');
     renderScene();
     runLineTimer();
@@ -1662,30 +1672,78 @@ var Exp180 = (function(){
     SCENES.forEach(function(s,i){ html += '<span class="x180-bar'+(i<sceneIndex?' done':'')+(i===sceneIndex?' now':'')+'"><i></i></span>'; });
     q('x180Dots').innerHTML = html;
   }
-  // Juego: la persona elige en las dos rondas (ejemplo para jugar)
-  var picks = {};
-  var RONDAS = {
-    vuelta1: { t:'Eres quien compra. ¿Qué oferta aceptas?', ok:1, goal:'un precio dentro de tu rango y suministro durante 12 meses', ops:['El precio más bajo. Una sola entrega.','Precio intermedio. Suministro durante 12 meses.','Gran descuento por comprar mucho. Sin reposición.'] },
-    vuelta2: { t:'Nuevo objetivo: necesitas pagar a 60 días. ¿Qué aceptas?', ok:2, goal:'pagar a 60 días', ops:['Precio mínimo. Pago por adelantado.','Descuento extra. Pago a 30 días.','Precio algo más alto. Pago a 60 días.'] }
+  // Juego: se elige papel; la 1ª ronda va a ciegas y la 2ª con la ficha delante
+  var picks = {}, role = null, retry, again = false;
+  var PAPELES = {
+    compra: { n:'Compradora', s:'importadora', limite:'No pasarte de tu rango de precio.',
+      vuelta1:{ ok:1, goal:'Un precio dentro de tu rango y suministro durante 12 meses.', ops:['El precio más bajo. Una sola entrega.','Precio intermedio. Suministro durante 12 meses.','Gran descuento por comprar mucho. Sin reposición.'] },
+      vuelta2:{ ok:2, goal:'Pagar a 60 días.', ops:['Precio mínimo. Pago por adelantado.','Descuento extra. Pago a 30 días.','Precio algo más alto, dentro de tu rango. Pago a 60 días.'] } },
+    venta: { n:'Vendedora', s:'exportadora', limite:'No bajar de tu precio mínimo.',
+      vuelta1:{ ok:1, goal:'Vender tu producción durante todo el año.', ops:['El precio más alto. Un solo pedido.','Precio intermedio. Pedidos durante 12 meses.','Un pedido enorme con gran descuento. Sin repetir.'] },
+      vuelta2:{ ok:2, goal:'Cobrar por adelantado.', ops:['El precio más alto. Cobro a 90 días.','Precio algo más alto. Cobro a 60 días.','Precio algo más bajo, sobre tu mínimo. Pago por adelantado.'] } }
   };
-  function waiting(){ if(sceneIndex < 0) return false; var k = SCENES[sceneIndex].sim; return sceneFinished && !!RONDAS[k] && picks[k] === undefined; }
+  function ronda(k){ return PAPELES[role || 'compra'][k]; }
+  function esRonda(k){ return k === 'vuelta1' || k === 'vuelta2'; }
+  function waiting(){
+    if(sceneIndex < 0 || !sceneFinished) return false;
+    var k = SCENES[sceneIndex].sim;
+    return k === 'reparto' ? !role : (esRonda(k) && picks[k] === undefined);
+  }
+  function ficha(k){
+    var p = PAPELES[role || 'compra'];
+    return '<div class="n-ficha"><b>'+(k === 'vuelta2' ? 'Tu nuevo objetivo' : 'Tu objetivo')+'</b><span>'+p[k].goal+'</span><b>Tu límite</b><span>'+p.limite+'</span></div>';
+  }
+  function opcion(txt, i, sel, off, call){
+    return '<button type="button" class="n-op'+(sel?' sel':'')+'"'+(off?' disabled':'')+' onclick="'+call+'"><b>'+'ABC'[i]+'</b>'+txt+'</button>';
+  }
+  function papeles(){
+    var bloqueado = picks.vuelta1 !== undefined || picks.vuelta2 !== undefined;
+    return '<div class="xsim"><span class="xsim-eyebrow">Una mesa, dos papeles</span><p class="n-q">¿Cuál es el tuyo?</p>' +
+      ['compra','venta'].map(function(k,i){ var p = PAPELES[k];
+        return opcion('<span>'+p.n+'<small>Empresa '+p.s+'</small></span>', i, role === k, bloqueado, "Exp180.papel('"+k+"')"); }).join('') + '</div>';
+  }
   function options(k){
-    var r = RONDAS[k], done = picks[k] !== undefined;
-    return '<div class="xsim"><span class="xsim-eyebrow">Ejemplo para jugar</span><p class="n-q">'+r.t+'</p>' + r.ops.map(function(o,i){
-      return '<button type="button" class="n-op'+(picks[k]===i?' sel':'')+'"'+(done?' disabled':'')+' onclick="Exp180.pick(\''+k+'\','+i+')"><b>'+'ABC'[i]+'</b>'+o+'</button>'; }).join('') + '</div>';
+    var r = ronda(k), p = PAPELES[role || 'compra'], first = picks[k];
+    var chosen = (k === 'vuelta2' && (again || retry !== undefined)) ? retry : first;
+    var head = '<span class="xsim-eyebrow">Empresa '+p.n.toLowerCase()+'</span>' +
+      (k === 'vuelta1' ? '<p class="n-q">Consigue la mejor oferta. ¿Cuál aceptas?</p>' : ficha(k)+'<p class="n-q">¿Qué aceptas?</p>');
+    var html = '<div class="xsim">' + head + r.ops.map(function(o,i){
+      return opcion(o, i, chosen === i, chosen !== undefined, "Exp180.pick('"+k+"',"+i+")"); }).join('');
+    if(k === 'vuelta2' && chosen !== undefined){
+      html += chosen === r.ok ? '<p class="n-fb ok">✓ Te sirve: cumple tu objetivo.</p>'
+        : '<p class="n-fb ko">✗ No cumple tu objetivo. Vuelve a leer tu ficha.</p><button type="button" class="n-again" onclick="Exp180.otra()">Volver a elegir</button>';
+    }
+    return html + '</div>';
   }
-  function verdict(k){
-    var r = RONDAS[k];
-    if(picks[k] === undefined) return '<p class="n-v">No llegaste a elegir.</p><p class="muted">Tu objetivo era '+r.goal+'.</p>';
-    var ok = picks[k] === r.ok;
-    return '<p class="n-v '+(ok?'ok':'ko')+'">'+(ok?'✓ Te servía':'✗ No te servía')+'</p><p class="muted">Elegiste: '+r.ops[picks[k]]+'<br>Tu objetivo era '+r.goal+'.</p>';
+  function verdict(){
+    var r = ronda('vuelta1'), i = picks.vuelta1;
+    if(i === undefined) return ficha('vuelta1') + '<p class="n-v">No llegaste a elegir.</p>';
+    var ok = i === r.ok;
+    return ficha('vuelta1') + '<p class="n-v '+(ok?'ok':'ko')+'">'+(ok?'✓ Te ha servido':'✗ No te servía')+'</p>' +
+      '<p class="muted">Elegiste: '+r.ops[i]+'<br>'+(ok?'¿Lo sabías o lo has adivinado?':'Todavía no sabías qué necesitabas.')+'</p>';
   }
-  function score(){ return (picks.vuelta1===RONDAS.vuelta1.ok?1:0) + (picks.vuelta2===RONDAS.vuelta2.ok?1:0); }
+  function acierto(k){ return picks[k] === ronda(k).ok; }
+  function score(){ return (acierto('vuelta1')?1:0) + (acierto('vuelta2')?1:0); }
+  function moraleja(){
+    if(picks.vuelta1 === undefined || picks.vuelta2 === undefined) return 'Elige en las dos rondas para ver cómo negocias.';
+    var a = acierto('vuelta1'), b = acierto('vuelta2');
+    if(!a && b) return 'Cuando supiste lo que necesitabas, cerraste bien.';
+    if(a && b) return 'La primera fue intuición. La segunda, preparación.';
+    if(a) return 'La suerte no se repite. Lee tu objetivo antes de cerrar.';
+    return 'La mejor oferta no siempre es la que necesitas.';
+  }
+  function refresh(html){ q('x180Sim').innerHTML = html; hint(); fit(); }
+  function papel(k){
+    if(picks.vuelta1 !== undefined || picks.vuelta2 !== undefined) return;
+    role = k; clearTimeout(timer); refresh(papeles());
+  }
   function pick(k,i){
-    if(picks[k] !== undefined) return;
-    picks[k] = i; clearTimeout(timer);
-    q('x180Sim').innerHTML = options(k); hint(); fit();
+    if(picks[k] === undefined) picks[k] = i;
+    else if(k === 'vuelta2' && again) retry = i;
+    else return;
+    again = false; clearTimeout(timer); refresh(options(k));
   }
+  function otra(){ again = true; retry = undefined; refresh(options('vuelta2')); }
   function bar(to, ms){
     var b = document.querySelector('#x180Dots .now i'); if(!b) return;
     if(ms){ void b.offsetWidth; }
@@ -1695,6 +1753,7 @@ var Exp180 = (function(){
   function hint(){
     var h = q('x180Hint'), choose = waiting(), line = sceneIndex >= 0 ? SCENES[sceneIndex].lines[revealed-1] : '';
     var go = !sceneFinished && line !== '(...)';
+    q('x180Scene').classList.toggle('sin-papel', choose && SCENES[sceneIndex].sim === 'reparto');
     h.classList.toggle('is-go', go);
     h.innerHTML = go ? '<button type="button" class="x180-go">Seguir →</button>' : (choose ? '<span class="x180-hint-dot"></span>Te toca elegir' : '');
   }
@@ -1735,6 +1794,7 @@ var Exp180 = (function(){
   }
 
   function renderScene(){
+    if(sceneIndex > 0 && !role) role = 'compra';
     renderDots();
     var sc = SCENES[sceneIndex];
     var firstTimeHere = !isBlockSeen(sceneIndex);
@@ -1874,9 +1934,10 @@ var Exp180 = (function(){
       pitch:['Cuatro cosas que contar','<ol class="n-pitch"><li>Lo que tenía</li><li>Lo que he conseguido</li><li>Mis sensaciones</li><li>Lo que cambiaría</li></ol>']
     }[sc.sim];
     var html = '<div class="xsim"><span class="xsim-eyebrow">'+V[0]+'</span>'+V[1]+'</div>';
-    if(RONDAS[sc.sim]) html = options(sc.sim);
-    if(sc.sim==='golpe') html = '<div class="xsim"><span class="xsim-eyebrow">Tu primera ronda</span>'+verdict('vuelta1')+'</div>';
-    if(sc.sim==='pitch') html = '<div class="xsim"><span class="xsim-eyebrow">Tu pitch</span><p class="n-huge">'+score()+' <span>de 2</span></p><p class="muted">ofertas elegidas que servían a tu objetivo.</p></div>';
+    if(sc.sim==='reparto') html = papeles();
+    if(esRonda(sc.sim)) html = options(sc.sim);
+    if(sc.sim==='golpe') html = '<div class="xsim"><span class="xsim-eyebrow">Tu primera ronda</span>'+verdict()+'</div>';
+    if(sc.sim==='pitch') html = '<div class="xsim"><span class="xsim-eyebrow">Tu pitch</span><p class="n-huge">'+score()+' <span>de 2</span></p><p class="muted">ofertas que servían a tu objetivo, a la primera.</p></div>';
     q('x180Sim').innerHTML = html;
   }
 
@@ -1912,6 +1973,7 @@ var Exp180 = (function(){
         lineEl.textContent = 'Fin.'; lineEl.style.opacity='.3'; lineEl.style.fontStyle='italic'; lineEl.style.fontSize='.9rem';
         lineEl.classList.add('on');
         q('x180Score').textContent = 'En la mesa: ' + score() + ' de 2';
+        q('x180Moral').textContent = moraleja();
         q('x180End').style.display = 'flex';
       }, 1400));
     }
@@ -1924,7 +1986,7 @@ var Exp180 = (function(){
     if(navigator.clipboard){ navigator.clipboard.writeText(url).then(done, function(){ prompt('Copia el enlace', url); }); }
     else prompt('Copia el enlace', url);
   }
-  function replay(){ clearFinal(); startClassroom(); }
+  function replay(){ var otro = role === 'compra' ? 'venta' : 'compra'; clearFinal(); startClassroom(otro); }
 
   function closeOverlay(){
     if(!el.overlay.classList.contains('is-active')) return;
@@ -1957,6 +2019,8 @@ var Exp180 = (function(){
     share: share,
     replay: replay,
     pick: pick,
+    papel: papel,
+    otra: otra,
     more: nextFinalLine
   };
 
