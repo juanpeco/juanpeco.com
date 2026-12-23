@@ -232,7 +232,13 @@ details summary::-webkit-details-marker{ display:none; }
 .jp-ia-steps{ list-style:decimal; padding-left:1.2rem; margin-bottom:22px; max-width:70ch; }
 .jp-ia-steps li{ margin-bottom:.4rem; }
 .jp-ia-link{ font-weight:600; color:var(--navy); border-bottom:1.5px solid var(--accent); }
-.jp-ia .jp-gratis{ display:inline-block; margin:18px 0 6px; padding:8px 18px; border-radius:999px; background:#C24E37; color:#fff; font-weight:700; font-size:.95rem; letter-spacing:.04em; text-transform:uppercase; transform:rotate(-2deg); box-shadow:0 6px 18px rgba(194,78,55,.3); }
+.jp-dl{ display:flex; gap:28px; align-items:center; margin-top:24px; padding-top:24px; border-top:1px solid rgba(26,39,68,.14); }
+.jp-dl p{ margin:4px 0; }
+.jp-sello{ flex:none; width:124px; height:124px; }
+.jp-giro{ transform-origin:60px 60px; animation:jpGiro 22s linear infinite; }
+@keyframes jpGiro{ to{ transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce){ .jp-giro{ animation:none; } }
+@media(max-width:640px){ .jp-dl{ flex-direction:column; align-items:flex-start; gap:16px; } .jp-sello{ align-self:center; width:112px; height:112px; } }
 
 /* 180 minutos · puerta */
 #modulo-180{ background:var(--navy); color:#fff; text-align:center; padding:64px 0; }
@@ -931,11 +937,21 @@ body.x180-lock{ overflow:hidden; }
         <li><b>Se preparan con su IA</b> y deciden ellos qué aceptan y qué cambian.</li>
         <li><b>Negocian y lo cuentan:</b> qué propuso la IA, qué falló y cómo cerraron.</li>
       </ol>
-      <p class="jp-gratis">★ Recurso gratuito</p>
+      <div class="jp-dl">
+        <svg class="jp-sello" viewBox="0 0 120 120" role="img" aria-label="Recurso gratuito">
+          <circle cx="60" cy="60" r="59" fill="#1A2744"/>
+          <circle cx="60" cy="60" r="38" fill="#C24E37"/>
+          <defs><path id="jpAro" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs>
+          <g class="jp-giro"><text fill="#fff" font-size="10.5" font-weight="700" letter-spacing="1.5"><textPath href="#jpAro" textLength="298">RECURSO GRATUITO · RECURSO GRATUITO · </textPath></text></g>
+          <text x="60" y="68" text-anchor="middle" fill="#fff" font-size="23" font-weight="700" font-family="Fraunces,Georgia,serif">0 €</text>
+        </svg>
+        <div>
       <p>Reto «El contrato que nadie quería perder». Entrega a cada equipo solo el dossier de su empresa.</p>
       <p><a class="jp-ia-link" href="recursos/Dossier_Empresa_A_exportadora.pdf" download>Dossier empresa A, exportadora (PDF)</a></p>
       <p><a class="jp-ia-link" href="recursos/Dossier_Empresa_B_compradora.pdf" download>Dossier empresa B, compradora (PDF)</a></p>
       <p><a class="jp-ia-link" href="recursos/Reto_Negociacion_Alumnado.pdf" download>Guía común, sin fichas confidenciales (PDF)</a></p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
