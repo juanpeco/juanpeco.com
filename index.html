@@ -662,6 +662,21 @@ body.x180-lock{ overflow:hidden; }
 .n-v{ font:700 1.8rem var(--ed-fh)!important; } .n-v.ok{ color:#B3A7FF!important; } .n-v.ko{ color:#FF8A6E!important; }
 .x180-score{ font:700 clamp(2rem,6vw,3.6rem) var(--ed-fh); color:#FF8A6E; }
 .x180-score:empty{ display:none; }
+/* Acabado liso: sin halos, desenfoques ni cristal. Coral = lo que se toca y el avance; lavanda = la conclusión */
+.x180{ background:#0B1022; --ed-paper:#141B33; }
+.x180::before{ display:none; }
+.x180 .x180-lines, .x180 .x180-final-line{ text-shadow:none; }
+.x180 .x180-lines .ln{ filter:none; transform:translateY(8px); transition:opacity .5s var(--ed-ease), transform .5s var(--ed-ease); }
+.x180 .x180-lines .ln.on{ transform:none; }
+.x180 .x180-bar i{ background:#FF8A6E; }
+.x180 .x180-panel{ background:#141B33; border:0; border-radius:20px; box-shadow:none; backdrop-filter:none; }
+.x180 .xsim{ background:none; border:0; padding:0; }
+.x180 .n-people i{ background:#1F2847; border:0; }
+.x180 .x180-key{ color:#B3A7FF; font-style:normal; }
+.x180 .x180-skip, .x180 .x180-footer{ backdrop-filter:none; background:#0B1022; }
+.x180 .x180-footer{ border-top-color:rgba(255,255,255,.08); }
+@keyframes x180latido{ 0%,100%{ box-shadow:0 0 0 0 rgba(255,138,110,.5); } 60%{ box-shadow:0 0 0 10px rgba(255,138,110,0); } }
+@media(prefers-reduced-motion:reduce){ .x180 .x180-lines .ln{ transform:none; transition:none; } }
 </style>
 <style id="ed-doc-sheet">
 .doc-sheet{ position:fixed; inset:0; z-index:3000; display:none; }
