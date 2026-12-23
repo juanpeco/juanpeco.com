@@ -785,31 +785,39 @@ body.x180-lock{ overflow:hidden; }
 .vj-cert{ border:2px solid #B3A7FF; border-radius:16px; padding:1rem; margin:0 0 1.4rem; background:#141B33; color:#FFF8F2; } .vj-cert label{ display:block; margin-bottom:.4rem; } .vj-cert-f{ display:flex; gap:.5rem; flex-wrap:wrap; } .vj-cert input{ flex:1; min-width:11rem; min-height:48px; border-radius:100px; border:1px solid #B3A7FF; background:#0B1022; color:#FFF8F2; padding:0 1.1rem; font:500 1rem "DM Sans",system-ui,sans-serif; } .vj-cert img{ width:100%; height:auto; border-radius:10px; margin-top:.6rem; } .vj-cert a.vj-sec{ display:inline-flex; align-items:center; text-decoration:none; color:#FFF8F2; border:1px solid rgba(255,255,255,.3); border-radius:100px; min-height:48px; padding:0 1.4rem; } .vj-reto{ border:1px dashed #FF8A6E; border-radius:12px; padding:.8rem 1rem; color:#FFF8F2; }
 @media print{ .vj-cert,.vj-reto{ display:none!important; } }
 
-.vj-door{ position:relative; overflow:hidden; padding:3rem 1.25rem 2.2rem; border:1px solid rgba(183,168,255,.35);
-  background:radial-gradient(120% 60% at 50% 0%,#33356E 0%,transparent 60%),radial-gradient(90% 50% at 50% 100%,#56293D 0%,transparent 65%),#1A2744; box-shadow:0 30px 70px -20px rgba(11,16,34,.55); }
-.vj-door .vj-ey{ font:700 .8rem/1.4 'DM Sans',system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#FF8A6E; margin:0 0 1rem; }
-.vj-door h2{ font-size:clamp(2.45rem,11vw,4.6rem); line-height:1.02; margin:0 auto .6rem; }
-.vj-door h2 span{ display:block; color:#FFF8F2; } .vj-door h2 em{ display:block; font-style:normal; color:#B7A8FF; }
-.vj-ruta{ display:block; width:100%; max-width:560px; margin:1rem auto; overflow:visible; }
-.vj-ruta .base{ fill:none; stroke:#5A6B9A; stroke-width:2.5; stroke-dasharray:2 7; stroke-linecap:round; }
-.vj-ruta .trazo{ fill:none; stroke:#FF8A6E; stroke-width:3.5; stroke-linecap:round; stroke-dasharray:100; animation:vjTraza 5s ease-in-out infinite; }
-.vj-ruta .par circle{ fill:#1A2744; stroke:#B7A8FF; stroke-width:2; }
-.vj-ruta .meta{ fill:#F6C453; animation:vjLate 1.8s ease-in-out infinite; transform-origin:300px 30px; }
-.vj-ruta .caja{ offset-path:path('M20 76C60 14 100 14 140 46S220 100 300 30'); offset-rotate:0deg; animation:vjViaja 5s ease-in-out infinite; }
-.vj-ruta .caja rect{ fill:#FFF8F2; } .vj-ruta .caja path{ stroke:#FF8A6E; stroke-width:5; }
-.vj-ruta text{ fill:#B9BED3; font:700 11px 'DM Sans',system-ui,sans-serif; }
-@keyframes vjTraza{ 0%{stroke-dashoffset:100} 75%,100%{stroke-dashoffset:0} }
-@keyframes vjViaja{ 0%{offset-distance:0%} 75%,100%{offset-distance:100%} }
-@keyframes vjLate{ 50%{transform:scale(1.35)} }
-.vj-door .lead{ color:#D5D9EA; font-size:1.1rem; max-width:34ch; }
-.vj-datos{ display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; list-style:none; padding:0; margin:0 auto 1.6rem; max-width:560px; }
-.vj-datos li{ border:1px solid rgba(255,255,255,.14); border-radius:16px; padding:.8rem .3rem; color:#B9BED3; font-size:.8rem; line-height:1.25; background:rgba(255,255,255,.03); }
-.vj-datos b{ display:block; font:700 1.6rem/1.15 'Fraunces',Georgia,serif; color:#FFF8F2; }
-.vj-door .vj-start{ display:block; width:100%; max-width:420px; margin:0 auto; font-size:1.25rem; min-height:64px; box-shadow:0 12px 34px -8px rgba(255,138,110,.7); }
-.vj-door .vj-podio{ display:flex; align-items:center; justify-content:center; gap:.6rem; width:100%; max-width:420px; margin:.8rem auto 0; min-height:56px; border:1.5px solid rgba(246,196,83,.55); border-radius:100px; color:#FFF8F2; font-weight:700; text-decoration:none; box-sizing:border-box; }
-.vj-podio i{ display:inline-block; width:16px; height:16px; border-radius:50%; margin-left:-4px; border:2px solid #0B1022; background:#F6C453; } .vj-podio i:nth-child(2){ background:#D8DCE6; } .vj-podio i:nth-child(3){ background:#C98A55; }
-@media(min-width:900px){ .vj-door{ padding:2rem 1.25rem 1.6rem; } .vj-door h2{ font-size:4rem; } .vj-ruta{ max-width:380px; margin:.4rem auto; } .vj-door .lead{ margin-bottom:1rem; } .vj-datos{ margin-bottom:1rem; } }
-@media(prefers-reduced-motion:reduce){ .vj-ruta *{ animation:none !important; } .vj-ruta .caja{ offset-distance:100%; } .vj-ruta .trazo{ stroke-dashoffset:0; } }
+.vj-door{ display:grid; gap:1.2rem; padding:1.8rem 1rem; border:0; border-radius:22px; background:#1A2744; box-shadow:inset 0 0 0 6px #1A2744, inset 0 0 0 8px #F6C453; }
+.vj-door .vj-ey{ margin:0 0 .5rem; font:700 .75rem/1.4 'DM Sans',system-ui,sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#F6C453; }
+.vj-door h2{ margin:0; color:#FFF4DF; font-size:clamp(1.75rem,7.6vw,3rem); line-height:1.08; }
+.vj-tab{ position:relative; width:100%; max-width:430px; margin:0 auto; }
+.vj-tab ol{ display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:6px; aspect-ratio:1/.82; list-style:none; margin:0; padding:0; }
+.vj-tab li{ display:flex; flex-direction:column; align-items:center; justify-content:flex-end; padding:0 2px 7px; border-radius:10px; background:#FFF4DF; color:#1A2744; border-bottom:5px solid #D9C8A4; }
+.vj-tab li b{ font:700 1.5rem/1 'Fraunces',Georgia,serif; color:#C24E37; margin-bottom:auto; margin-top:6px; align-self:flex-start; margin-left:6px; }
+.vj-tab li span{ font:700 .72rem/1.15 'DM Sans',system-ui,sans-serif; text-transform:uppercase; letter-spacing:.04em; text-align:center; }
+.vj-tab li.ini{ background:#FF8A6E; border-color:#C9634B; } .vj-tab li.fin{ background:#F6C453; border-color:#C7982F; }
+.vj-tab li.ini b, .vj-tab li.fin b{ color:#1A2744; }
+.vj-via{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.vj-via{ z-index:1; } .vj-via.alto{ z-index:3; }
+.vj-tab li span{ position:relative; z-index:2; background:#FFF4DF; border-radius:5px; padding:2px 4px; } .vj-tab li.ini span{ background:#FF8A6E; } .vj-tab li.fin span{ background:#F6C453; }
+.vj-via .borde{ fill:none; stroke:#FFF4DF; stroke-width:5; stroke-linecap:round; stroke-linejoin:round; }
+.vj-via .pista{ fill:none; stroke:#6D5BE8; stroke-width:2; stroke-dasharray:2.2 3.4; stroke-linecap:round; stroke-linejoin:round; }
+.vj-via .hecho{ fill:none; stroke:#6D5BE8; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:100 100; animation:vjTraza 9s linear infinite; }
+.vj-via .paq{ offset-path:path('M16.5 13H83.5V41H16.5V69H83.5'); offset-rotate:0deg; animation:vjViaja 9s linear infinite; }
+.vj-via .paq rect{ fill:#D9A066; stroke:#1A2744; stroke-width:.9; } .vj-via .paq path{ stroke:#FFF4DF; stroke-width:2.4; } .vj-via .paq circle{ fill:#C8321F; }
+.vj-premios{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); box-sizing:border-box; gap:.6rem; width:100%; max-width:430px; margin:0 auto; padding:0; list-style:none; text-align:left; }
+.vj-premios li{ min-width:0; display:flex; align-items:center; gap:.5rem; padding:.6rem .55rem; border:1.5px dashed rgba(246,196,83,.7); border-radius:12px; color:#FFF4DF; font-size:.85rem; line-height:1.25; }
+.vj-premios b{ display:block; color:#F6C453; }
+.vj-premios svg{ flex:none; width:34px; height:34px; }
+.vj-tres{ display:flex; flex:none; width:auto; gap:0; }
+.vj-tres i{ flex:none; display:grid; place-items:center; width:22px; height:22px; margin-left:-6px; border-radius:50%; border:2px solid #1A2744; background:#F6C453; color:#1A2744; font:800 .7rem/1 'DM Sans',system-ui,sans-serif; font-style:normal; }
+.vj-tres i:first-child{ margin-left:0; } .vj-tres i:nth-child(2){ background:#D8DCE6; } .vj-tres i:nth-child(3){ background:#D9925B; }
+.vj-acc{ display:flex; gap:.7rem; width:100%; max-width:430px; margin:0 auto; }
+.vj-door .vj-start{ flex:2; margin:0; min-height:62px; border:0; border-radius:14px; background:#FF8A6E; color:#1A2744; font-size:1.4rem; font-weight:800; letter-spacing:.14em; box-shadow:0 6px 0 #B4462E; }
+.vj-door .vj-start:active{ transform:translateY(4px); box-shadow:0 2px 0 #B4462E; }
+.vj-door .vj-podio{ flex:1; margin:0; display:flex; align-items:center; justify-content:center; min-height:62px; border-radius:14px; background:#F6C453; color:#1A2744; font-weight:700; text-decoration:none; box-shadow:0 6px 0 #A87C1D; }
+@media(min-width:900px){ .vj-door{ grid-template-columns:1fr 1fr; grid-template-rows:auto auto auto; column-gap:2.5rem; padding:2.2rem 2.4rem; text-align:left; } .vj-txt{ align-self:end; } .vj-tab{ grid-column:2; grid-row:1 / span 3; align-self:center; } .vj-premios{ margin:.4rem 0 0; } .vj-acc{ align-self:start; margin:0; } }
+@keyframes vjTraza{ 0%{stroke-dashoffset:100} 85%,100%{stroke-dashoffset:0} }
+@keyframes vjViaja{ 0%{offset-distance:0%} 85%,100%{offset-distance:100%} }
+@media(prefers-reduced-motion:reduce){ .vj-via .paq, .vj-via .hecho{ animation:none; } .vj-via .paq{ offset-distance:100%; } }
 </style>
 </head>
 <body class="h-full">
@@ -912,20 +920,22 @@ body.x180-lock{ overflow:hidden; }
 <section id="viaje" class="sec">
   <div class="wrap">
     <div class="vj-door reveal">
-      <p class="vj-ey">El viaje de una operación</p>
-      <h2><span>¿Llegará tu pimentón?</span> <em>¿Y lo cobrarás?</em></h2>
-      <svg class="vj-ruta" viewBox="0 0 320 110" aria-hidden="true">
-        <path class="base" d="M20 76C60 14 100 14 140 46S220 100 300 30"/>
-        <path class="trazo" pathLength="100" d="M20 76C60 14 100 14 140 46S220 100 300 30"/>
-        <g class="par"><circle cx="49" cy="42" r="5"/><circle cx="91" cy="26" r="5"/><circle cx="140" cy="46" r="5"/><circle cx="185" cy="68" r="5"/><circle cx="233" cy="73" r="5"/></g>
-        <circle class="meta" cx="300" cy="30" r="9"/>
-        <g class="caja"><rect x="-11" y="-11" width="22" height="22" rx="5"/><path d="M0 -11V11"/></g>
-        <text x="20" y="102" text-anchor="middle">Murcia</text><text x="296" y="60" text-anchor="middle">Destino</text>
-      </svg>
-      <p class="lead">Pimentón de Murcia DOP fuera de la Unión Europea. Tú decides; cada error se paga.</p>
-      <ul class="vj-datos"><li><b>7</b>decisiones</li><li><b>3</b>medallas en juego</li><li><b>1</b>diploma de crack</li></ul>
-      <button type="button" class="vj-start" onclick="Viaje.abrir()">Jugar ahora →</button>
-      <a class="vj-podio" href="ranking.html"><span aria-hidden="true"><i></i><i></i><i></i></span>Ver el ranking</a>
+      <div class="vj-txt">
+        <p class="vj-ey">El viaje de una operación</p>
+        <h2>¿Llegará tu pimentón?<br>¿Y lo cobrarás?</h2>
+      </div>
+      <div class="vj-tab" aria-hidden="true">
+        <ol><li class="ini"><b>▶</b><span>Salida: Murcia</span></li><li class=""><b>1</b><span>Envase</span></li><li class=""><b>2</b><span>Mercado</span></li><li class=""><b>5</b><span>Dinero</span></li><li class=""><b>4</b><span>Cobro</span></li><li class=""><b>3</b><span>Entrega</span></li><li class=""><b>6</b><span>Papeles</span></li><li class=""><b>7</b><span>Etiqueta</span></li><li class="fin"><b>★</b><span>Meta</span></li></ol>
+        <svg class="vj-via" viewBox="0 0 100 82"><path class="borde" d="M16.5 13H83.5V41H16.5V69H83.5"/><path class="pista" d="M16.5 13H83.5V41H16.5V69H83.5"/><path class="hecho" pathLength="100" d="M16.5 13H83.5V41H16.5V69H83.5"/></svg><svg class="vj-via alto" viewBox="0 0 100 82"><g class="paq"><rect x="-6.5" y="-5.5" width="13" height="11" rx="1.6"/><path d="M0 -5.5V5.5"/><circle cx="3.4" cy="2" r="1.7"/></g></svg>
+      </div>
+      <ul class="vj-premios">
+        <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="19" rx="2" fill="#FFF4DF"/><path d="M8 11h16M10 15h12" stroke="#1A2744" stroke-width="1.8"/><circle cx="22" cy="23" r="5" fill="#F6C453"/><path d="M19 27l-1 5 4-2 4 2-1-5" fill="#C8321F"/></svg><span><b>1 diploma</b> de crack</span></li>
+        <li><span class="vj-tres" aria-hidden="true"><i>1</i><i>2</i><i>3</i></span><span><b>Medallas</b> de oro, plata y bronce</span></li>
+      </ul>
+      <div class="vj-acc">
+        <button type="button" class="vj-start" onclick="Viaje.abrir()">JUGAR</button>
+        <a class="vj-podio" href="ranking.html">Ranking</a>
+      </div>
     </div>
   </div>
 </section>
