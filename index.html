@@ -2306,9 +2306,9 @@ var CERT = (function(){
   };
 })();
 window.RANK_API = 'https://ranking-viaje.juan-peco.workers.dev';
-/* Ranking: solo aparece si hay dirección de Worker. Cuenta la primera partida de cada dispositivo. */
+/* Ranking: solo aparece si hay dirección de Worker. Se puede jugar sin límite; puntúa la mejor partida. */
 var RANK = (function(){
-  var t0 = 0, clase = '', avisado = false;
+  var t0 = 0, clase = '', avisado = false, ult = null;
   function lee(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function pon(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
   function q(id){ return document.getElementById(id); }
@@ -2317,7 +2317,6 @@ var RANK = (function(){
     if(!d){ var a = crypto.getRandomValues(new Uint8Array(16)); d = Array.from(a,function(x){ return ('0'+x.toString(16)).slice(-2); }).join(''); pon('viaje-disp',d); }
     return d;
   }
-  function primera(){ try{ return JSON.parse(lee('viaje-primera')); }catch(e){ return null; } }
   function quien(){ try{ return JSON.parse(lee('viaje-quien'))||{}; }catch(e){ return {}; } }
   function campos(){
     var v = quien(), lista = [['CI1','1.º CI'],['CI2','2.º CI'],['VIS','Otro centro']];
@@ -2325,7 +2324,7 @@ var RANK = (function(){
     return '<div class="vj-rank-c">'+lista.map(function(l){ return '<button type="button" class="vj-sec" aria-pressed="'+(clase===l[0])+'" onclick="RANK.clase(this,\''+l[0]+'\')">'+l[1]+'</button>'; }).join('')+'</div>'
       +'<div id="vjCentroC"'+(clase==='VIS'?'':' hidden')+'><label for="vjCentro">Tu colegio o instituto</label><div class="vj-cert-f"><input id="vjCentro" type="text" autocomplete="off" maxlength="30"></div></div>'
       +'<label for="vjApodo">Pon tu apodo (no tu nombre real)</label><div class="vj-cert-f"><input id="vjApodo" type="text" autocomplete="off" maxlength="15"></div>'
-      +'<label class="vj-ok"><input id="vjSi" type="checkbox"><span>Tengo 14 años o más y acepto que mi apodo, centro, puntos y tiempo se vean en público. <a href="/ranking.html#privacidad" target="_blank" rel="noopener">Privacidad</a></span></label>';
+      +'<label class="vj-ok"><input id="vjSi" type="checkbox"><span>Tengo 14 años o más y acepto que mi apodo, centro, puntos, tiempo y número de partidas se vean en público. <a href="/ranking.html#privacidad" target="_blank" rel="noopener">Privacidad</a></span></label>';
   }
   function rellena(){ var v = quien(); if(q('vjApodo')){ q('vjApodo').value = v.apodo||''; q('vjCentro').value = v.centro||''; q('vjSi').checked = !!v.ok; } }
   function leeCampos(){ return { clase:clase, apodo:q('vjApodo').value.replace(/\s+/g,' ').trim(), centro:clase==='VIS'?q('vjCentro').value.replace(/\s+/g,' ').trim():'', ok:q('vjSi').checked }; }
@@ -2353,28 +2352,33 @@ var RANK = (function(){
     },
     bloque:function(puntos){
       if(!window.RANK_API) return '';
-      var p = primera();
-      if(!p){ p = { puntos:puntos, segundos:Math.max(20, Math.round((Date.now()-t0)/1000)) }; pon('viaje-primera', JSON.stringify(p)); }
+      /* cada partida terminada cuenta una vez; puntua la mejor */
+      if(t0){ var n = (+lee('viaje-n') || (lee('viaje-primera')?1:0)) + 1; pon('viaje-n', n);
+        ult = { puntos:puntos, segundos:Math.max(20, Math.round((Date.now()-t0)/1000)), intento:n }; t0 = 0; }
+      var p = ult; if(!p) return '';
       var reloj = Math.floor(p.segundos/60)+':'+('0'+p.segundos%60).slice(-2);
-      if(lee('viaje-dentro')) return '<div class="vj-cert vj-rank"><p class="vj-k">Ranking público</p><p>Ya estás dentro: cuenta tu primera partida. <a href="/ranking.html?clase='+lee('viaje-dentro')+'">Ver el podio →</a></p></div>';
-      var h = '<div class="vj-cert vj-rank"><p class="vj-k">Ranking público</p><h3>¿Entras en el podio?</h3><p>Cuenta tu primera partida: <b>'+p.puntos+' puntos en '+reloj+'</b>. Participar es voluntario.</p>'
-        +campos()+'<button type="button" class="vj-go" id="vjEntra" onclick="RANK.entra()">Entrar en el ranking</button><p class="vj-cert-av" id="vjRankAv" role="status"></p></div>';
-      setTimeout(function(){ rellena(); if(quien().ok) RANK.entra(); },0);
+      var esta = '<b>'+p.puntos+' puntos en '+reloj+'</b> (partida '+p.intento+')';
+      var dentro = lee('viaje-dentro');
+      var h = '<div class="vj-cert vj-rank"><p class="vj-k">Ranking público</p>'+(dentro
+        ? '<p>Esta partida: '+esta+'. En el ranking se queda tu mejor marca.</p><div hidden>'+campos()+'</div><button type="button" class="vj-sec" id="vjEntra" onclick="RANK.entra()" hidden>Reintentar envío</button>'
+        : '<h3>¿Entras en el podio?</h3><p>Esta partida: '+esta+'. Puedes jugar las veces que quieras: cuenta tu mejor marca. A igualdad de puntos, gana quien la logró en menos partidas.</p>'+campos()+'<button type="button" class="vj-go" id="vjEntra" onclick="RANK.entra()">Entrar en el ranking</button>')
+        +'<p class="vj-cert-av" id="vjRankAv" role="status"></p></div>';
+      setTimeout(function(){ rellena(); if(dentro){ clase = dentro; RANK.entra(); } else if(quien().ok) RANK.entra(); },0);
       return h;
     },
     clase:function(b,c){ clase = c; b.parentNode.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x===b); }); q('vjCentroC').hidden = c!=='VIS'; },
     entra:function(){
-      var av = q('vjRankAv'), p = primera(), v = leeCampos(), f = falta(v);
+      var av = q('vjRankAv'), p = ult, v = leeCampos(); v.clase = clase; var f = falta(v);
       if(f){ av.textContent = f; return; }
       pon('viaje-quien', JSON.stringify(v));
       var boton = q('vjEntra'); boton.disabled = true; av.textContent = 'Enviando…';
       var c = v.clase;
       fetch(window.RANK_API+'/entrada',{ method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({ clase:c, apodo:v.apodo, centro:v.centro, puntos:p.puntos, segundos:p.segundos, dispositivo:disp() }) })
+        body:JSON.stringify({ clase:c, apodo:v.apodo, centro:v.centro, puntos:p.puntos, segundos:p.segundos, intento:p.intento, dispositivo:disp() }) })
         .then(function(r){ return r.json().then(function(j){ if(!r.ok){ var e = new Error(j.error); e.estado = r.status; throw e; } return j; }); })
-        .then(function(){ pon('viaje-dentro',c); av.innerHTML = '¡Dentro! <a href="/ranking.html?clase='+c+'">Ver el podio →</a>'; })
-        .catch(function(e){ boton.disabled = false; if(e.estado) av.textContent = e.message; else av.textContent = 'Sin conexión con el ranking. Inténtalo otra vez.';
-          if(e.message && e.message.indexOf('Ya estás')===0){ pon('viaje-dentro',c); av.innerHTML = e.message+' <a href="/ranking.html?clase='+c+'">Ver el podio →</a>'; } });
+        .then(function(j){ pon('viaje-dentro',c); var m = j.estado==='mejorada' ? '¡Marca mejorada!' : j.estado==='igual' ? 'Tu mejor marca sigue en pie.' : '¡Dentro!';
+          av.innerHTML = m+' <a href="/ranking.html?clase='+c+'">Ver el podio →</a>'; })
+        .catch(function(e){ boton.disabled = false; boton.hidden = false; av.textContent = e.estado ? e.message : 'Sin conexión con el ranking. Inténtalo otra vez.'; });
     }
   };
 })();

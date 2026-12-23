@@ -10,6 +10,7 @@
   function guarda(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
   function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return '&#'+c.charCodeAt(0)+';'; }); }
   function t(s){ return Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
+  function pt(d){ return d.intentos ? ' · '+d.intentos+'.ª partida' : ''; }
   function de(d){ return d.centro ? '<small style="display:block;opacity:.75">'+esc(d.centro)+'</small>' : ''; }
   function quita(d){ return clave ? '<button type="button" class="x" data-id="'+d.id+'">Borrar</button>' : ''; }
   function pinta(){
@@ -18,9 +19,9 @@
     var o = datos, h = '';
     if(!o.length) h = '<p class="m">Todavía no hay nadie en esta lista. Sé la primera persona en entrar.</p>';
     else if(vista==='A'){
-      h = '<h2>El podio</h2><div class="podio">'+[1,0,2].map(function(k){ var d = o[k], c = T[k]; if(!d) return '<div></div>'; return '<div class="col '+c[0]+'"><div class="medal">'+(k+1)+'</div><p class="n">'+esc(d.apodo)+(d.yo?' (tú)':'')+de(d)+'</p><div class="t">'+c[1]+'</div><div class="peana">'+d.puntos+'<br><small style="color:inherit">'+t(d.segundos)+'</small><br>'+quita(d)+'</div></div>'; }).join('')+'</div><ol>'+o.slice(3).map(function(d,i){ return '<li class="'+(d.yo?'yo':'')+'"><span class="r">'+(i+4)+'</span><span class="n">'+esc(d.apodo)+de(d)+'</span><span class="s">'+d.puntos+'<small>'+t(d.segundos)+'</small></span>'+quita(d)+'</li>'; }).join('')+'</ol>';
+      h = '<h2>El podio</h2><div class="podio">'+[1,0,2].map(function(k){ var d = o[k], c = T[k]; if(!d) return '<div></div>'; return '<div class="col '+c[0]+'"><div class="medal">'+(k+1)+'</div><p class="n">'+esc(d.apodo)+(d.yo?' (tú)':'')+de(d)+'</p><div class="t">'+c[1]+'</div><div class="peana">'+d.puntos+'<br><small style="color:inherit">'+t(d.segundos)+pt(d)+'</small><br>'+quita(d)+'</div></div>'; }).join('')+'</div><ol>'+o.slice(3).map(function(d,i){ return '<li class="'+(d.yo?'yo':'')+'"><span class="r">'+(i+4)+'</span><span class="n">'+esc(d.apodo)+de(d)+'</span><span class="s">'+d.puntos+'<small>'+t(d.segundos)+pt(d)+'</small></span>'+quita(d)+'</li>'; }).join('')+'</ol>';
     } else {
-      h = '<p class="cod"><b>'+NOMBRE[clase]+'</b><span class="m">'+total+(total===1?' participante':' participantes')+'</span></p>'+o.slice(0,3).map(function(d,i){ return '<div class="top '+T[i][0]+'"><div class="medal">'+(i+1)+'</div><div class="tx"><span class="t">'+T[i][1]+'</span><br><span class="n">'+esc(d.apodo)+'</span>'+de(d)+'</div><span class="s">'+d.puntos+'<br><small>'+t(d.segundos)+'</small></span>'+quita(d)+'</div>'; }).join('')+'<div class="chips">'+o.slice(3).map(function(d,i){ return '<span>'+(i+4)+'. '+esc(d.apodo)+(d.centro?' ('+esc(d.centro)+')':'')+' · '+d.puntos+' '+quita(d)+'</span>'; }).join('')+'</div>';
+      h = '<p class="cod"><b>'+NOMBRE[clase]+'</b><span class="m">'+total+(total===1?' participante':' participantes')+'</span></p>'+o.slice(0,3).map(function(d,i){ return '<div class="top '+T[i][0]+'"><div class="medal">'+(i+1)+'</div><div class="tx"><span class="t">'+T[i][1]+'</span><br><span class="n">'+esc(d.apodo)+'</span>'+de(d)+'</div><span class="s">'+d.puntos+'<br><small>'+t(d.segundos)+pt(d)+'</small></span>'+quita(d)+'</div>'; }).join('')+'<div class="chips">'+o.slice(3).map(function(d,i){ return '<span>'+(i+4)+'. '+esc(d.apodo)+(d.centro?' ('+esc(d.centro)+')':'')+' · '+d.puntos+' '+quita(d)+'</span>'; }).join('')+'</div>';
     }
     if(total>o.length) h += '<p class="m">Se muestran los '+o.length+' primeros.'+(estoy && !o.some(function(d){ return d.yo; }) ? ' Tú todavía no estás entre ellos.' : '')+'</p>';
     v.innerHTML = h; q('mio').hidden = demo || !estoy;
@@ -41,7 +42,7 @@
   q('vistas').onclick = function(e){ if(!e.target.dataset.v) return; vista = e.target.dataset.v; marca('vistas','v',vista); pinta(); };
   q('pf').onsubmit = function(e){ e.preventDefault(); clave = q('clave').value; q('todo').hidden = !clave; abre(); };
   q('todo').onclick = function(){ if(confirm('¿Borrar todas las entradas de esta lista? No se puede deshacer.')) pide('/borrar',{todo:true}); };
-  q('mio').onclick = function(){ if(confirm('¿Borrar tu entrada del ranking?')) pide('/borrar',{clave:''}); };
+  q('mio').onclick = function(){ if(confirm('¿Borrar tu entrada del ranking?')){ guarda('viaje-dentro',''); guarda('viaje-quien','{}'); pide('/borrar',{clave:''}); } };
   q('v').onclick = function(e){ var id = e.target.dataset.id; if(id && confirm('¿Borrar este apodo?')) pide('/borrar',{id:+id}); };
   marca('clases','c',clase); q('demo').hidden = !demo; q('pd').hidden = demo;
   abre();
