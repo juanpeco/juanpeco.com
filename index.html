@@ -628,6 +628,14 @@ body.x180-lock{ overflow:hidden; }
 .x180-end button:first-child{ background:#C24E37; border-color:#C24E37; }
 @media(max-width:899px) and (orientation:portrait){ .x180 .x180-lines{ font-size:clamp(1.6rem,min(8.4vw,4.8vh),3rem); } }
 @media(orientation:landscape) and (max-height:600px){ .x180 .x180-scenegrid{ grid-template-columns:1fr 1fr; gap:1.2rem; } }
+.n-q{ font:600 clamp(1rem,2.6vh,1.3rem)/1.3 var(--ed-fh)!important; color:var(--ed-navy)!important; }
+.n-op{ display:flex; gap:.8rem; align-items:center; width:100%; text-align:left; margin-top:.5rem; min-height:44px; padding:clamp(.5rem,1.4vh,.85rem) .9rem; border-radius:12px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); color:#FFF8F2; font-weight:600; font-size:.92rem; cursor:pointer; }
+.n-op b{ flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:#C24E37; }
+.n-op:hover:not(:disabled),.n-op:focus-visible{ border-color:#FF8A6E; background:rgba(226,101,75,.18); }
+.n-op:disabled{ cursor:default; opacity:.45; } .n-op.sel{ opacity:1; border-color:#FF8A6E; background:rgba(226,101,75,.28); }
+.n-v{ font:700 1.8rem var(--ed-fh)!important; } .n-v.ok{ color:#B3A7FF!important; } .n-v.ko{ color:#FF8A6E!important; }
+.x180-score{ font:700 clamp(2rem,6vw,3.6rem) var(--ed-fh); color:#FF8A6E; }
+.x180-score:empty{ display:none; }
 </style>
 <style id="ed-doc-sheet">
 .doc-sheet{ position:fixed; inset:0; z-index:3000; display:none; }
@@ -1239,6 +1247,7 @@ body.x180-lock{ overflow:hidden; }
   <!-- Cierre -->
   <div id="x180Final" class="x180-final">
     <p id="x180FinalLine" class="x180-final-line"></p>
+    <p id="x180Score" class="x180-score"></p>
     <div id="x180End" class="x180-end"><button type="button" onclick="Exp180.share(this)">Compartir ↗</button><button type="button" onclick="Exp180.replay()">Verlo otra vez</button><button type="button" id="x180FinalExit" onclick="Exp180.finish()">Volver a la web &rarr;</button></div>
   </div>
 </div>
@@ -1575,7 +1584,7 @@ var Exp180 = (function(){
     finalTimers.forEach(clearTimeout); finalTimers = [];
     var line = q('x180FinalLine');
     line.textContent = ''; line.classList.remove('on'); line.removeAttribute('style');
-    q('x180End').style.display = 'none';
+    q('x180End').style.display = 'none'; q('x180Score').textContent = '';
   }
 
   function setState(s){
@@ -1586,7 +1595,7 @@ var Exp180 = (function(){
   var classroomStartedAt = 0;
   function startClassroom(){
     classroomStartedAt = Date.now();
-    sceneIndex = 0; revealed = 1; playing = true; sceneFinished = false;
+    sceneIndex = 0; revealed = 1; playing = true; sceneFinished = false; picks = {};
     setState('scene');
     renderScene();
     runLineTimer();
@@ -1599,13 +1608,38 @@ var Exp180 = (function(){
     q('x180Dots').innerHTML = html;
   }
   var HOLD = 5500;
+  // Juego: la persona elige en las dos rondas (ejemplo para jugar)
+  var picks = {};
+  var RONDAS = {
+    vuelta1: { t:'Eres quien compra. ¿Qué oferta aceptas?', ok:1, goal:'un precio dentro de tu rango y suministro durante 12 meses', ops:['El precio más bajo. Una sola entrega.','Precio intermedio. Suministro durante 12 meses.','Gran descuento por comprar mucho. Sin reposición.'] },
+    vuelta2: { t:'Nuevo objetivo: necesitas pagar a 60 días. ¿Qué aceptas?', ok:2, goal:'pagar a 60 días', ops:['Precio mínimo. Pago por adelantado.','Descuento extra. Pago a 30 días.','Precio algo más alto. Pago a 60 días.'] }
+  };
+  function waiting(){ if(sceneIndex < 0) return false; var k = SCENES[sceneIndex].sim; return sceneFinished && !!RONDAS[k] && picks[k] === undefined; }
+  function options(k){
+    var r = RONDAS[k], done = picks[k] !== undefined;
+    return '<div class="xsim"><span class="xsim-eyebrow">Ejemplo para jugar</span><p class="n-q">'+r.t+'</p>' + r.ops.map(function(o,i){
+      return '<button type="button" class="n-op'+(picks[k]===i?' sel':'')+'"'+(done?' disabled':'')+' onclick="Exp180.pick(\''+k+'\','+i+')"><b>'+'ABC'[i]+'</b>'+o+'</button>'; }).join('') + '</div>';
+  }
+  function verdict(k){
+    var r = RONDAS[k];
+    if(picks[k] === undefined) return '<p class="n-v">No llegaste a elegir.</p><p class="muted">Tu objetivo era '+r.goal+'.</p>';
+    var ok = picks[k] === r.ok;
+    return '<p class="n-v '+(ok?'ok':'ko')+'">'+(ok?'✓ Te servía':'✗ No te servía')+'</p><p class="muted">Elegiste: '+r.ops[picks[k]]+'<br>Tu objetivo era '+r.goal+'.</p>';
+  }
+  function score(){ return (picks.vuelta1===RONDAS.vuelta1.ok?1:0) + (picks.vuelta2===RONDAS.vuelta2.ok?1:0); }
+  function pick(k,i){
+    if(picks[k] !== undefined) return;
+    picks[k] = i; clearTimeout(timer);
+    q('x180Sim').innerHTML = options(k); hint(); fit();
+    if(sceneFinished && playing){ bar(1, 1800); timer = setTimeout(nextScene, 1800); }
+  }
   function bar(to, ms){
     var b = document.querySelector('#x180Dots .now i'); if(!b) return;
     if(ms){ void b.offsetWidth; }
     b.style.transitionDuration = (ms||0)+'ms'; b.style.width = (to*100)+'%';
   }
   function holdBar(){ var b = document.querySelector('#x180Dots .now i'); if(b){ var w = getComputedStyle(b).width; b.style.transitionDuration='0ms'; b.style.width=w; } }
-  function hint(){ q('x180Hint').innerHTML = '<span class="x180-hint-dot"></span>' + (playing ? 'Avanza solo · sin scroll' : 'En pausa · pulsa Reanudar'); }
+  function hint(){ q('x180Hint').innerHTML = '<span class="x180-hint-dot"></span>' + (playing ? (waiting() ? 'Te toca elegir' : 'Avanza solo') : 'En pausa · pulsa Reanudar'); }
   // Todo cabe en una pantalla: si no, se reduce el conjunto
   function fit(){
     var sc = q('x180Scene'), g = sc.querySelector('.x180-scenegrid'), cs = getComputedStyle(sc);
@@ -1679,7 +1713,7 @@ var Exp180 = (function(){
   function runLineTimer(){
     clearTimeout(timer);
     if(!playing) return;
-    if(sceneFinished){ bar(1, HOLD); timer = setTimeout(nextScene, HOLD); return; }
+    if(sceneFinished){ if(waiting()){ hint(); return; } bar(1, HOLD); timer = setTimeout(nextScene, HOLD); return; }
     var sc = SCENES[sceneIndex];
     var curLine = sc.lines[revealed - 1];
     // Ritmo más ágil: pausa corta en "(...)", y lectura proporcional pero más rápida
@@ -1776,7 +1810,11 @@ var Exp180 = (function(){
       vuelta2:['Se reparten de nuevo las metas','<p class="n-huge">OBJETIVO<br><span>NUEVO</span></p><p class="muted">Toca negociar otra vez.</p>'],
       pitch:['Cuatro cosas que contar','<ol class="n-pitch"><li>Lo que tenía</li><li>Lo que he conseguido</li><li>Mis sensaciones</li><li>Lo que cambiaría</li></ol>']
     }[sc.sim];
-    q('x180Sim').innerHTML = '<div class="xsim"><span class="xsim-eyebrow">'+V[0]+'</span>'+V[1]+'</div>';
+    var html = '<div class="xsim"><span class="xsim-eyebrow">'+V[0]+'</span>'+V[1]+'</div>';
+    if(RONDAS[sc.sim]) html = options(sc.sim);
+    if(sc.sim==='golpe') html = '<div class="xsim"><span class="xsim-eyebrow">Tu primera ronda</span>'+verdict('vuelta1')+'</div>';
+    if(sc.sim==='pitch') html = '<div class="xsim"><span class="xsim-eyebrow">Tu pitch</span><p class="n-huge">'+score()+' <span>de 2</span></p><p class="muted">ofertas elegidas que servían a tu objetivo.</p></div>';
+    q('x180Sim').innerHTML = html;
   }
 
   function openDrawer(){
@@ -1811,13 +1849,14 @@ var Exp180 = (function(){
       finalTimers.push(setTimeout(function(){
         lineEl.textContent = 'Fin.'; lineEl.style.opacity='.3'; lineEl.style.fontStyle='italic'; lineEl.style.fontSize='.9rem';
         lineEl.classList.add('on');
+        q('x180Score').textContent = 'En la mesa: ' + score() + ' de 2';
         q('x180End').style.display = 'flex';
       }, 1400));
     }
   }
   function share(btn){
     var url = 'https://juanpeco.com/#modulo-180';
-    var data = { title:'El objetivo no era la mejor oferta', text:'¿Has negociado lo que necesitabas o lo que parecía mejor?', url:url };
+    var data = { title:'El objetivo no era la mejor oferta', text:'En la mesa saqué '+score()+' de 2. ¿Negocias lo que necesitas o lo que parece mejor?', url:url };
     if(navigator.share){ navigator.share(data).catch(function(){}); return; }
     var done = function(){ btn.textContent = 'Enlace copiado ✓'; };
     if(navigator.clipboard){ navigator.clipboard.writeText(url).then(done, function(){ prompt('Copia el enlace', url); }); }
@@ -1854,7 +1893,8 @@ var Exp180 = (function(){
     closeDrawer: closeDrawer,
     finish: closeOverlay,
     share: share,
-    replay: replay
+    replay: replay,
+    pick: pick
   };
 
   init();
