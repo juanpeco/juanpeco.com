@@ -620,7 +620,23 @@ body.x180-lock{ overflow:hidden; }
 .x180 .x180-narrative{ min-height:0; }
 .x180 .x180-lines{ font-size:clamp(1.6rem,min(5vw,7vh),4rem); min-height:0; }
 .x180 .x180-hint{ opacity:1!important; margin-top:.9rem; align-self:flex-start; padding:.5rem .9rem; border:1px solid rgba(255,138,110,.55); border-radius:100px; background:rgba(226,101,75,.14); color:#FFF8F2; font-size:.72rem; }
-.x180 .x180-after{ margin-top:.8rem; min-height:6.2em; align-content:flex-start; gap:.6rem 1.4rem; }
+.x180 .x180-hint.is-go{ border:0; background:none; padding:0; }
+.x180 .x180-hint:empty{ visibility:hidden; min-height:2.9rem; }
+.x180 .x180-hint.is-go .x180-hint-dot{ display:none; }
+.x180 .x180-scene.hide-hint .x180-hint:empty{ display:none; }
+.x180 .x180-go, .x180 .x180-after .next{ font-family:var(--ed-fb); font-weight:700; font-size:.95rem; letter-spacing:.03em; text-transform:none; color:#0B1022; background:#FF8A6E; border:0; border-radius:100px; padding:.75rem 1.5rem; min-height:2.9rem; cursor:pointer; opacity:0; visibility:hidden; animation:x180go .4s 2s forwards; }
+.x180 .x180-go:focus-visible, .x180 .x180-after .next:focus-visible{ outline:3px solid #fff; outline-offset:2px; }
+.x180 .x180-go, .x180 .x180-after .next{ animation:x180go .4s 2s forwards, x180latido 1.4s 2.4s ease-in-out infinite; }
+@keyframes x180latido{ 0%,100%{ box-shadow:0 0 0 0 rgba(255,138,110,.75); } 50%{ box-shadow:0 0 0 14px rgba(255,138,110,0); background:#FFC2AF; } }
+@media(prefers-reduced-motion:reduce){ .x180 .x180-go, .x180 .x180-after .next{ animation:x180go .4s 2s forwards; } }
+@keyframes x180go{ from{ opacity:0; visibility:visible; } to{ opacity:1; visibility:visible; } }
+.x180 #x180Play{ display:none; }
+.x180 #x180FinalGo{ align-self:center; margin:1.2rem auto 0; }
+.x180 #x180FinalGo[hidden]{ display:none; }
+.x180 .x180-scene.is-intro .x180-scenegrid{ grid-template-columns:1fr; text-align:center; }
+.x180 .x180-scene.is-intro .x180-lines .ln{ top:50%; translate:0 -50%; }
+.x180 .x180-scene.is-intro .x180-hint{ align-self:center; margin-top:1.6rem; }
+.x180 .x180-after{ margin-top:.8rem; min-height:0; align-content:flex-start; align-items:center; gap:.6rem 1.4rem; }
 .x180-key{ flex-basis:100%; font:italic 500 clamp(1rem,min(2vw,3vh),1.45rem)/1.35 var(--ed-fh); color:#FF8A6E; animation:x180fade .8s both; }
 .x180 .x180-panel-label,.x180 .x180-tabs,.x180 #x180Ped{ display:none!important; }
 .x180 #x180Sim{ display:block!important; }
@@ -1272,6 +1288,7 @@ body.x180-lock{ overflow:hidden; }
   <!-- Cierre -->
   <div id="x180Final" class="x180-final">
     <p id="x180FinalLine" class="x180-final-line"></p>
+    <button type="button" id="x180FinalGo" class="x180-go" onclick="Exp180.more()" hidden>Seguir →</button>
     <p id="x180Score" class="x180-score"></p>
     <div id="x180End" class="x180-end"><button type="button" onclick="Exp180.share(this)">Compartir ↗</button><button type="button" onclick="Exp180.replay()">Verlo otra vez</button><button type="button" id="x180FinalExit" onclick="Exp180.finish()">Volver a la web &rarr;</button></div>
   </div>
@@ -1609,7 +1626,7 @@ var Exp180 = (function(){
     finalTimers.forEach(clearTimeout); finalTimers = [];
     var line = q('x180FinalLine');
     line.textContent = ''; line.classList.remove('on'); line.removeAttribute('style');
-    q('x180End').style.display = 'none'; q('x180Score').textContent = '';
+    q('x180End').style.display = 'none'; q('x180Score').textContent = ''; q('x180FinalGo').hidden = true;
   }
 
   function setState(s){
@@ -1632,7 +1649,6 @@ var Exp180 = (function(){
     SCENES.forEach(function(s,i){ html += '<span class="x180-bar'+(i<sceneIndex?' done':'')+(i===sceneIndex?' now':'')+'"><i></i></span>'; });
     q('x180Dots').innerHTML = html;
   }
-  var HOLD = 5500;
   // Juego: la persona elige en las dos rondas (ejemplo para jugar)
   var picks = {};
   var RONDAS = {
@@ -1656,7 +1672,6 @@ var Exp180 = (function(){
     if(picks[k] !== undefined) return;
     picks[k] = i; clearTimeout(timer);
     q('x180Sim').innerHTML = options(k); hint(); fit();
-    if(sceneFinished && playing){ bar(1, 1800); timer = setTimeout(nextScene, 1800); }
   }
   function bar(to, ms){
     var b = document.querySelector('#x180Dots .now i'); if(!b) return;
@@ -1664,7 +1679,12 @@ var Exp180 = (function(){
     b.style.transitionDuration = (ms||0)+'ms'; b.style.width = (to*100)+'%';
   }
   function holdBar(){ var b = document.querySelector('#x180Dots .now i'); if(b){ var w = getComputedStyle(b).width; b.style.transitionDuration='0ms'; b.style.width=w; } }
-  function hint(){ q('x180Hint').innerHTML = '<span class="x180-hint-dot"></span>' + (playing ? (waiting() ? 'Te toca elegir' : 'Avanza solo') : 'En pausa · pulsa Reanudar'); }
+  function hint(){
+    var h = q('x180Hint'), choose = waiting(), line = sceneIndex >= 0 ? SCENES[sceneIndex].lines[revealed-1] : '';
+    var go = !sceneFinished && line !== '(...)';
+    h.classList.toggle('is-go', go);
+    h.innerHTML = go ? '<button type="button" class="x180-go">Seguir →</button>' : (choose ? '<span class="x180-hint-dot"></span>Te toca elegir' : '');
+  }
   // Todo cabe en una pantalla: si no, se reduce el conjunto
   function fit(){
     var sc = q('x180Scene'), g = sc.querySelector('.x180-scenegrid'), cs = getComputedStyle(sc);
@@ -1696,6 +1716,9 @@ var Exp180 = (function(){
     var after = q('x180After');
     if(footer) showIntroZone(footer); // avanzar, retroceder y pausar siempre disponibles
     [panel, after].forEach(hidden ? hideIntroZone : showIntroZone);
+    // Mientras se leen las frases no hay nada más: fuera del flujo para que queden en el centro
+    [panel, after].forEach(function(e){ if(e) e.style.display = hidden ? 'none' : ''; });
+    q('x180Scene').classList.toggle('is-intro', hidden);
   }
 
   function renderScene(){
@@ -1738,31 +1761,30 @@ var Exp180 = (function(){
   function runLineTimer(){
     clearTimeout(timer);
     if(!playing) return;
-    if(sceneFinished){ if(waiting()){ hint(); return; } bar(1, HOLD); timer = setTimeout(nextScene, HOLD); return; }
+    if(sceneFinished){ return; }
     var sc = SCENES[sceneIndex];
     var curLine = sc.lines[revealed - 1];
-    // Ritmo más ágil: pausa corta en "(...)", y lectura proporcional pero más rápida
-    var delay = (curLine === "(...)") ? 900 : Math.max(1500, (curLine.split(' ').length/3.5)*1000 + 900);
-    bar(0.6*revealed/sc.lines.length, delay);
+    // Las frases esperan a la persona; solo las pausas "(...)" pasan solas
+    bar(0.6*revealed/sc.lines.length, 600);
+    hint();
+    if(curLine !== "(...)") return;
     timer = setTimeout(function(){
-      // La comprobación terminal vive AQUÍ: así la última frase disfruta
-      // de su tiempo de lectura antes de revelar los paneles.
       if(revealed >= sc.lines.length){ finishScene(); return; }
       revealed++;
       revealLinesUpTo(revealed);
       runLineTimer();
-    }, delay);
+    }, 900);
   }
 
   // Avance manual: adelantar a la siguiente frase (si vas con prisa o lees rápido)
   function advanceLine(){
     var sc = SCENES[sceneIndex];
-    if(revealed >= sc.lines.length){ return; }
+    if(sceneFinished) return;
     clearTimeout(timer);
+    if(revealed >= sc.lines.length){ finishScene(); return; }
     revealed++;
     revealLinesUpTo(revealed);
-    if(revealed >= sc.lines.length){ finishScene(); }
-    else if(playing){ runLineTimer(); }
+    runLineTimer();
   }
 
   function finishScene(){
@@ -1780,8 +1802,11 @@ var Exp180 = (function(){
       markBlockSeen(sceneIndex);
       setIntroVisibility(false);
     }
+    bar(1, 600); hint();
+    // Ya no hace falta reservar el alto de la frase más larga: sin hueco antes de la conclusión
+    var last = document.querySelector('#x180Lines .ln.on');
+    if(last) q('x180Lines').style.height = last.offsetHeight + 'px';
     fit();
-    if(playing) runLineTimer();
   }
 
   function togglePlay(){
@@ -1867,10 +1892,9 @@ var Exp180 = (function(){
     if(finalStep < FINAL_LINES.length){
       lineEl.textContent = FINAL_LINES[finalStep];
       lineEl.classList.remove('on'); void lineEl.offsetWidth; lineEl.classList.add('on');
-      var d = finalStep===2?6000:3200;
-      finalTimers.push(setTimeout(nextFinalLine, d));
+      var go = q('x180FinalGo'); go.hidden = true; void go.offsetWidth; go.hidden = false;
     } else if(finalStep === FINAL_LINES.length){
-      lineEl.classList.remove('on');
+      lineEl.classList.remove('on'); q('x180FinalGo').hidden = true;
       finalTimers.push(setTimeout(function(){
         lineEl.textContent = 'Fin.'; lineEl.style.opacity='.3'; lineEl.style.fontStyle='italic'; lineEl.style.fontSize='.9rem';
         lineEl.classList.add('on');
@@ -1919,7 +1943,8 @@ var Exp180 = (function(){
     finish: closeOverlay,
     share: share,
     replay: replay,
-    pick: pick
+    pick: pick,
+    more: nextFinalLine
   };
 
   init();
