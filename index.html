@@ -560,6 +560,42 @@ body.x180-lock{ overflow:hidden; }
   .x180-navbtn{ width:32px; height:32px; }
 }
 .x180 .x180-navbtn{ flex:none; width:44px; height:44px; }
+
+/* ═══ puesta en escena: negociación internacional ═══ */
+#modulo-180{ position:relative; overflow:hidden; padding:104px 0; background:radial-gradient(60% 55% at 12% 8%,rgba(226,101,75,.38),transparent 70%),radial-gradient(55% 60% at 92% 96%,rgba(109,91,232,.45),transparent 70%),#0B1022; }
+#modulo-180 h2{ font-size:clamp(2.5rem,8vw,5.6rem); line-height:1; letter-spacing:-.025em; margin-block:8px 28px; }
+#modulo-180 h2 em{ color:#FF8A6E; font-style:italic; }
+#modulo-180 .x180-gate-btn{ box-shadow:0 0 0 1px rgba(255,255,255,.14),0 12px 48px rgba(226,101,75,.55); border-radius:100px; padding:1rem 2.2rem; }
+.x180{ --ed-navy:#FFF8F2; --ed-ink:#EEEAF6; --ed-ink2:#B9BED3; --ed-lav:#B3A7FF; --ed-lav-light:rgba(160,146,255,.14); --ed-border:rgba(255,255,255,.15); --ed-paper:rgba(255,255,255,.05); color:var(--ed-ink); background:radial-gradient(55% 55% at 8% 4%,rgba(226,101,75,.34),transparent 70%),radial-gradient(60% 60% at 96% 100%,rgba(109,91,232,.42),transparent 70%),#080C1B; }
+.x180::before{ content:attr(data-acto); position:absolute; left:-.04em; bottom:-.16em; font-family:var(--ed-fh); font-weight:700; font-size:min(62vh,58vw); line-height:1; color:rgba(255,255,255,.045); pointer-events:none; }
+.x180.state-final::before,.x180.state-intro::before{ content:''; }
+.x180-intro{ background:transparent; }
+.x180-skip{ background:rgba(8,12,27,.7); }
+.x180-dots b{ color:#FF8A6E; letter-spacing:.24em; }
+.x180-lines{ font-size:clamp(2.1rem,5vw,4rem); line-height:1.12; font-weight:600; text-shadow:0 0 40px rgba(226,101,75,.35); }
+.x180-lines .ln{ transform:translateY(18px) scale(.97); filter:blur(8px); transition:opacity .7s var(--ed-ease),transform .9s var(--ed-ease),filter .7s var(--ed-ease); }
+.x180-lines .ln.on{ transform:none; filter:none; }
+.x180-after .next{ color:#FF8A6E; }
+.x180-panel{ backdrop-filter:blur(12px); box-shadow:0 30px 80px rgba(0,0,0,.45); }
+.x180 .xsim{ background:rgba(8,12,27,.55); }
+.x180 .xsim-eyebrow{ color:#FF8A6E; }
+.x180 .xped-tags span{ background:transparent; }
+.x180-footer,.x180-navbtn,.x180-playbtn{ background:rgba(8,12,27,.9); }
+.x180-drawer-panel{ background:#10162C; }
+.x180-drawer-head button{ color:var(--ed-ink); }
+.x180 .x180-drawer-link,.x180 .x180-cta{ background:#C24E37; color:#fff; }
+.x180-final-line{ font-size:clamp(2.3rem,6.4vw,5rem); line-height:1.12; font-weight:600; max-width:17ch; text-shadow:0 0 60px rgba(226,101,75,.5); }
+.n-huge{ font-family:var(--ed-fh); font-weight:700; font-size:clamp(2.1rem,4.4vw,3.2rem)!important; line-height:1.02!important; color:var(--ed-navy)!important; }
+.n-huge span{ color:#FF8A6E; }
+.n-people{ display:flex; gap:10px; margin:10px 0 18px; }
+.n-people i{ flex:1; aspect-ratio:3/4; display:grid; place-items:center; border:1px solid var(--ed-border); border-radius:10px; font:600 2rem var(--ed-fh); color:#FF8A6E; background:linear-gradient(160deg,rgba(226,101,75,.2),rgba(109,91,232,.2)); }
+.n-strike{ font:600 1.7rem var(--ed-fh)!important; text-decoration:line-through; text-decoration-color:#FF8A6E; text-decoration-thickness:3px; color:var(--ed-ink2)!important; }
+.n-goal{ margin:14px 0; } .n-goal b{ display:block; margin-bottom:8px; font-size:.95rem; }
+.n-range{ display:block; height:10px; border-radius:10px; background:var(--ed-border); position:relative; } .n-range em{ position:absolute; left:32%; right:28%; top:0; bottom:0; background:#FF8A6E; border-radius:10px; }
+.n-time{ display:flex; gap:4px; } .n-time em{ flex:1; height:10px; border-radius:3px; background:#B3A7FF; }
+.n-pitch{ list-style:none; padding:0; counter-reset:n; } .n-pitch li{ counter-increment:n; display:flex; gap:14px; align-items:baseline; padding:12px 0; border-bottom:1px solid var(--ed-border); font:600 1.15rem var(--ed-fh); } .n-pitch li::before{ content:counter(n); font-size:1.8rem; color:#FF8A6E; }
+@media(max-width:899px){ .x180-dots{ position:static; background:none; } .x180-lines{ font-size:clamp(1.8rem,8.4vw,2.6rem); min-height:2.4em; } .x180-final-line{ font-size:clamp(2rem,9.6vw,3rem); } }
+@media(prefers-reduced-motion:reduce){ .x180-lines .ln{ transform:none; filter:none; transition:none; } }
 </style>
 <style id="ed-doc-sheet">
 .doc-sheet{ position:fixed; inset:0; z-index:3000; display:none; }
@@ -860,11 +896,11 @@ body.x180-lock{ overflow:hidden; }
 <!-- ── 180 MINUTOS · puerta de entrada (nada se inicia hasta pulsar) ── -->
 <section id="modulo-180">
   <div class="wrap narrow" id="exp180Gate">
-    <p class="pill">Caso narrativo de aula</p>
-    <h2>Un día en mi aula</h2>
-    <p class="gate-quote">«No voy a explicarte cómo enseño.<br>Prefiero que lo experimentes.»</p>
-    <p class="gate-time">3 minutos · una experiencia de aula documentada, escena a escena</p>
-    <button type="button" class="x180-gate-btn" aria-haspopup="dialog" aria-controls="exp180Overlay">Vivir la experiencia →</button>
+    <p class="pill">Negociación internacional · en el aula</p>
+    <h2>El objetivo<br>no era<br><em>la mejor oferta</em></h2>
+    <p class="gate-quote">Cada persona, una empresa. Cada empresa, un objetivo.<br>Y muchos fueron a por la mejor oferta cuando necesitaban otra cosa.</p>
+    <p class="gate-time">Una sesión de clase contada en cinco actos</p>
+    <button type="button" class="x180-gate-btn" aria-haspopup="dialog" aria-controls="exp180Overlay">Sentarse a la mesa →</button>
   </div>
 </section>
 
@@ -1114,11 +1150,11 @@ body.x180-lock{ overflow:hidden; }
 
   <!-- Intro -->
   <div id="x180Intro" class="x180-intro">
-    <p class="x180-eyebrow">Caso narrativo de aula</p>
-    <h2 class="x180-title">Un día en mi aula</h2>
-    <p class="x180-quote">«No voy a explicarte cómo enseño.<br><b>Prefiero que lo experimentes.</b>»</p>
-    <p class="x180-note">3 minutos · una experiencia de aula documentada</p>
-    <button class="x180-cta" id="x180StartBtn" type="button">Comenzar experiencia</button>
+    <p class="x180-eyebrow">Negociación internacional</p>
+    <h2 class="x180-title">El objetivo no era la mejor oferta</h2>
+    <p class="x180-quote">Cada persona, una empresa. Cada empresa, un objetivo.</p>
+    <p class="x180-note">Una sesión de clase en cinco actos</p>
+    <button class="x180-cta" id="x180StartBtn" type="button">Comenzar</button>
   </div>
 
   <!-- Escena -->
@@ -1131,10 +1167,10 @@ body.x180-lock{ overflow:hidden; }
         <div id="x180After" class="x180-after"></div>
       </div>
       <div class="x180-panel">
-        <p class="x180-panel-label" id="x180PanelLabel">Evidencia de esta escena</p>
+        <p class="x180-panel-label" id="x180PanelLabel">En esta escena</p>
         <div class="x180-tabs">
-          <button class="x180-tab active" data-tab="sim">Ver el material</button>
-          <button class="x180-tab" data-tab="ped">Lectura pedagógica</button>
+          <button class="x180-tab active" data-tab="sim">La escena</button>
+          <button class="x180-tab" data-tab="ped">La clave</button>
         </div>
         <div id="x180Sim" class="x180-tabpane"></div>
         <div id="x180Ped" class="x180-tabpane" style="display:none;"></div>
@@ -1153,18 +1189,18 @@ body.x180-lock{ overflow:hidden; }
     <div class="x180-drawer-veil" onclick="Exp180.closeDrawer()"></div>
     <aside class="x180-drawer-panel">
       <div class="x180-drawer-head">
-        <span>Evidencias de aula</span>
+        <span>Ficha de la sesión</span>
         <button onclick="Exp180.closeDrawer()">&times;</button>
       </div>
       <div id="x180DrawerBody"></div>
-      <button class="x180-drawer-back" onclick="Exp180.closeDrawer()">Volver a la película</button>
+      <button class="x180-drawer-back" onclick="Exp180.closeDrawer()">Volver a la mesa</button>
     </aside>
   </div>
 
   <!-- Cierre -->
   <div id="x180Final" class="x180-final">
     <p id="x180FinalLine" class="x180-final-line"></p>
-    <button id="x180FinalExit" class="x180-final-exit" style="display:none;" onclick="Exp180.finish()">Explorar los materiales reales &rarr;</button>
+    <button id="x180FinalExit" class="x180-final-exit" style="display:none;" onclick="Exp180.finish()">Volver a la web &rarr;</button>
   </div>
 </div>
 
@@ -1281,123 +1317,142 @@ document.querySelectorAll('.flip').forEach(card => {
 var Exp180 = (function(){
 
   var SCENES = [
-    { time:"08:15", lines:["Llegan.","(...)","Todavía nadie habla.","(...)","Las mochilas caen sobre las mesas.","(...)","Empiezan a leer el papel.","(...)","Uno levanta la mano.","(...)","No respondo.","(...)","Durante unos minutos nadie sabe si va por el camino correcto."],
-      obs:"08:15 — No hay introducción teórica. Les entrega el reto en papel y se retira al fondo. Interesante ver cómo gestionan la primera parálisis sin que el profesor acuda al rescate.",
-      comp:["Autogestión activa","Tolerancia a la incertidumbre","Iniciativa autónoma"],
-      ev:{cat:"Situación de Aprendizaje (ABP)", title:"Reto de Aula nº 4: Fijación de precios y churn rate para StreamFlow",
-          saber:"Fijación de precios, costes fijos y variables, e impacto del valor del ciclo de vida del cliente (CLV).",
-          crit:"Evaluación de viabilidad de propuestas de negocio de forma realista.",
-          desc:"Un documento de entrega real donde se plantea una subida repentina del coste de servidores y exige a los alumnos de FP diseñar una estrategia comercial justificable para evitar la deserción.",
-          url:"tech-proyectos"},
-      sim:"challenge" },
-    { time:"08:35", lines:["Empiezan a hablar.","(...)","Se organizan de cuatro en cuatro sin que nadie lo pida.","(...)","Se enciende alguna tablet.","(...)","La IA está abierta en una pestaña de fondo.","(...)","Nadie teclea todavía.","(...)","Discuten la primera idea a lápiz.","(...)","Saben que si copian la respuesta, se nota en cinco segundos."],
-      obs:"08:35 — La IA está presente, pero no como atajo. Debaten la lógica del negocio antes de escribir un solo prompt. La tecnología no sustituye al pensamiento; lo acelera.",
-      comp:["Pensamiento reflexivo","Cohesión de equipo","Competencia digital crítica"],
-      ev:{cat:"Metodología Digital", title:"Guía de Prompts Socráticos para IA en el Aula de FP",
-          saber:"Competencia digital crítica en la investigación comercial.",
-          crit:"Utilización crítica y productiva de IA generativa sin caída en atajos cognitivos.",
-          desc:"Conjunto de instrucciones que los alumnos aplican en su interacción con modelos de lenguaje para recibir orientación conceptual y preguntas socráticas en lugar de textos listos para copiar.",
-          url:"en-el-aula"},
-      sim:"ai" },
-    { time:"09:05", lines:["Aparece el primer error.","(...)","Se han dejado fuera de la fórmula el coste de adquisición del cliente.","(...)","En la pantalla, el gráfico de rentabilidad se desploma a rojo.","(...)","Me miran de reojo para ver si me doy cuenta.","(...)","Me acerco, miro la pantalla, no digo nada y sigo andando.","(...)","Silencio de tres segundos.","(...)","Alguien suspira, borra la celda y empieza a recalcular."],
-      obs:"09:05 — Detecto un error grave en sus previsiones. Peco pasa por su mesa, observa el fallo y sigue de largo en silencio. El aprendizaje ocurre en el instante en que descubren solos el desvío.",
-      comp:["Análisis de desviaciones","Resiliencia técnica","Pivotaje estratégico"],
-      ev:{cat:"Evaluación Formativa", title:"Diario de Decisiones de Alumnos y Registro de Pivotaje",
-          saber:"Análisis de desviaciones, costes imprevistos y gestión del riesgo.",
-          crit:"Diagnóstico e identificación de errores en proyecciones comerciales.",
-          desc:"Plantilla real del aula donde los alumnos de ciclos formativos registran qué supuestos fallaron en su planteamiento inicial (ej: confundir margen bruto con neto) y cómo lo corrigieron.",
-          url:"en-el-aula"},
-      sim:"errors" },
-    { time:"09:45", lines:["Las ideas empiezan a encajar.","(...)","Las mesas ya no están ordenadas.","(...)","Hay tres folios llenos de tachaduras y un café frío.","(...)","Ya nadie habla de «segmentación» de libro de texto.","(...)","Discuten si un chico de su edad en Murcia pagaría diez euros al mes por esto.","(...)","O si preferiría gastárselo en otra cosa.","(...)","La respuesta no está en el PDF.","(...)","Está en el audio que les acaba de enviar un amigo por WhatsApp."],
-      obs:"09:45 — Desaparece el lenguaje académico impostado. Discuten sobre viabilidad real con el mismo tono que usarían fuera de clase. La economía explicada desde el suelo, no desde la pizarra.",
-      comp:["Investigación cualitativa","Validación de hipótesis","Conexión con el entorno"],
-      ev:{cat:"Herramienta Didáctica", title:"Lienzo Business Model Canvas de Aula",
-          saber:"Propuesta de valor, canales, segmentación de clientes y costes.",
-          crit:"Segmentación y validación de hipótesis de negocio.",
-          desc:"Un lienzo conceptual donde cada equipo fundamenta su propuesta de valor con encuestas reales de campo y análisis de la competencia en el mercado regional.",
-          url:"en-el-aula"},
-      sim:"canvas" },
-    { time:"10:30", lines:["Presentan.","(...)","De pie, apoyados en la esquina de la pizarra.","(...)","No hay diapositivas con viñetas infinitas.","(...)","Muestran la hoja de cálculo con el margen comercial.","(...)","Desde el fondo, otro alumno duda de que esos números sean reales.","(...)","Silencio de dos segundos.","(...)","El que expone mira la tabla, asiente y dice: «Ahí nos has pillado. Hay que recalcular».","(...)","No hay defensas numantinas. Hay honestidad profesional."],
-      obs:"10:30 — No hay rastro de la típica exposición escolar memorizada. Defienden su proyecto frente a las dudas de sus compañeros con solidez. Sorprendente madurez al aceptar críticas técnicas.",
-      comp:["Oratoria y síntesis","Capacidad de réplica","Flexibilidad cognitiva"],
-      ev:{cat:"Evaluación Competencial", title:"Rúbrica de Pitch de Negocio y Defensa Oral",
-          saber:"Comunicación técnica, oratoria y retórica comercial.",
-          crit:"Exposición oral sintética de propuestas comerciales frente a un tribunal.",
-          desc:"Instrumento detallado de evaluación que mide la seguridad discursiva, el uso de datos en lugar de suposiciones, y la capacidad de responder a preguntas desafiantes del resto de alumnos.",
-          url:"en-el-aula"},
-      sim:"pitch" },
-    { time:"11:15", lines:["Reflexionan.","(...)","Silencio de recogida.","(...)","Las mochilas vuelven a cerrarse.","(...)","En las pantallas abiertas queda el formulario de coevaluación.","(...)","Se puntúan entre ellos sin rodeos, pero con respeto.","(...)","Se escuchan risas bajas por algún comentario.","(...)","El timbre suena de fondo.","(...)","Nadie sale corriendo."],
-      obs:"11:15 — El proceso de coevaluación se asume con total seriedad. No buscan agradar, se miden con rigor profesional. El aula se autorregula sola antes de que suene el timbre.",
-      comp:["Autoevaluación continua","Pensamiento crítico formativo","Regulación del aprendizaje"],
-      ev:{cat:"Evaluación Formativa", title:"Rúbrica de Coevaluación Digital DUA",
-          saber:"Metacognición, trabajo cooperativo y autorregulación del aprendizaje.",
-          crit:"Coevaluación interactiva orientada a la identificación de fortalezas.",
-          desc:"Instrumento en tiempo real donde los compañeros califican las competencias blandas y técnicas del equipo de forma anónima, comprometiéndose a planes de mejora específicos.",
-          url:"proyectos"},
-      sim:"eval" }
-  ];
+ {
+  "time": "ACTO I",
+  "title": "El reparto",
+  "lines": [
+   "Cada persona.",
+   "(...)",
+   "Una empresa distinta.",
+   "(...)",
+   "Inventada para esta sesión.",
+   "(...)",
+   "Y con un objetivo propio."
+  ],
+  "obs": "Antes de abrir la boca, cada uno tiene que saber qué necesita.",
+  "comp": [
+   "Preparación",
+   "Objetivo propio"
+  ],
+  "sim": "reparto",
+  "ev": {
+   "cat": "ACTO I · El reparto",
+   "title": "El reparto",
+   "desc": "Dentro de cada grupo, cada persona representa una empresa diferente, inventada por mí.",
+   "saber": "Plan de negociación.",
+   "crit": "Que cada cual identifique su objetivo antes de negociar."
+  }
+ },
+ {
+  "time": "ACTO II",
+  "title": "La primera vuelta",
+  "lines": [
+   "Empieza la negociación.",
+   "(...)",
+   "Hay que llegar a un acuerdo.",
+   "(...)",
+   "Y todos van a por la mejor oferta."
+  ],
+  "obs": "La mejor oferta atrae. Todavía falta saber si era lo que cada uno necesitaba.",
+  "comp": [
+   "Técnicas de negociación",
+   "Oferta y contraoferta"
+  ],
+  "sim": "vuelta1",
+  "ev": {
+   "cat": "ACTO II · La primera vuelta",
+   "title": "La primera vuelta",
+   "desc": "Todos negocian buscando conseguir la mejor oferta.",
+   "saber": "Técnicas de negociación.",
+   "crit": "Cómo se plantea y se defiende la propuesta."
+  }
+ },
+ {
+  "time": "ACTO III",
+  "title": "El golpe",
+  "lines": [
+   "En muchos casos,",
+   "(...)",
+   "ese no era el objetivo.",
+   "(...)",
+   "Había que cerrar dentro de un rango de precio.",
+   "(...)",
+   "O asegurar el suministro durante un tiempo.",
+   "(...)",
+   "Una gran oferta podía no servir."
+  ],
+  "obs": "Negociar bien empieza por distinguir lo que necesitas de lo que parece mejor.",
+  "comp": [
+   "Límites",
+   "Prioridades"
+  ],
+  "sim": "golpe",
+  "ev": {
+   "cat": "ACTO III · El golpe",
+   "title": "El golpe",
+   "desc": "Los objetivos podían ser cerrar a un rango de precio o asegurar el suministro durante un tiempo.",
+   "saber": "Definición de parámetros y límites máximos y mínimos de una oferta.",
+   "crit": "Si el acuerdo cumple el objetivo propio, no solo si el precio es bueno."
+  }
+ },
+ {
+  "time": "ACTO IV",
+  "title": "La segunda vuelta",
+  "lines": [
+   "Cambian los objetivos.",
+   "(...)",
+   "Se vuelven a sentar.",
+   "(...)",
+   "Lo que antes servía",
+   "(...)",
+   "ahora puede no servir."
+  ],
+  "obs": "Con un objetivo nuevo, la estrategia anterior deja de ser una garantía.",
+  "comp": [
+   "Adaptación",
+   "Estrategia"
+  ],
+  "sim": "vuelta2",
+  "ev": {
+   "cat": "ACTO IV · La segunda vuelta",
+   "title": "La segunda vuelta",
+   "desc": "En la segunda vuelta los objetivos cambian y se negocia de nuevo.",
+   "saber": "Programación de las etapas de una negociación.",
+   "crit": "La capacidad de ajustar el plan al nuevo objetivo."
+  }
+ },
+ {
+  "time": "ACTO V",
+  "title": "El pitch",
+  "lines": [
+   "Esto es lo que tenía.",
+   "(...)",
+   "Esto he conseguido.",
+   "(...)",
+   "Así me he sentido.",
+   "(...)",
+   "Y esto cambiaría."
+  ],
+  "obs": "Contar la negociación en voz alta obliga a comparar lo que se quería con lo que se logró.",
+  "comp": [
+   "Autoevaluación",
+   "Comunicación oral"
+  ],
+  "sim": "pitch",
+  "ev": {
+   "cat": "ACTO V · El pitch",
+   "title": "El pitch",
+   "desc": "Cada uno explica lo que tenía, lo que ha conseguido, sus sensaciones y qué cambiaría.",
+   "saber": "Informe de los acuerdos alcanzados.",
+   "crit": "La relación entre objetivo, resultado y propuesta de mejora."
+  }
+ }
+];
 
-  var FINAL_LINES = ["Hay muchas formas de medir una clase.","Yo solo me hago una pregunta cuando termina.","¿Hoy han pensado más que ayer?"];
-
-  var CHALLENGE = { title:"El dilema del precio de suscripción",
-    context:"La plataforma de streaming «StreamFlow» ha visto cómo sus costes de servidor han aumentado un 40% debido al tráfico en alta definición. El CFO propone subir el precio de la suscripción estándar de 9,99&nbsp;€ a 12,99&nbsp;€ inmediatamente para evitar pérdidas.",
-    question:"¿Qué efecto tendrá esta subida inmediata en la tasa de cancelación (churn rate) y en el valor del ciclo de vida del cliente (CLV)? Diseñad una alternativa que cubra el aumento de costes sin ahuyentar a los usuarios actuales.",
-    doc:"Instrucciones de entrega: proyección financiera simplificada a 3 meses y diseño de la campaña de comunicación para los suscriptores actuales." };
-
-  var AI_PROMPTS = [
-    {id:"idea", label:"Idea de negocio", q:"Danos la idea de negocio ya hecha para un proyecto de FP sobre economía circular en Murcia.",
-     a:"No puedo daros la idea de negocio ya diseñada, porque el valor de este módulo es vuestro propio descubrimiento. Respondedme a estas tres preguntas: ¿qué residuo se genera masivamente en vuestro municipio en esta época del año? ¿Quién pagaría por verlo convertido en materia prima útil? ¿Qué recursos locales infrautilizados podríais usar para transformarlo?",
-     ped:"Fomenta la indagación local y la observación del entorno real antes de buscar respuestas abstractas."},
-    {id:"finance", label:"Plan financiero", q:"Escribe la tabla de costes fijos y variables para una cafetería de especialidad móvil por mí.",
-     a:"Para que vuestro plan financiero sea real, debéis hacer una estimación realista. Buscad el coste mensual de renting de una furgoneta adaptada, e investigad el precio del kilo de café en grano de especialidad al por mayor. Con esos dos datos, calculamos juntos vuestro punto de equilibrio.",
-     ped:"Enseña a buscar datos en fuentes reales de mercado en lugar de aceptar datos estándar inventados."},
-    {id:"pitch", label:"Plan de marketing", q:"Redacta el texto completo del pitch de venta para nuestro simulador de empresa.",
-     a:"Un pitch potente debe sonar a vosotros, no a un texto corporativo robótico. Responded en una frase: ¿cuál es el mayor problema de vuestro cliente? ¿Cómo lo soluciona vuestra propuesta mejor que la competencia? ¿Qué queréis que haga el director al terminar la presentación?",
-     ped:"Alinea la estructura de comunicación con la autenticidad del alumno, delegando solo el pulido final de estilo."}
-  ];
-
-  var ERRORS = [
-    {id:"pricing", label:"Error de precios", wrong:"Calcular el precio de venta sumando simplemente un 30% al coste del producto.",
-     impact:"No se contemplan el coste de adquisición de cliente (CAC), el IVA, ni si la competencia vende a mitad de precio.",
-     q:"¿Habéis calculado cuánto os cuesta captar a un solo cliente mediante anuncios? Si vuestro coste total real con CAC es de 8&nbsp;€, ¿sigue siendo rentable vuestro precio de 10&nbsp;€?",
-     ce:"Evaluación de la viabilidad económica y financiera del modelo de negocio."},
-    {id:"marketing", label:"Error de promoción", wrong:"Gastar todo el presupuesto simulado en una campaña publicitaria masiva en televisión nacional.",
-     impact:"Para una microempresa local en fase de lanzamiento, el presupuesto se agota en un día con cero ventas reales.",
-     q:"¿Vuestro público objetivo ve la televisión nacional? ¿No sería más eficiente una campaña hiperlocalizada con microinfluencers del sector?",
-     ce:"Diseño del plan de comunicación y marketing adaptado al público objetivo."},
-    {id:"legal", label:"Error de estructura", wrong:"Elegir la forma jurídica de Sociedad Anónima (S.A.) para abrir una pequeña asesoría local con dos socios.",
-     impact:"Exigencia de un capital mínimo de 60.000&nbsp;€ bloqueado en banco y una burocracia desproporcionada para empezar.",
-     q:"¿Disponéis de 60.000&nbsp;€ de capital inicial? ¿Por qué no empezar como Sociedad de Responsabilidad Limitada, con un capital mínimo más flexible?",
-     ce:"Selección de la forma jurídica de la empresa analizando ventajas y obligaciones."}
-  ];
-
-  var CANVAS = [
-    {id:"value", label:"Propuesta de valor", text:"Servicio de suscripción de comida preparada saludable con excedentes de cooperativas agrícolas de la huerta de Murcia, reduciendo el desperdicio alimentario y abaratando costes para estudiantes de FP.", ce:"Diseña productos y servicios que aportan valor social y sostenibilidad al entorno."},
-    {id:"segments", label:"Segmentos de cliente", text:"Estudiantes y trabajadores de centros educativos de Murcia que no disponen de tiempo para cocinar pero demandan alimentación equilibrada y de proximidad con presupuesto ajustado.", ce:"Identifica las necesidades de los clientes potenciales mediante encuestas reales de campo."},
-    {id:"costs", label:"Estructura de costes", text:"Materia prima de cooperativas a coste reducido, envases compostables, logística de reparto agrupada por centros educativos, y canon de alquiler de cocina compartida.", ce:"Elaboración de presupuestos y previsión de flujos de caja y tesorería."},
-    {id:"revenue", label:"Fuentes de ingresos", text:"Cobro por suscripción semanal (packs de 5 menús) y catering ocasional para eventos de emprendimiento o reuniones de departamentos de centros de FP de la zona.", ce:"Identificación de vías de financiación alternativas y cálculo del umbral de rentabilidad."}
-  ];
-
-  var PITCH_ROLES = [
-    {id:"ceo", name:"CEO", focus:"Estrategia y posicionamiento",
-     text:"Nuestra propuesta no compite en precio bajo con las grandes multinacionales. Hemos posicionado el modelo en un nicho de proximidad y sostenibilidad en Murcia. El testeo demuestra que el cliente paga un 15% más por un menú si certificamos que se ha evitado el desperdicio de comida de agricultores de la zona.",
-     note:"Demuestra pensamiento crítico, segmentación estratégica y un sólido análisis de valor diferencial."},
-    {id:"cfo", name:"CFO", focus:"Estructura financiera y viabilidad",
-     text:"Frente a pedir un préstamo de 30.000&nbsp;€ que nos habría ahogado en intereses, adoptamos bootstrapping: subcontratamos la cocina compartida por horas de uso, reduciendo costes fijos iniciales un 80%. Con un precio medio de 35&nbsp;€ semanales, el punto de equilibrio está en solo 42 clientes activos al mes.",
-     note:"Demuestra manejo impecable de conceptos financieros: bootstrapping, costes fijos, umbral de rentabilidad."},
-    {id:"cmo", name:"CMO", focus:"Adquisición de clientes y canales",
-     text:"Descartamos las campañas publicitarias de pago porque el CAC se disparaba a 14&nbsp;€. En su lugar, diseñamos un programa de recomendación local en tres centros educativos: por cada amigo recomendado, ambos obtienen un 10% de descuento. Esto baja nuestro CAC real a solo 2,50&nbsp;€ por suscriptor.",
-     note:"Demuestra comprensión de métricas de marketing modernas (CAC, ROI, marketing de recomendación)."}
-  ];
-
-  var EVAL_CRITERIA = [
-    {id:"collab", name:"Cooperación y liderazgo", desc:"Reparto equitativo de tareas, ayuda mutua en bloqueos de rol.", score:8},
-    {id:"rigor", name:"Rigor técnico y analítico", desc:"Uso de datos reales de mercado, cálculos financieros sin alucinaciones.", score:9},
-    {id:"comm", name:"Calidad de comunicación", desc:"Defensa oral, síntesis técnica, control de los tiempos del pitch.", score:7}
-  ];
+  var FINAL_LINES = ["No basta con conseguir una buena oferta.","Hay que conseguir lo que necesitas.","¿Has negociado lo que necesitabas o lo que parecía mejor?"];
 
   var sceneIndex = -1, revealed = 1, playing = true, sceneFinished = false, finalStep = -1, timer = null;
-  var el = {}, evalScores = {};
+  var el = {};
 
   function q(id){ return document.getElementById(id); }
 
@@ -1446,11 +1501,11 @@ var Exp180 = (function(){
   // Memoria POR BLOQUE (independiente de si ya se vio la experiencia entera):
   // primera vez en cada escena -> modo inmersivo solo-frases.
   function isBlockSeen(i){
-    try { return localStorage.getItem('180-bloque-'+(i+1)) === '1'; }
+    try { return localStorage.getItem('180n-bloque-'+(i+1)) === '1'; }
     catch(e){ return true; } // si el storage falla, no forzar inmersivo: mostrar todo (degradación segura)
   }
   function markBlockSeen(i){
-    try { localStorage.setItem('180-bloque-'+(i+1), '1'); } catch(e){}
+    try { localStorage.setItem('180n-bloque-'+(i+1), '1'); } catch(e){}
   }
 
   var returnY = 0, finalTimers = [], opener = null;
@@ -1500,6 +1555,7 @@ var Exp180 = (function(){
 
   function renderDots(){
     var html = '<b>'+SCENES[sceneIndex].time+'</b>';
+    el.overlay.setAttribute('data-acto', ['I','II','III','IV','V'][sceneIndex]);
     SCENES.forEach(function(s,i){ html += '<span class="dot'+(i===sceneIndex?' on':'')+'">'+(i===sceneIndex?'●':'○')+'</span> '; });
     q('x180Dots').innerHTML = html;
   }
@@ -1549,7 +1605,7 @@ var Exp180 = (function(){
     renderPedTab(sc);
     var lbl = q('x180PanelLabel');
     if(lbl) lbl.textContent = sc.ev.cat;
-    q('x180Status').textContent = 'Escena ' + (sceneIndex+1) + ' de 6';
+    q('x180Status').textContent = 'Escena ' + (sceneIndex+1) + ' de ' + SCENES.length;
     switchTab('sim');
   }
 
@@ -1592,11 +1648,12 @@ var Exp180 = (function(){
   function finishScene(){
     sceneFinished = true;
     q('x180Scene').classList.add('hide-hint');
+    renderPedTab(SCENES[sceneIndex]);
     var wasFirstTime = !isBlockSeen(sceneIndex);
     var after = q('x180After');
     after.innerHTML =
-      '<a onclick="Exp180.openDrawer()">Ver evidencia real</a>' +
-      (sceneIndex < 5 ? '<button class="next" onclick="Exp180.next()">Siguiente escena &rarr;</button>' : '<button class="next" onclick="Exp180.next()">Ver cierre &rarr;</button>');
+      '<a onclick="Exp180.openDrawer()">Ver la ficha</a>' +
+      (sceneIndex < SCENES.length-1 ? '<button class="next" onclick="Exp180.next()">Siguiente escena &rarr;</button>' : '<button class="next" onclick="Exp180.next()">Ver cierre &rarr;</button>');
     // Si esta era la primera vez en el bloque, revelar con fundido y recordarlo
     if(wasFirstTime){
       markBlockSeen(sceneIndex);
@@ -1619,7 +1676,7 @@ var Exp180 = (function(){
   }
   function nextScene(){
     clearTimeout(timer);
-    if(sceneIndex < 5){
+    if(sceneIndex < SCENES.length-1){
       sceneIndex++; revealed = 1; playing = true; sceneFinished = false;
       q('x180Play').textContent = 'Pausa';
       renderScene(); runLineTimer();
@@ -1637,8 +1694,8 @@ var Exp180 = (function(){
   function renderPedTab(sc){
     var html = '<div class="xped">';
     if(sceneFinished || revealed >= sc.lines.length){
-      html += '<span class="xped-k">Observación del director</span><p>'+sc.obs+'</p>';
-      html += '<span class="xped-k">Competencias observadas</span><div class="xped-tags">'+sc.comp.map(function(c){return '<span>'+c+'</span>';}).join('')+'</div>';
+      html += '<span class="xped-k">La clave</span><p>'+sc.obs+'</p>';
+      html += '<span class="xped-k">Lo que se trabaja</span><div class="xped-tags">'+sc.comp.map(function(c){return '<span>'+c+'</span>';}).join('')+'</div>';
     } else {
       html += '<p class="muted">La ficha se completa al terminar la escena.</p>';
     }
@@ -1647,76 +1704,14 @@ var Exp180 = (function(){
   }
 
   function renderSimTab(sc){
-    var box = q('x180Sim');
-    if(sc.sim === 'challenge') box.innerHTML = simChallenge();
-    else if(sc.sim === 'ai') box.innerHTML = simAI('idea');
-    else if(sc.sim === 'errors') box.innerHTML = simErrors('pricing');
-    else if(sc.sim === 'canvas') box.innerHTML = simCanvas('value');
-    else if(sc.sim === 'pitch') box.innerHTML = simPitch('ceo');
-    else if(sc.sim === 'eval') box.innerHTML = simEval();
-  }
-
-  function simChallenge(){
-    return '<div class="xsim"><span class="xsim-eyebrow">Material de aula real</span>' +
-      '<h4>'+CHALLENGE.title+'</h4><p>'+CHALLENGE.context+'</p>' +
-      '<p><b>Pregunta:</b> '+CHALLENGE.question+'</p>' +
-      '<p class="muted">'+CHALLENGE.doc+'</p></div>';
-  }
-
-  function simAI(activeId){
-    var p = AI_PROMPTS.find(function(x){return x.id===activeId;});
-    var tabs = AI_PROMPTS.map(function(x){return '<button class="'+(x.id===activeId?'active':'')+'" onclick="Exp180._aiTab(&quot;'+x.id+'&quot;)">'+x.label+'</button>';}).join('');
-    window.Exp180._aiTab = function(id){ q('x180Sim').innerHTML = simAI(id); };
-    return '<div class="xsim"><span class="xsim-eyebrow">Prompts socráticos</span>' +
-      '<div class="xsim-subtabs">'+tabs+'</div>' +
-      '<p class="xsim-q">«'+p.q+'»</p><p>'+p.a+'</p><p class="muted">'+p.ped+'</p></div>';
-  }
-
-  function simErrors(activeId){
-    var e = ERRORS.find(function(x){return x.id===activeId;});
-    var tabs = ERRORS.map(function(x){return '<button class="'+(x.id===activeId?'active':'')+'" onclick="Exp180._errTab(&quot;'+x.id+'&quot;)">'+x.label+'</button>';}).join('');
-    window.Exp180._errTab = function(id){ q('x180Sim').innerHTML = simErrors(id); };
-    return '<div class="xsim"><span class="xsim-eyebrow">Registro de decisiones</span>' +
-      '<div class="xsim-subtabs">'+tabs+'</div>' +
-      '<p><b>Acción errónea:</b> '+e.wrong+'</p><p><b>Impacto:</b> '+e.impact+'</p>' +
-      '<p class="xsim-q">«'+e.q+'»</p><p class="muted">'+e.ce+'</p></div>';
-  }
-
-  function simCanvas(activeId){
-    var c = CANVAS.find(function(x){return x.id===activeId;});
-    var tabs = CANVAS.map(function(x){return '<button class="'+(x.id===activeId?'active':'')+'" onclick="Exp180._cvTab(&quot;'+x.id+'&quot;)">'+x.label+'</button>';}).join('');
-    window.Exp180._cvTab = function(id){ q('x180Sim').innerHTML = simCanvas(id); };
-    return '<div class="xsim"><span class="xsim-eyebrow">Business Model Canvas</span>' +
-      '<div class="xsim-subtabs">'+tabs+'</div>' +
-      '<h4>'+c.label+'</h4><p>'+c.text+'</p><p class="muted">'+c.ce+'</p></div>';
-  }
-
-  function simPitch(activeId){
-    var r = PITCH_ROLES.find(function(x){return x.id===activeId;});
-    var tabs = PITCH_ROLES.map(function(x){return '<button class="'+(x.id===activeId?'active':'')+'" onclick="Exp180._pitchTab(&quot;'+x.id+'&quot;)">'+x.name.split(' — ')[0]+'</button>';}).join('');
-    window.Exp180._pitchTab = function(id){ q('x180Sim').innerHTML = simPitch(id); };
-    return '<div class="xsim"><span class="xsim-eyebrow">Tribunal de defensa de proyecto</span>' +
-      '<div class="xsim-subtabs">'+tabs+'</div>' +
-      '<h4>'+r.name+' · '+r.focus+'</h4><p>«'+r.text+'»</p><p class="muted">'+r.note+'</p></div>';
-  }
-
-  function simEval(){
-    EVAL_CRITERIA.forEach(function(c){ if(!(c.id in evalScores)) evalScores[c.id] = c.score; });
-    var rows = EVAL_CRITERIA.map(function(c){
-      return '<div class="xsim-crit"><div class="xsim-crit-head"><span>'+c.name+'</span><span id="xev_'+c.id+'_v">'+evalScores[c.id]+'</span></div>' +
-        '<input type="range" min="0" max="10" value="'+evalScores[c.id]+'" oninput="Exp180._evalChange(&quot;'+c.id+'&quot;,this.value)">' +
-        '<p class="muted" style="margin-top:.3rem;">'+c.desc+'</p></div>';
-    }).join('');
-    window.Exp180._evalChange = function(id,v){ evalScores[id] = parseFloat(v); q('xev_'+id+'_v').textContent = v; updateEvalGrade(); };
-    setTimeout(updateEvalGrade, 0);
-    return '<div class="xsim"><span class="xsim-eyebrow">Coevaluación y rúbricas</span>' + rows +
-      '<div class="xsim-grade" id="xevalGrade"></div></div>';
-  }
-  function updateEvalGrade(){
-    var vals = EVAL_CRITERIA.map(function(c){return evalScores[c.id];});
-    var avg = (vals.reduce(function(a,b){return a+b;},0)/vals.length).toFixed(1);
-    var grade = avg>=9?'Sobresaliente (Competencialmente Excelente)': avg>=7?'Notable (Alta Competencia Adquirida)': avg>=5?'Aprobado (Competencia Básica)':'No Alcanzado (Requiere Plan de Mejora)';
-    var g = q('xevalGrade'); if(g) g.textContent = 'Media: '+avg+' · '+grade;
+    var V = {
+      reparto:['Una mesa, varias empresas','<div class="n-people"><i>?</i><i>?</i><i>?</i><i>?</i></div><p class="muted">Cada persona, una empresa. Cada empresa, un objetivo.</p>'],
+      vuelta1:['Primera vuelta','<p class="n-huge">LA MEJOR<br>OFERTA</p><p class="muted">Lo que todos perseguían.</p>'],
+      golpe:['Lo que de verdad hacía falta','<p class="n-strike">La mejor oferta</p><div class="n-goal"><b>Rango de precio</b><span class="n-range"><em></em></span></div><div class="n-goal"><b>Suministro en el tiempo</b><span class="n-time"><em></em><em></em><em></em><em></em><em></em></span></div><p class="muted">Ejemplos de objetivos de la sesión.</p>'],
+      vuelta2:['Se reparten de nuevo las metas','<p class="n-huge">OBJETIVO<br><span>NUEVO</span></p><p class="muted">Toca negociar otra vez.</p>'],
+      pitch:['Cuatro cosas que contar','<ol class="n-pitch"><li>Lo que tenía</li><li>Lo que he conseguido</li><li>Mis sensaciones</li><li>Lo que cambiaría</li></ol>']
+    }[sc.sim];
+    q('x180Sim').innerHTML = '<div class="xsim"><span class="xsim-eyebrow">'+V[0]+'</span>'+V[1]+'</div>';
   }
 
   function openDrawer(){
@@ -1726,8 +1721,8 @@ var Exp180 = (function(){
       '<span class="cat">'+e.cat+'</span><h3>'+e.title+'</h3><p>'+e.desc+'</p>' +
       '<span class="lbl">Contenidos</span><p>'+e.saber+'</p>' +
       '<span class="lbl">Qué se evalúa</span><p>'+e.crit+'</p>' +
-      '<div class="ctx">Evaluación competencial trazada de acuerdo con el marco legislativo de la Consejería de Educación de la Región de Murcia.</div>' +
-      '<a class="x180-drawer-link" href="#'+e.url+'" onclick="Exp180.closeDrawer(); Exp180.finish();">Ver materiales relacionados</a>';
+      '<div class="ctx">Negociación internacional (0824), RA 3: diseñar el proceso de negociación proponiendo los términos más ventajosos. Real Decreto 1574/2011.</div>' +
+      '<a class="x180-drawer-link" href="#en-el-aula" onclick="Exp180.closeDrawer(); Exp180.finish();">Ver materiales relacionados</a>';
     q('x180Drawer').classList.add('open');
   }
   function closeDrawer(){ q('x180Drawer').classList.remove('open'); if(el.overlay.classList.contains('state-scene')) runLineTimer(); }
@@ -1743,18 +1738,18 @@ var Exp180 = (function(){
     if(finalStep < FINAL_LINES.length){
       lineEl.textContent = FINAL_LINES[finalStep];
       lineEl.classList.remove('on'); void lineEl.offsetWidth; lineEl.classList.add('on');
-      var d = finalStep===0?3500:finalStep===1?3500:4000;
+      var d = finalStep===2?6000:3200;
       finalTimers.push(setTimeout(nextFinalLine, d));
     } else if(finalStep === FINAL_LINES.length){
       lineEl.classList.remove('on');
       finalTimers.push(setTimeout(function(){
-        lineEl.textContent = 'Silencio.'; lineEl.style.opacity='.3'; lineEl.style.fontStyle='italic'; lineEl.style.fontSize='.9rem';
+        lineEl.textContent = 'Fin.'; lineEl.style.opacity='.3'; lineEl.style.fontStyle='italic'; lineEl.style.fontSize='.9rem';
         lineEl.classList.add('on');
         q('x180FinalExit').style.display = 'inline-block';
         // Cierre automático: devuelve al recorrido de la web tras un último respiro
         finalTimers.push(setTimeout(function(){
           if(el.overlay.classList.contains('state-final')){ closeOverlay(); }
-        }, 3200));
+        }, 6000));
       }, 1400));
     }
   }
