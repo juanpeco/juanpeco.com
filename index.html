@@ -107,6 +107,7 @@ h2{ font-size:clamp(1.7rem,3.2vw,2.4rem); max-width:24ch; margin-bottom:14px; }
 .btn-dark,.btn-ghost,.btn-line{ display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:44px; border-radius:10px; font-weight:600; font-size:.92rem; padding:.7rem 1.4rem; transition:background .2s,border-color .2s,transform .25s var(--ease); }
 .btn-dark{ background:var(--navy); color:var(--paper); }
 .btn-dark:hover{ background:#2A3A63; }
+@media(max-width:600px){ #hero .actions{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; } #hero .actions > :first-child{ grid-column:1 / -1; } #hero .actions .btn-ghost{ width:100%; padding-left:.5rem; padding-right:.5rem; } }
 .btn-ghost{ background:var(--white); border:1px solid var(--line); color:var(--navy); }
 .btn-ghost:hover{ border-color:var(--navy); }
 .btn-line{ border:1px solid rgba(255,255,255,.28); color:#fff; }
