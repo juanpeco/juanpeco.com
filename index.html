@@ -799,8 +799,8 @@ body.x180-lock{ overflow:hidden; }
 .vj-via{ z-index:1; } .vj-via.alto{ z-index:3; }
 .vj-via .borde{ fill:none; stroke:#FFF4DF; stroke-width:4.2; stroke-linecap:round; stroke-linejoin:round; }
 .vj-via .pista{ fill:none; stroke:#6D5BE8; stroke-width:2; stroke-dasharray:2.2 3.4; stroke-linecap:round; stroke-linejoin:round; }
-.vj-via .hecho{ fill:none; stroke:#6D5BE8; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:100 100; animation:vjTraza 9s linear infinite; }
-.vj-via .paq{ offset-path:path('M16.5 13.6H97.3V41H2.7V68.6H83.5'); offset-rotate:0deg; animation:vjViaja 9s linear infinite; }
+.vj-via .hecho{ fill:none; stroke:#6D5BE8; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:100 100; animation:vjTraza 10s linear infinite; }
+.vj-via .paq{ offset-path:path('M16.5 13.6H97.3V41H2.7V68.6H83.5'); offset-rotate:0deg; animation:vjViaja 10s linear infinite; }
 .vj-via .paq rect{ fill:#D9A066; stroke:#1A2744; stroke-width:.9; } .vj-via .paq path{ stroke:#FFF4DF; stroke-width:1.9; } .vj-via .paq circle{ fill:#C8321F; }
 .vj-premios{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); box-sizing:border-box; gap:.6rem; width:100%; max-width:430px; margin:0 auto; padding:0; list-style:none; text-align:left; }
 .vj-premios li{ min-width:0; display:flex; align-items:center; gap:.5rem; padding:.6rem .55rem; border:1.5px dashed rgba(246,196,83,.7); border-radius:12px; color:#FFF4DF; font-size:.85rem; line-height:1.25; }
@@ -815,9 +815,19 @@ body.x180-lock{ overflow:hidden; }
 .vj-door .vj-podio{ flex:1; margin:0; display:flex; align-items:center; justify-content:center; min-height:62px; border-radius:14px; background:#F6C453; color:#1A2744; font-weight:700; text-decoration:none; box-shadow:0 6px 0 #A87C1D; }
 @media(max-width:340px){ .vj-tab li span{ font-size:.6rem; } .vj-tab li b{ font-size:1.15rem; } }
 @media(min-width:900px){ .vj-door{ grid-template-columns:1fr 1fr; grid-template-rows:auto auto auto; column-gap:2.5rem; padding:2.2rem 2.4rem; text-align:left; } .vj-txt{ align-self:end; } .vj-tab{ grid-column:2; grid-row:1 / span 3; align-self:center; } .vj-premios{ margin:.4rem 0 0; } .vj-acc{ align-self:start; margin:0; } }
-@keyframes vjTraza{ 0%{stroke-dashoffset:100} 85%,100%{stroke-dashoffset:0} }
-@keyframes vjViaja{ 0%{offset-distance:0%} 85%,100%{offset-distance:100%} }
-@media(prefers-reduced-motion:reduce){ .vj-via .paq, .vj-via .hecho{ animation:none; } .vj-via .paq{ offset-distance:100%; } }
+.vj-door{ overflow:hidden; }
+.vj-fiesta{ position:absolute; left:83.5%; top:83%; z-index:4; }
+.vj-fiesta i{ position:absolute; width:9px; height:9px; margin:-4px; border-radius:2px; opacity:0; animation:vjConfeti 10s ease-out infinite; }
+.vj-sello{ position:absolute; left:50%; top:50%; z-index:5; margin:0; padding:.65rem 1.1rem; white-space:nowrap; text-align:center; background:#FFF4DF; color:#C8321F; border:4px double #C8321F; border-radius:10px; font:800 1.35rem/1.15 'DM Sans',system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase; box-shadow:0 8px 0 rgba(11,16,34,.35); opacity:0; transform:translate(-50%,-50%) rotate(-8deg) scale(1.8); animation:vjSello 10s ease-out infinite; }
+.vj-tab li.fin{ animation:vjMeta 10s ease-out infinite; }
+.vj-tab li.fin b{ animation:vjEstrella 10s ease-out infinite; }
+@keyframes vjConfeti{ 0%,73.9%{opacity:0;transform:translate(0,0)} 74%{opacity:1;transform:translate(0,0)} 84%{opacity:1;transform:translate(var(--x),var(--y)) rotate(200deg)} 92%,100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 22px)) rotate(300deg)} }
+@keyframes vjSello{ 0%,76%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.8)} 80%,97%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)} 100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1)} }
+@keyframes vjMeta{ 0%,73%,88%,100%{transform:none} 76%{transform:scale(1.14)} 79%{transform:scale(.96)} 82%{transform:scale(1.07)} }
+@keyframes vjEstrella{ 0%,73%{transform:none} 86%,100%{transform:rotate(360deg) scale(1)} 80%{transform:rotate(200deg) scale(1.8)} }
+@keyframes vjTraza{ 0%{stroke-dashoffset:100} 74%,100%{stroke-dashoffset:0} }
+@keyframes vjViaja{ 0%{offset-distance:0%} 74%,100%{offset-distance:100%} }
+@media(prefers-reduced-motion:reduce){ .vj-fiesta, .vj-sello{ display:none; } .vj-tab li.fin, .vj-tab li.fin b{ animation:none; } .vj-via .paq, .vj-via .hecho{ animation:none; } .vj-via .paq{ offset-distance:100%; } }
 </style>
 </head>
 <body class="h-full">
@@ -926,7 +936,7 @@ body.x180-lock{ overflow:hidden; }
       </div>
       <div class="vj-tab" aria-hidden="true">
         <ol><li class="ini"><b>▶</b><span>Murcia</span></li><li class=""><b>1</b><span>Envase</span></li><li class=""><b>2</b><span>Mercado</span></li><li class=""><b>5</b><span>Dinero</span></li><li class=""><b>4</b><span>Cobro</span></li><li class=""><b>3</b><span>Entrega</span></li><li class=""><b>6</b><span>Papeles</span></li><li class=""><b>7</b><span>Etiqueta</span></li><li class="fin"><b>★</b><span>Meta</span></li></ol>
-        <svg class="vj-via" viewBox="0 0 100 82"><path class="borde" d="M16.5 13.6H97.3V41H2.7V68.6H83.5"/><path class="pista" d="M16.5 13.6H97.3V41H2.7V68.6H83.5"/><path class="hecho" pathLength="100" d="M16.5 13.6H97.3V41H2.7V68.6H83.5"/></svg><svg class="vj-via alto" viewBox="0 0 100 82"><g class="paq"><rect x="-5.2" y="-4.2" width="10.4" height="8.4" rx="1.4"/><path d="M0 -4.2V4.2"/><circle cx="2.7" cy="1.5" r="1.4"/></g></svg>
+        <div class="vj-fiesta"><i style="--x:-52px;--y:-34px;background:#FF8A6E"></i><i style="--x:-34px;--y:-58px;background:#F6C453"></i><i style="--x:-8px;--y:-66px;background:#6D5BE8"></i><i style="--x:20px;--y:-60px;background:#FFF4DF"></i><i style="--x:44px;--y:-40px;background:#C8321F"></i><i style="--x:52px;--y:-8px;background:#FF8A6E"></i><i style="--x:42px;--y:30px;background:#F6C453"></i><i style="--x:16px;--y:44px;background:#6D5BE8"></i><i style="--x:-14px;--y:46px;background:#FFF4DF"></i><i style="--x:-44px;--y:28px;background:#C8321F"></i><i style="--x:-58px;--y:-4px;background:#FF8A6E"></i><i style="--x:30px;--y:-20px;background:#F6C453"></i></div><p class="vj-sello">¡Entregado<br>y cobrado!</p><svg class="vj-via" viewBox="0 0 100 82"><path class="borde" d="M16.5 13.6H97.3V41H2.7V68.6H83.5"/><path class="pista" d="M16.5 13.6H97.3V41H2.7V68.6H83.5"/><path class="hecho" pathLength="100" d="M16.5 13.6H97.3V41H2.7V68.6H83.5"/></svg><svg class="vj-via alto" viewBox="0 0 100 82"><g class="paq"><rect x="-5.2" y="-4.2" width="10.4" height="8.4" rx="1.4"/><path d="M0 -4.2V4.2"/><circle cx="2.7" cy="1.5" r="1.4"/></g></svg>
       </div>
       <ul class="vj-premios">
         <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="19" rx="2" fill="#FFF4DF"/><path d="M8 11h16M10 15h12" stroke="#1A2744" stroke-width="1.8"/><circle cx="22" cy="23" r="5" fill="#F6C453"/><path d="M19 27l-1 5 4-2 4 2-1-5" fill="#C8321F"/></svg><span><b>1 diploma</b> de crack</span></li>
