@@ -733,7 +733,30 @@ body.x180-lock{ overflow:hidden; }
 .vj-inf{ list-style:none; padding:0; } .vj-inf li{ padding:.8rem 0; border-top:1px solid rgba(255,255,255,.12); } .vj-inf b{ color:#FFF8F2; } .vj-inf small{ display:block; color:#B9BED3; line-height:1.45; }
 .vj-cta{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1rem; } .vj .vj-sec{ background:none; color:#FFF8F2; border:1px solid rgba(255,255,255,.3); border-radius:100px; min-height:48px; padding:0 1.3rem; font-weight:700; cursor:pointer; }
 .vj-dia{ flex:1; font:700 .8rem/1 'JetBrains Mono',monospace; letter-spacing:.15em; text-transform:uppercase; color:#FF8A6E; }
-.vj-escena{ flex:none; height:clamp(90px,21vh,190px); max-width:900px; width:100%; margin:auto; } .vj-escena svg{ width:100%; height:100%; overflow:visible; }
+.vj-escena{ flex:none; max-width:640px; width:100%; margin:auto; padding:.2rem 1rem .4rem; box-sizing:border-box; }
+.vjt{ position:relative; }
+@media(max-width:420px){ .vj-top{ gap:.35rem; padding:.55rem .6rem; } .vj-top .vj-hud{ gap:.45rem; font-size:.72rem; } .vj-top .vj-x{ padding-left:.6rem; padding-right:.6rem; } .vj-son{ width:36px; height:36px; } }
+.vjt ol{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); grid-auto-rows:clamp(40px,7.4vh,58px); gap:5px; margin:0; padding:0; list-style:none; }
+.vjt li{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; min-width:0; padding-bottom:3px; border-radius:9px; background:#FFF4DF; color:#1A2744; border-bottom:4px solid #D9C8A4; transition:background .3s, transform .3s, box-shadow .3s; }
+.vjt li b{ position:absolute; top:2px; left:6px; font:700 .95rem/1.2 'Fraunces',Georgia,serif; color:#C24E37; }
+.vjt li span{ font:800 .56rem/1.1 'DM Sans',system-ui,sans-serif; text-transform:uppercase; }
+.vjt li.sal{ background:#FF8A6E; border-color:#C9634B; } .vjt li.met{ background:#F6C453; border-color:#C7982F; } .vjt li.sal b, .vjt li.met b{ color:#1A2744; }
+.vjt li.hoy{ box-shadow:0 0 0 3px #F6C453; animation:vjtHoy 1.2s ease-in-out infinite; }
+.vjt li.ok{ background:#6D5BE8; border-color:#4C3DB8; color:#fff; } .vjt li.ok b{ color:#FFF4DF; }
+.vjt li.cor{ background:#FFC9B8; border-color:#D99A88; }
+.vjt li.ko{ background:#C8321F; border-color:#8E2013; color:#fff; } .vjt li.ko b{ color:#FFF4DF; }
+.vjt li.nueva{ animation:vjtSella .6s cubic-bezier(.2,1.7,.4,1); }
+.vjt li i{ position:absolute; top:3px; right:5px; font:900 .9rem/1 'DM Sans',sans-serif; font-style:normal; }
+.vjt-paq{ position:absolute; left:0; top:0; z-index:2; width:22px; height:18px; border-radius:4px; border:2px solid #1A2744; background:linear-gradient(90deg,#D9A066 0 42%,#FFF4DF 42% 58%,#D9A066 58%); box-sizing:border-box; transition:transform .8s cubic-bezier(.45,-.3,.3,1.3); }
+@keyframes vjtHoy{ 50%{ transform:translateY(-3px); } }
+@keyframes vjtSella{ 0%{ transform:scale(1.5) rotate(-9deg); } 100%{ transform:none; } }
+.vj-son{ flex:none; width:40px; height:40px; background:none; border:1px solid rgba(255,255,255,.3); border-radius:50%; color:#B9BED3; font:700 1.1rem/1 'DM Sans',sans-serif; cursor:pointer; text-decoration:line-through; }
+.vj-son[aria-pressed="true"]{ background:#F6C453; border-color:#F6C453; color:#1A2744; text-decoration:none; }
+.vj-top{ gap:.6rem; } .vj-x, .vj-dia, .vj-hud span{ white-space:nowrap; }
+.vj-marca{ display:grid; grid-template-columns:1fr 1fr; gap:.6rem; margin:1rem 0; }
+.vj-marca p{ margin:0; padding:.8rem .6rem; border:1.5px dashed rgba(246,196,83,.7); border-radius:12px; text-align:center; font-size:.82rem; color:#D5D9EA; }
+.vj-marca b{ display:block; font:700 1.6rem/1.2 'Fraunces',Georgia,serif; color:#F6C453; }
+@media(prefers-reduced-motion:reduce){ .vjt li.hoy, .vjt li.nueva{ animation:none; } .vjt-paq{ transition:none; } }
 #vjMapa .base{ fill:none; stroke:rgba(255,255,255,.22); stroke-width:2; stroke-dasharray:3 6; } #vjMapa .hecho{ fill:none; stroke:#FF8A6E; stroke-width:3; stroke-linecap:round; stroke-dasharray:0 999; }
 #vjMapa .olas path{ fill:none; stroke:rgba(179,167,255,.18); stroke-width:1.5; animation:vjola 6s linear infinite; } @keyframes vjola{ to{ transform:translateX(40px); } }
 #vjMapa circle{ fill:#1F2847; stroke:rgba(255,255,255,.45); stroke-width:2; } #vjMapa circle.ok{ fill:#B3A7FF; stroke:#B3A7FF; } #vjMapa circle.ko{ fill:#FF8A6E; stroke:#FF8A6E; }
@@ -2240,13 +2263,8 @@ var JP_PROOF = { testimonios: [], recurso: null };
 })();
 </script>
 <div class="vj" id="vj" role="dialog" aria-modal="true" aria-label="El viaje de una operación">
-  <div class="vj-top"><div class="vj-dia" id="vjDia">Día 0</div><div class="vj-hud"><span id="vjPaso">7 paradas</span><span id="vjPts">0 pts</span></div><button type="button" class="vj-x" onclick="Viaje.cerrar()">Salir ×</button></div>
-  <div class="vj-escena"><svg id="vjMapa" viewBox="0 0 400 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-    <g class="olas"><path d="M-40 112q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/><path d="M-20 122q10-6 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/></g>
-    <path id="vjCamino" class="base" d="M28 96C90 20 160 18 205 58S310 104 372 40"/><path id="vjHecho" class="hecho" d="M28 96C90 20 160 18 205 58S310 104 372 40"/>
-    <g id="vjPuntos"></g><text x="28" y="116">Murcia</text><text x="372" y="22">Destino</text>
-    <g id="vjCaja"><circle r="15" class="halo"/><rect x="-9" y="-8" width="18" height="16" rx="3"/><path d="M-2-8h4v16h-4z"/></g>
-  </svg></div>
+  <div class="vj-top"><div class="vj-dia" id="vjDia">Día 0</div><div class="vj-hud"><span id="vjPaso">7 paradas</span><span id="vjPts">0 pts</span></div><button type="button" class="vj-son" id="vjSon" aria-pressed="false" aria-label="Sonido" onclick="Viaje.sonido()">♪</button><button type="button" class="vj-x" onclick="Viaje.cerrar()">Salir ×</button></div>
+  <div class="vj-escena" aria-hidden="true"><div class="vjt" id="vjTab"><ol id="vjCeldas"></ol><span class="vjt-paq" id="vjPaq"></span></div></div>
   <div class="vj-med" id="vjMed"><div><span>Margen</span><i><b></b></i></div><div><span>Seguridad</span><i><b></b></i></div><div><span>Caja</span><i><b></b></i></div></div>
   <div class="vj-body"><div class="vj-card" id="vjCard" aria-live="polite"></div></div>
   <div class="vj-sello" id="vjSello" aria-hidden="true"></div>
@@ -2556,7 +2574,7 @@ var Viaje = (function(){
     var c = {}; for(var k in p) c[k] = p[k];
     c.q = (dificil?'<span class="vj-dif">Muy difícil</span> ':'')+v[0]; c.a = v[4];
     c.o = p.o.map(function(x){ var ok = v[1].indexOf(x.n.split(' · ')[0])>=0;
-      return o(x.n, x.f, ok?'Bien pensado':'No encaja', ok?v[2]:v[3], ok?[0,8,0]:[0,-15,-5], ok); });
+      return o(x.n, x.f, ok?'Bien: '+p.k.split(' · ')[1].toLowerCase():'No encaja', ok?v[2]:v[3], ok?[0,8,0]:[0,-15,-5], ok); });
     return c;
   }
   /* una o dos muy difíciles por partida; en el resto, una versión distinta de la anterior */
@@ -2568,7 +2586,9 @@ var Viaje = (function(){
       var h = !!dif[n], lista = h ? VERS[t].h[n] : [null].concat(VERS[t].n[n]), key = t+n+(h?'h':''), op = [];
       for(var k=0;k<lista.length;k++) if(k!==visto[key] || lista.length===1) op.push(k);
       var e = op[al(op.length)]; visto[key] = e;
-      return lista[e] ? version(p,lista[e],h) : p;
+      var c = version(p, lista[e] || [p.q, p.o.filter(function(x){ return x.ok!==false; }).map(function(x){ return x.n.split(' · ')[0]; })], h);
+      if(!lista[e]){ c = {}; for(var k_ in p) c[k_] = p[k_]; }
+      c.id = key+':'+e; return c;
     });
     try{ localStorage.setItem('viaje-var', JSON.stringify(visto)); }catch(e){}
     return res;
@@ -2576,33 +2596,50 @@ var Viaje = (function(){
 
   var ENVASE = function(t){ return { m:'Marketing Internacional', k:'Parada 1 · El envase', q:'¿Cómo vas a presentar tu pimentón?', a:'El envase protege y vende. Se decide pensando en quién compra.', o:ENVASES[t] }; };
 
-  function punto(t){ var c = q('vjCamino'); return c.getPointAtLength(c.getTotalLength()*t); }
-  function mueve(t){
-    var c = q('vjCamino'), L = c.getTotalLength(), de = pos, ini = null;
-    var quieto = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    cancelAnimationFrame(anim);
-    function paso(ts){
-      if(ini===null) ini = ts;
-      var k = quieto ? 1 : Math.min((ts-ini)/1100, 1), e = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
-      pos = de + (t-de)*e; var p = punto(pos);
-      q('vjCaja').setAttribute('transform','translate('+p.x+' '+p.y+')');
-      q('vjHecho').style.strokeDasharray = (L*pos)+' '+L;
-      if(k<1) anim = requestAnimationFrame(paso);
-    }
-    anim = requestAnimationFrame(paso);
-  }
+  var antes = '';
   function ruta(){
-    var h = '';
-    for(var n=0;n<7;n++){ var p = punto((n+1)/7); h += '<circle cx="'+p.x+'" cy="'+p.y+'" r="5" class="'+(sel[n]===undefined?'':(P[n].o[sel[n]].ok?'ok':'ko'))+'"/>'; }
-    q('vjPuntos').innerHTML = h;
-    var hechas = sel.length;
-    mueve(Math.max(0, Math.min(i>=7?7:(sel[i]===undefined?i:i+1),7))/7);
-    q('vjPaso').textContent = i<0 ? '7 paradas' : (i<7 ? 'Parada '+(i+1)+' de 7' : 'Viaje completado');
+    var nom = ['Murcia','Envase','Mercado', tipo==='part'?'Precio':'Entrega','Cobro','Dinero','Papeles', tipo==='part'?'Etiqueta':'IVA','Meta'];
+    var aqui = i<0 ? 0 : (i>=7 ? 8 : (sel[i]===undefined ? i : i+1)), hoy = (i>=0 && i<7) ? i+1 : -1;
+    var est = [];
+    q('vjCeldas').innerHTML = nom.map(function(t,k){
+      var col = k<5 ? k+1 : 10-k, fila = k<5 ? 1 : 2, cls = k===0?'sal':(k===8?'met':''), marca = '';
+      if(k>=1 && k<=7 && sel[k-1]!==undefined){ var p = P[k-1]; var e = p.o[sel[k-1]].ok ? 'ok' : (p.o[fin[k-1]].ok ? 'cor' : 'ko'); cls = e; est[k] = e; marca = '<i>'+(e==='ok'?'✓':(e==='cor'?'↻':'✗'))+'</i>';
+        if(antes.indexOf('|'+k+e)<0) cls += ' nueva'; }
+      if(k===hoy && sel[k-1]===undefined) cls += ' hoy';
+      return '<li class="'+cls+'" style="grid-area:'+fila+'/'+col+'">'+(k===0?'<b>▶</b>':(k===8?'<b>★</b>':'<b>'+k+'</b>'))+marca+'<span>'+t+'</span></li>';
+    }).join('');
+    antes = est.map(function(e,k){ return e?'|'+k+e:''; }).join('');
+    var li = q('vjCeldas').children[aqui];
+    if(li.offsetWidth) q('vjPaq').style.transform = 'translate('+(li.offsetLeft+li.offsetWidth/2-11)+'px,'+(li.offsetTop+6)+'px)';
+    q('vjPaso').textContent = i<0 ? '7 paradas' : (i<7 ? 'Parada '+(i+1)+' de 7' : 'Completado');
     q('vjPts').textContent = pts+' pts';
-    q('vjDia').textContent = 'Día ' + (tipo==='part'?[0,2,5,7,9,12,14,25]:[0,3,5,12,20,45,60,90])[hechas];
+    q('vjDia').textContent = 'Día ' + (tipo==='part'?[0,2,5,7,9,12,14,25]:[0,3,5,12,20,45,60,90])[sel.length];
     var v = [70,70,70];
     fin.forEach(function(s,n){ P[n].o[s].e.forEach(function(d,k){ v[k] = Math.max(4, Math.min(100, v[k]+d)); }); });
     q('vjMed').querySelectorAll('b').forEach(function(b,k){ b.style.width = v[k]+'%'; b.className = v[k]<45 ? 'bajo' : ''; });
+  }
+  /* sonido: apagado salvo que se active */
+  var ac = null;
+  function haySon(){ try{ return localStorage.getItem('viaje-son')==='1'; }catch(e){ return false; } }
+  function son(notas){
+    if(!haySon()) return;
+    try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume();
+      notas.forEach(function(f,n){ var o_ = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime+n*.11;
+        o_.type = 'triangle'; o_.frequency.value = f; g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+.22);
+        o_.connect(g); g.connect(ac.destination); o_.start(t); o_.stop(t+.24); });
+    }catch(e){}
+  }
+  /* récord propio y situaciones ya vistas */
+  var recAntes = 0;
+  function lee_(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function guarda_(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function vistas(){ try{ return JSON.parse(lee_('viaje-vistas'))||{}; }catch(e){ return {}; } }
+  function ve(id){ if(!id) return; var v = vistas(); v[id] = 1; guarda_('viaje-vistas', JSON.stringify(v)); }
+  function marcas(){
+    var total = 0; for(var n=0;n<7;n++) total += 1 + VERS[tipo].n[n].length + (VERS[tipo].h[n]||[]).length;
+    var hechas = Object.keys(vistas()).filter(function(k){ return k.indexOf(tipo)===0; }).length;
+    var rec = Math.max(recAntes, pts);
+    return '<div class="vj-marca"><p>'+(pts>recAntes && recAntes ? '¡Nuevo récord!' : 'Tu récord')+'<b>'+rec+'</b>puntos</p><p>Situaciones descubiertas<b>'+hechas+' / '+total+'</b>quedan '+(total-hechas)+'</p></div>';
   }
   function sello(texto, bien){
     var e = q('vjSello'); e.textContent = texto; e.className = 'vj-sello'; void e.offsetWidth; e.className = 'vj-sello on'+(bien?' ok':'');
@@ -2653,6 +2690,7 @@ var Viaje = (function(){
     function lista(t,a){ return '<div class="vj-quien"><b>'+t+'</b><ul>'+a.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul></div>'; }
     return '<p class="vj-k">En claro · '+(tipo==='part'?'Tu cliente: un particular':'Tu cliente: un distribuidor')+'</p>'+lista('Tú vendes',tu)+lista('Tu cliente compra',el);
   }
+  function pintaSon(){ var b=q('vjSon'); b.title = haySon()?'Sonido activado':'Sonido apagado'; b.setAttribute('aria-pressed', haySon()); }
   function arriba(){ q('vj').querySelector('.vj-body').scrollTop = 0; }
   function ver(sel_){ var e=q('vjCard').querySelector(sel_); if(e) e.scrollIntoView({block:'nearest'}); }
   function pinta(){
@@ -2669,6 +2707,7 @@ var Viaje = (function(){
     var rango = bien===7?'Exportador experto':(bien>=5?'Buen exportador':(bien>=3?'Exportador en rodaje':'Primer embarque'));
     var h = '<p class="vj-k">Tu resultado</p><h3 class="vj-gancho">'+rango+'</h3><p class="vj-total"><b id="vjCuenta" data-pts="'+pts+'">'+pts+'</b> puntos · '+bien+' de 7 a la primera'+(corr?' · '+corr+(corr===1?' error corregido':' errores corregidos'):'')+'</p>';
     h += '<div class="vj-pas">'+P.map(function(p,n){ var r=p.o[fin[n]]; return '<span class="'+(r.ok?'ok':'ko')+'" style="--d:'+(n*.25)+'s;--r:'+[-7,5,-3,8,-6,4,-5][n]+'deg">'+r.s+'</span>'; }).join('')+'</div>';
+    h += marcas();
     h += bien===7 ? CERT.bloque() : '<p class="vj-reto">Acierta las 7 a la primera y llévate el <b>certificado de crack</b>.</p>';
     h += RANK.bloque(pts);
     h += '<p class="vj-k">Tu chuleta de exportador</p><ol class="vj-chuleta">'+P.map(function(p){ return '<li><b>'+p.k.split(' · ')[1]+'</b> '+p.a+'</li>'; }).join('')+'</ol>';
@@ -2687,9 +2726,10 @@ var Viaje = (function(){
     if(i>=0 && i<P.length) FX.capitulo(i+1, P[i].k.split(' · ')[1], q('vjDia').textContent); }
   function empieza(){ pts=0; racha=0; i=-2; sel=[]; fin=[]; tipo=null; P=[]; parada(); }
   return {
-    abrir:function(){ q('vj').classList.add('on'); document.body.style.overflow='hidden'; empieza(); },
+    abrir:function(){ q('vj').classList.add('on'); document.body.style.overflow='hidden'; pintaSon(); empieza(); },
+    sonido:function(){ guarda_('viaje-son', haySon()?'0':'1'); pintaSon(); son([660,880]); },
     cerrar:cerrar,
-    sigue:function(){ if(i===-2 && !RANK.apunta()) return; i++; parada(); if(i>=P.length && i>0){ var todo = P.every(function(p,n){ return p.o[fin[n]].ok; }); sello(todo?'Pedido entregado':'Fin del viaje', todo); } },
+    sigue:function(){ if(i===-2 && !RANK.apunta()) return; i++; if(i>=P.length && i>0){ recAntes = +lee_('viaje-record')||0; if(pts>recAntes) guarda_('viaje-record', pts); } parada(); if(i>=P.length && i>0){ var todo = P.every(function(p,n){ return p.o[fin[n]].ok; }); sello(todo?'¡Entregado y cobrado!':'Fin del viaje', todo); if(todo) son([523,659,784,1047]); } },
     mira:function(n){ if(cur!==null) return; var lista = !(i>=0 && P[i].inc); mira = (lista && mira===n) ? null : n; pinta();
       if(lista){ ver('#vjC'+n); } else { ver('.vj-ficha ~ .vj-go'); ver('#vjFicha dt'); } },
     reintenta:function(){ cur=null; mira=null; pinta(); arriba(); },
@@ -2701,7 +2741,7 @@ var Viaje = (function(){
       if(primera){ if(bueno){ racha++; suma = 100 + 20*(racha-1); } else racha = 0; }
       else if(bueno) suma = 50;
       pts += suma; FX.suma(suma); if(bueno) FX.bien(primera?racha:0); else FX.mal(); gana = '+'+suma+' puntos'+(primera && racha>1 ? ' · racha de '+racha : (primera?' · a la primera':' · corregido'));
-      var r=P[i].o[n]; if(!r.ok) malas.push(n); pinta(); sello(r.s, r.ok); ver('.vj-res');
+      var r=P[i].o[n]; if(!r.ok) malas.push(n); ve(P[i].id); son(r.ok?[660,880]:[220,165]); pinta(); sello(r.s, r.ok); ver('.vj-res');
       if(suma){ var m=q('vjPts'); m.classList.remove('sube'); void m.offsetWidth; m.classList.add('sube'); }
     },
     otra:empieza,
